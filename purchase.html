@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Naliway — Purchase Management</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/products.css">
+    <link rel="stylesheet" href="./css/stock.css">
+    <link rel="stylesheet" href="./css/purchase.css">
+
+          <style>   
+   /* =========================================================
+   AUTOPOS – REGISTER CUSTOMER PAGE
+   Clean Responsive Layout
+========================================================= */
+
+
+/* =========================================================
+   GLOBAL FIXES
+========================================================= */
+
+html, body{
+  width:100%;
+  overflow-x:hidden;
+}
+
+
+/* App layout */
+.app{
+  display:flex;
+  width:100%;
+  min-height:calc(100vh - 70px);
+}
+
+
+/* Sidebar width */
+.sidebar{
+  width:260px;
+  min-width:260px;
+}
+
+
+/* =========================================================
+   MOBILE NAVBAR LAYOUT
+   Brand LEFT | Burger RIGHT
+   Profile under burger
+========================================================= */
+
+@media (max-width:600px){
+
+  .topbar{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+
+  /* row 1 */
+  .topbar-left{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    order:1;
+  }
+
+  .topbar-left .brand{
+    order:1;
+  }
+
+  #sidebarToggle{
+    order:2;
+    margin-left:auto;
+  }
+
+  /* row 2 */
+  .topbar-right{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    order:2;
+    margin-top:6px;
+  }
+
+  .theme-btn{
+    order:1;
+  }
+
+  .user-area{
+    order:2;
+    margin-left:auto;
+    display:flex;
+    justify-content:flex-end;
+  }
+
+  .user-btn{
+    max-width:190px;
+  }
+
+}
+
+
+/* =========================================================
+   PAGE LAYOUT
+========================================================= */
+
+.pos-add-product{
+
+  flex:1;
+  width:100%;
+
+  padding:40px 40px 60px;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  box-sizing:border-box;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.pos-add-header{
+  width:100%;
+  max-width:900px;
+}
+
+.pos-add-header h1{
+  font-size:28px;
+  font-weight:700;
+  margin-bottom:6px;
+}
+
+.pos-add-header p{
+  color:#6b7280;
+  margin-bottom:28px;
+}
+
+
+/* =========================================================
+   FORM CARD
+========================================================= */
+
+.pos-form{
+
+  width:100%;
+  max-width:900px;
+
+  background:#ffffff;
+
+  padding:32px;
+
+  border-radius:12px;
+
+  border:1px solid #eee;
+
+  box-shadow:0 8px 30px rgba(0,0,0,.05);
+}
+
+
+/* =========================================================
+   FORM GRID
+========================================================= */
+
+.pos-form-grid{
+
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:24px;
+
+  width:100%;
+}
+
+
+.pos-field{
+  display:flex;
+  flex-direction:column;
+}
+
+.pos-field.full{
+  grid-column:span 2;
+}
+
+
+/* =========================================================
+   LABELS
+========================================================= */
+
+.pos-field label{
+
+  font-size:14px;
+
+  font-weight:600;
+
+  margin-bottom:6px;
+
+  color:#111827;
+}
+
+.req{
+  color:#ef4444;
+}
+
+
+/* =========================================================
+   INPUTS
+========================================================= */
+
+.pos-field input,
+.pos-field select,
+.pos-field textarea{
+
+  width:100%;
+
+  padding:11px 12px;
+
+  border-radius:8px;
+
+  border:1px solid #d1d5db;
+
+  font-size:14px;
+
+  background:#fff;
+
+  transition:all .2s ease;
+
+  box-sizing:border-box;
+}
+
+.pos-field textarea{
+
+  resize:vertical;
+
+  min-height:110px;
+}
+
+.pos-field input:focus,
+.pos-field select:focus,
+.pos-field textarea:focus{
+
+  border-color:#2563eb;
+
+  outline:none;
+
+  box-shadow:0 0 0 2px rgba(37,99,235,.1);
+}
+
+
+/* =========================================================
+   HELP + ERROR TEXT
+========================================================= */
+
+.pos-help{
+  font-size:12px;
+  color:#6b7280;
+  margin-top:5px;
+}
+
+.pos-error{
+  color:#ef4444;
+  font-size:12px;
+  margin-top:5px;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.pos-form-actions{
+
+  display:flex;
+
+  justify-content:flex-end;
+
+  gap:12px;
+
+  margin-top:20px;
+}
+
+.pos-btn{
+
+  border:none;
+
+  padding:11px 18px;
+
+  font-size:14px;
+
+  border-radius:8px;
+
+  cursor:pointer;
+
+  display:inline-flex;
+
+  align-items:center;
+
+  gap:6px;
+
+  transition:all .2s ease;
+}
+
+
+/* Save button */
+
+.pos-sell{
+
+  background:#2563eb;
+
+  color:#fff;
+}
+
+.pos-sell:hover{
+
+  background:#1e40af;
+}
+
+
+/* Cancel button */
+
+.pos-cancel{
+
+  background:#f3f4f6;
+
+  color:#374151;
+}
+
+.pos-cancel:hover{
+
+  background:#e5e7eb;
+}
+
+
+/* =========================================================
+   LARGE DESKTOP OPTIMIZATION
+========================================================= */
+
+@media (min-width:1400px){
+
+  .pos-add-product{
+    padding-left:60px;
+    padding-right:60px;
+  }
+
+  .pos-form{
+    max-width:1000px;
+  }
+
+}
+
+@media (min-width:1800px){
+
+  .pos-form{
+    max-width:1100px;
+  }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width:900px){
+
+  .app{
+    flex-direction:column;
+  }
+
+  .sidebar{
+    position:fixed;
+    left:-260px;
+  }
+
+  .pos-add-product{
+    padding:20px;
+  }
+
+  .pos-form-grid{
+    grid-template-columns:1fr;
+  }
+
+  .pos-field.full{
+    grid-column:span 1;
+  }
+
+}
+     /* Sidebar hidden (mobile) */
+@media (max-width:900px){
+
+  .sidebar{
+    position:fixed;
+    top:70px;
+    left:-260px;
+    height:100%;
+    z-index:1000;
+    transition:left .3s ease;
+  }
+
+  .sidebar.sidebar-open{
+    left:0;
+  }
+
+}
+     /* =========================================================
+   SIDEBAR TOGGLE FIX
+========================================================= */
+
+/* default mobile hidden */
+@media (max-width:900px){
+
+  .sidebar{
+    position:fixed;
+    top:70px;
+    left:-260px;
+    height:100%;
+    z-index:1200;
+    transition:left 0.3s ease;
+  }
+
+  /* when opened */
+  .sidebar.open{
+    left:0;
+  }
+
+}
+    </style>
+    
+</head>
+
+<body>
+    <!-- =========================
+       NAVBAR COMPONENT
+  ========================== -->
+    <header class="topbar" id="topbar">
+        <div class="topbar-left">
+            <button class="icon-btn" id="sidebarToggle" aria-label="Toggle sidebar">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="brand">
+                <span class="brand-mark"><i class="fa-solid fa-gauge-high"></i></span>
+                <span class="brand-text">Nali<b>way</b></span>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+           
+
+            
+    </header>
+
+    <!-- =========================
+       APP LAYOUT WRAPPER
+  ========================== -->
+    <div class="app">
+
+        <!-- =========================
+         SIDEBAR COMPONENT
+    ========================== -->
+        <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+      <div class="sidebar-head">
+        <div class="sidebar-title">
+          <div class="chip"><i class="fa-solid fa-car"></i></div>
+          <div>
+            <div class="sidebar-name">Naliway Menu</div>
+            <div class="sidebar-sub">Parts • Lubricants • Services</div>
+          </div>
+        </div>
+
+        <div class="sidebar-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="navSearch" type="search" placeholder="Search menu..." aria-label="Search menu">
+        </div>
+      </div>
+
+      <nav class="nav" id="navLinks">
+        <div class="nav-group">Core</div>
+        <a class="nav-link active" href="index.html">
+          <i class="fa-solid fa-chart-line"></i><span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="pos.html">
+          <i class="fa-solid fa-cash-register"></i><span>POS Sales</span>
+        </a>
+          <a class="nav-link" href="sales-all.html">
+          <i class="fa-solid fa-eye"></i><span>All Sales</span>
+        </a>
+           <a class="nav-link" href="customers.html">
+          <i class="fa-solid fa-id-card"></i><span>Add Customer</span>
+        </a>
+        <a class="nav-link" href="customers-all.html">
+          <i class="fa-solid fa-users"></i><span>All Customers</span>
+        </a>
+       <a class="nav-link" href="debtors.html">
+          <i class="fa-solid fa-hand-holding-dollar"></i><span>All Debtors</span>
+        </a>
+        <div class="nav-group">Inventory</div>
+        <a class="nav-link" href="products.html">
+          <i class="fa-solid fa-boxes-stacked"></i><span>Add Products / Parts</span>
+        </a>
+        <a class="nav-link" href="products-all.html">
+          <i class="fa-solid fa-eye"></i><span>View Products / Parts</span>
+        </a>   
+        <a class="nav-link" href="stock.html">
+          <i class="fa-solid fa-warehouse"></i><span>Stock Levels</span>
+        </a>
+        <a class="nav-link" href="purchase.html">
+          <i class="fa-solid fa-cart-shopping"></i><span>Purchase Orders</span>
+        </a>
+        <a class="nav-link" href="suppliers-add.html">
+          <i class="fa-solid fa-warehouse"></i>
+          <span>Add Supplier</span>
+        </a>
+          <a class="nav-link" href="suppliers.html">
+          <i class="fa-solid fa-truck-field"></i><span>Suppliers</span>
+        </a>
+        <div class="nav-group">Operations</div>
+        <a class="nav-link" href="returns.html">
+          <i class="fa-solid fa-rotate-left"></i><span>Returns & Refunds</span>
+        </a>
+        <a class="nav-link" href="expenses.html">
+          <i class="fa-solid fa-receipt"></i><span>Expenses</span>
+        </a>
+
+        <div class="nav-group">Insights</div>
+        <a class="nav-link" href="reports.html">
+          <i class="fa-solid fa-chart-pie"></i><span>Reports</span>
+        </a>
+        <a class="nav-link" href="analytics.html">
+          <i class="fa-solid fa-wave-square"></i><span>Analytics</span>
+        </a>
+
+        <div class="nav-group">System</div>
+        <a class="nav-link" href="settings.html">
+          <i class="fa-solid fa-gear"></i><span>Settings</span>
+        </a>
+        <a class="nav-link" href="users.html">
+          <i class="fa-solid fa-user-shield"></i><span>Users & Roles</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="status-pill">
+          <span class="dot"></span>
+          <span>System Online</span>
+        </div>
+      </div>
+    </aside>
+
+
+        <!-- =========================
+         MAIN CONTENT COMPONENT
+    ========================== -->
+       <section class="pos-stock">
+
+  <header class="pos-stock-header">
+    <h1>Purchase Request</h1>
+    <p>
+      Generate purchase requests from low-stock alerts, add items manually,
+      or request new products not yet in stock.
+    </p>
+  </header>
+
+  <div class="pos-card">
+
+    <!-- Toolbar -->
+    <div class="pos-table-toolbar">
+      <div class="pos-table-info">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span>Requested Items</span>
+      </div>
+
+      <div class="pos-table-actions">
+        <button class="btn" id="addManualItem">
+          <i class="fa-solid fa-plus"></i> Add Item
+        </button>
+        <button class="btn ghost" id="submitPurchaseRequest">
+          <i class="fa-solid fa-paper-plane"></i> Submit Request
+        </button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="pos-table-wrap">
+      <table class="pos-table" id="purchaseTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Item</th>
+            <th>Category</th>
+            <th>Current Stock</th>
+            <th>Requested Qty</th>
+            <th>Reason</th>
+            <th class="align-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="purchaseRows">
+          <!-- JS injects -->
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+
+    </div>
+
+    <!-- =========================
+       FOOTER COMPONENT
+  ========================== -->
+    <footer class="footer">
+        <div>© <span id="year">2025</span> Naliway</div>
+        <div>Powered by <b>Naleng</b></div>
+    </footer>
+
+    <!-- =========================
+       MODALS COMPONENT
+  ========================== -->
+  <!-- Purchase Modal Starts Here  -->
+<section class="modal" id="purchaseItemModal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title">
+        <i class="fa-solid fa-box-open"></i> Purchase Item
+      </div>
+      <button class="icon-btn" data-close>
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <form class="modal-body" id="purchaseItemForm">
+      <div class="form-grid">
+
+        <div class="form-field full">
+          <label>Item Name</label>
+          <input id="prName" required placeholder="e.g. Brake Pads – Toyota Hilux">
+        </div>
+
+        <div class="form-field">
+          <label>Category</label>
+          <input id="prCategory" placeholder="Parts / Lubricants / Accessories">
+        </div>
+
+        <div class="form-field">
+          <label>Current Stock</label>
+          <input id="prStock" type="number" readonly>
+        </div>
+
+        <div class="form-field">
+          <label>Requested Quantity</label>
+          <input id="prQty" type="number" min="1" required>
+        </div>
+
+        <div class="form-field full">
+          <label>Reason</label>
+          <input id="prReason" placeholder="Low stock / New item / Customer demand">
+        </div>
+
+      </div>
+    </form>
+
+    <div class="modal-foot">
+      <button class="btn ghost" data-close>Cancel</button>
+      <button class="btn" id="savePurchaseItem">
+        <i class="fa-solid fa-check"></i> Save
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Remove Purchase Modal  -->
+ <section class="modal" id="removePurchaseModal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title danger">
+        <i class="fa-solid fa-triangle-exclamation"></i> Remove Item
+      </div>
+      <button class="icon-btn" data-close>
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <p>
+        Remove <b id="removeItemName"></b> from this purchase request?
+      </p>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn ghost" data-close>Cancel</button>
+      <button class="btn danger" id="confirmRemoveItem">
+        <i class="fa-solid fa-trash"></i> Remove
+      </button>
+    </div>
+  </div>
+</section>
+  <!-- Purchase Modals End here  -->
+   <section class="modal" id="viewStockModal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title">
+        <i class="fa-regular fa-eye"></i> Stock Details
+      </div>
+      <button class="icon-btn" data-close>
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="profile-grid">
+        <div class="profile-row"><span>Product</span><b id="vName"></b></div>
+        <div class="profile-row"><span>Category</span><b id="vCategory"></b></div>
+        <div class="profile-row"><span>SKU</span><b id="vSku"></b></div>
+        <div class="profile-row"><span>Available Stock</span><b id="vStock"></b></div>
+        <div class="profile-row"><span>Reorder Level</span><b id="vMin"></b></div>
+        <div class="profile-row"><span>Status</span><b id="vStatus"></b></div>
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn ghost" data-close>Close</button>
+    </div>
+  </div>
+</section>
+<!-- Edit Modal  -->
+<section class="modal" id="editStockModal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title">
+        <i class="fa-regular fa-pen-to-square"></i> Edit Stock
+      </div>
+      <button class="icon-btn" data-close>
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <form class="modal-body" id="editStockForm">
+      <div class="form-grid">
+        <div class="form-field full">
+          <label>Product Name</label>
+          <input id="eName" required />
+        </div>
+
+        <div class="form-field">
+          <label>Category</label>
+          <input id="eCategory" />
+        </div>
+
+        <div class="form-field">
+          <label>SKU</label>
+          <input id="eSku" />
+        </div>
+
+        <div class="form-field">
+          <label>Stock</label>
+          <input type="number" id="eStock" min="0" />
+        </div>
+
+        <div class="form-field">
+          <label>Reorder Level</label>
+          <input type="number" id="eMinStock" min="0" />
+        </div>
+      </div>
+    </form>
+
+   <div class="modal-foot">
+  <button class="btn ghost" data-close>Cancel</button>
+  <button class="btn primary" id="saveEdit">
+    <i class="fa-solid fa-check"></i> Save
+  </button>
+</div>
+
+  </div>
+</section>
+<!-- delete modal  -->
+ <section class="modal" id="deleteStockModal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title danger">
+        <i class="fa-solid fa-triangle-exclamation"></i> Delete Stock Item
+      </div>
+      <button class="icon-btn" data-close>
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <p>
+        You are about to delete <b id="dName"></b>.  
+        This action cannot be undone.
+      </p>
+    </div>
+
+    <div class="modal-foot">
+  <button class="btn ghost" data-close>Cancel</button>
+  <button class="btn danger" id="confirmDelete">
+    <i class="fa-solid fa-trash"></i> Confirm Delete
+  </button>
+</div>
+
+  </div>
+</section>
+
+    <!-- end of Table modals  -->
+
+    <!-- start End of stock Alert  -->
+<!-- LOW STOCK WARNING MODAL -->
+<section class="modal" id="lowStockModal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title warning">
+        <i class="fa-solid fa-triangle-exclamation"></i> Low Stock Alert
+      </div>
+      <button class="icon-btn" data-close>
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <p style="margin-bottom:.6rem">
+        The following products have reached or fallen below their reorder level:
+      </p>
+
+      <ul id="lowStockList" class="low-stock-list"></ul>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn ghost" data-close>Close</button>
+      <a class="btn" href="purchase.html">
+        <i class="fa-solid fa-cart-shopping"></i> Reorder
+      </a>
+    </div>
+  </div>
+</section>
+    <!-- End ofEnd of stock modal  -->
+    <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+
+    <!-- User Profile Modal -->
+    <section class="modal" id="profileModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-title"><i class="fa-regular fa-id-badge"></i> User Profile</div>
+                <button class="icon-btn" data-close aria-label="Close profile modal"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-grid">
+                    <div class="profile-row"><span>Full Name</span><b id="pName">User X</b></div>
+                    <div class="profile-row"><span>Email</span><b id="pEmail">userx@naleng.co.tz</b></div>
+                    <div class="profile-row"><span>Role</span><b id="pRole">Cashier / Admin</b></div>
+                    <div class="profile-row"><span>Branch</span><b id="pBranch">Dar es Salaam</b></div>
+                </div>
+                <div class="hint">
+                    Tip: Connect this to your backend session (JWT / cookies) for live user details.
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn ghost" data-close>Close</button>
+                <a class="btn" href="settings.html">Manage Account</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logout Confirmation Modal -->
+    <section class="modal" id="logoutModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-title danger"><i class="fa-solid fa-triangle-exclamation"></i> Confirm Logout</div>
+                <button class="icon-btn" data-close aria-label="Close logout modal"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="logout-msg">
+                    You are about to logout from <b>Naleng AutoPOS</b>. Any unsaved changes may be lost.
+                    Are you sure you want to continue?
+                </p>
+                <div class="error-box" id="logoutError" hidden>
+                    <i class="fa-solid fa-circle-xmark"></i>
+                    <span>Logout cancelled. You are still signed in.</span>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn ghost" id="logoutCancel">Cancel</button>
+                <button class="btn danger" id="logoutConfirm">Yes, Logout</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- App JS -->
+    <script src="./js/main.js" defer></script>
+    <script src="./js/pos.js" defer></script>
+    <script src="./js/stock.js" defer></script>
+    <script src="./js/purchase.js" defer></script>
+     <script>
+     /* =========================================================
+   NAVBAR CONTROLS + THEME TOGGLE
+   Adds functional logic for:
+   - Sidebar toggle
+   - Theme switch
+   - Mobile sidebar behavior
+   - Accessibility states
+========================================================= */
+
+(function(){
+
+ /* -----------------------------
+   SIDEBAR TOGGLE
+------------------------------*/
+function setupNavbarToggle(){
+
+  const toggle  = document.getElementById("sidebarToggle");
+  const sidebar = document.getElementById("sidebar");
+
+  if(!toggle || !sidebar) return;
+
+  toggle.addEventListener("click", function(e){
+    e.preventDefault();
+
+    /* toggle body state */
+    document.body.classList.toggle("sidebar-open");
+
+    const isOpen = document.body.classList.contains("sidebar-open");
+
+    /* toggle sidebar class */
+    if(isOpen){
+      sidebar.classList.add("open");
+    }else{
+      sidebar.classList.remove("open");
+    }
+
+    toggle.setAttribute("aria-expanded", isOpen);
+  });
+
+  /* click outside closes sidebar */
+  document.addEventListener("click", function(e){
+
+    if(
+      document.body.classList.contains("sidebar-open") &&
+      !sidebar.contains(e.target) &&
+      !toggle.contains(e.target)
+    ){
+      document.body.classList.remove("sidebar-open");
+      sidebar.classList.remove("open");
+      toggle.setAttribute("aria-expanded","false");
+    }
+
+  });
+
+}
+  /* -----------------------------
+     THEME TOGGLE (LIGHT / DARK)
+  ------------------------------*/
+  function setupThemeToggle(){
+
+    const btn = document.getElementById("themeToggle");
+
+    if(!btn) return;
+
+    const root = document.body;
+
+    const STORAGE_KEY = "naliway-theme";
+
+    function applyTheme(theme){
+
+      if(theme === "dark"){
+        root.classList.add("dark");
+      }else{
+        root.classList.remove("dark");
+      }
+
+      localStorage.setItem(STORAGE_KEY, theme);
+
+      btn.setAttribute("aria-pressed", theme === "dark");
+    }
+
+    /* load saved theme */
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if(saved){
+      applyTheme(saved);
+    }else{
+
+      /* auto detect system theme */
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      applyTheme(prefersDark ? "dark" : "light");
+    }
+
+    /* toggle theme */
+    btn.addEventListener("click", function(){
+
+      const isDark = root.classList.contains("dark");
+
+      applyTheme(isDark ? "light" : "dark");
+
+    });
+
+  }
+
+
+  /* -----------------------------
+     NAVBAR SHADOW ON SCROLL
+  ------------------------------*/
+  function setupNavbarScrollEffect(){
+
+    const topbar = document.getElementById("topbar");
+
+    if(!topbar) return;
+
+    window.addEventListener("scroll", ()=>{
+
+      if(window.scrollY > 10){
+        topbar.classList.add("scrolled");
+      }else{
+        topbar.classList.remove("scrolled");
+      }
+
+    });
+
+  }
+
+
+  /* -----------------------------
+     INITIALIZE NAVBAR FEATURES
+  ------------------------------*/
+  function initializeNavbar(){
+
+    setupNavbarToggle();
+    setupThemeToggle();
+    setupNavbarScrollEffect();
+
+  }
+
+  document.addEventListener("DOMContentLoaded", initializeNavbar);
+
+})();
+    </script>
+
+</body>
+
+</html>

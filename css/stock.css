@@ -1,0 +1,602 @@
+/* ==================================================
+   STOCK LEVELS – Naleng AutoPOS
+   Mobile-first | Responsive Card Table
+================================================== */
+
+/* ===== SECTION ===== */
+.pos-stock {
+  padding: clamp(1rem, 3vw, 2.2rem);
+}
+
+.pos-stock-header h1 {
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  margin-bottom: .25rem;
+}
+
+.pos-stock-header p {
+  color: var(--muted);
+  max-width: 620px;
+}
+
+/* ===== CARD ===== */
+.pos-card {
+  margin-top: 1.4rem;
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow2);
+  overflow: hidden;
+}
+
+/* ===== TOOLBAR ===== */
+.pos-table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.pos-table-info {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  font-weight: 600;
+}
+
+.pos-table-actions input {
+  padding: .55rem .8rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--text);
+  min-width: 220px;
+}
+
+/* ===== TABLE (DESKTOP DEFAULT) ===== */
+.pos-table-wrap {
+  overflow-x: auto;
+}
+
+.pos-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 820px;
+}
+
+.pos-table thead {
+  background: var(--panel2);
+}
+
+.pos-table th,
+.pos-table td {
+  padding: .8rem .9rem;
+  text-align: left;
+  font-size: .92rem;
+}
+
+.pos-table tbody tr {
+  border-top: 1px solid var(--line);
+}
+
+.pos-table tbody tr:hover {
+  background: rgba(0,0,0,.03);
+}
+
+.align-right {
+  text-align: right;
+}
+
+/* ===== STATUS ===== */
+.stock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .25rem .65rem;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.stock-ok {
+  background: rgba(0,200,120,.18);
+  color: #0a7a4b;
+}
+
+.stock-low {
+  background: rgba(255,176,32,.22);
+  color: #a86400;
+}
+
+.stock-out {
+  background: rgba(255,59,107,.22);
+  color: #b52b49;
+}
+
+/* ===== ACTIONS ===== */
+.pos-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: .5rem;
+}
+
+.pos-action-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: .95rem;
+  color: var(--muted);
+}
+
+.pos-action-btn:hover {
+  color: var(--accent);
+}
+
+.pos-action-btn.danger:hover {
+  color: var(--danger);
+}
+
+/* ==================================================
+   MOBILE CARD TABLE (<= 768px)
+================================================== */
+@media (max-width: 768px) {
+
+  .pos-table {
+    min-width: 100%;
+    border: none;
+  }
+
+  .pos-table thead {
+    display: none;
+  }
+
+  .pos-table tbody,
+  .pos-table tr,
+  .pos-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .pos-table tr {
+    background: var(--panel);
+    margin-bottom: 1rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow2);
+    padding: .75rem .8rem;
+  }
+
+  .pos-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .45rem 0;
+    border: none;
+    font-size: .9rem;
+  }
+
+  .pos-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--muted);
+    margin-right: .75rem;
+    white-space: nowrap;
+  }
+
+  .align-right {
+    text-align: left;
+  }
+
+  .pos-actions {
+    justify-content: flex-start;
+    gap: .8rem;
+  }
+
+  .pos-action-btn {
+    font-size: 1.1rem;
+  }
+
+  .pos-table-actions input {
+    width: 100%;
+    min-width: unset;
+  }
+}
+/* =========================
+   STOCK MODAL FIXES
+========================= */
+.modal[aria-hidden="true"] {
+  display: none;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 60;
+}
+
+.modal-card {
+  width: min(92vw, 520px);
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.modal-body p {
+  color: var(--text);
+  line-height: 1.5;
+}
+/* end modal style  */
+
+/* ==================================================
+   MODAL SYSTEM – Naleng AutoPOS
+   Overlay + Card Flow
+================================================== */
+
+/* ===== OVERLAY ===== */
+.modal-backdrop,
+#stockModalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 15, 30, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 55;
+}
+
+/* ===== MODAL WRAPPER ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 60;
+  padding: 1rem;
+}
+
+/* Hidden state */
+.modal[aria-hidden="true"] {
+  display: none;
+}
+
+/* ===== MODAL CARD ===== */
+.modal-card {
+  width: min(92vw, 520px);
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: modalIn .25s ease;
+}
+
+/* ===== HEADER ===== */
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .9rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel2);
+}
+
+.modal-title {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 700;
+  font-size: .95rem;
+}
+
+.modal-title i {
+  color: var(--accent);
+}
+
+/* Danger header */
+.modal-title.danger i {
+  color: var(--danger);
+}
+
+/* ===== BODY ===== */
+.modal-body {
+  padding: 1.1rem 1.2rem;
+}
+
+.modal-body p {
+  color: var(--text);
+  line-height: 1.55;
+}
+
+/* Reuse profile-grid nicely */
+.modal-body .profile-grid {
+  display: grid;
+  gap: .65rem;
+}
+
+.profile-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .45rem .55rem;
+  border-radius: 10px;
+  background: var(--panel2);
+  font-size: .9rem;
+}
+
+.profile-row span {
+  color: var(--muted);
+}
+
+/* ===== FOOTER ===== */
+.modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: .6rem;
+  padding: .85rem 1.1rem;
+  border-top: 1px solid var(--line);
+  background: var(--panel2);
+}
+
+/* ===== BUTTONS (MATCH DASHBOARD) ===== */
+.modal .btn {
+  padding: .5rem .95rem;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  background: var(--accent);
+  color: #fff;
+}
+
+.modal .btn.ghost {
+  background: transparent;
+  color: var(--muted);
+}
+
+.modal .btn.danger {
+  background: var(--danger);
+}
+
+/* Hover */
+.modal .btn:hover {
+  opacity: .92;
+}
+
+/* ===== ICON BUTTON ===== */
+.modal .icon-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.modal .icon-btn:hover {
+  color: var(--accent);
+}
+
+/* ===== ANIMATION ===== */
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==================================================
+   MOBILE TUNING
+================================================== */
+@media (max-width: 480px) {
+
+  .modal-card {
+    width: 100%;
+    border-radius: 16px;
+  }
+
+  .modal-head,
+  .modal-foot {
+    padding: .75rem .9rem;
+  }
+
+  .modal-body {
+    padding: .9rem;
+  }
+
+  .profile-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+
+/* ==================================================
+   EDIT MODAL FORM – Naleng AutoPOS
+   UI-consistent | Mobile-first
+================================================== */
+
+/* Grid spacing refinement */
+#editStockModal .form-grid {
+  display: grid;
+  gap: .9rem;
+}
+
+/* Base field wrapper */
+#editStockModal .form-field {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+
+/* Labels */
+#editStockModal label {
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: .2px;
+}
+
+/* Inputs */
+#editStockModal input {
+  width: 100%;
+  padding: .65rem .75rem;
+
+  border-radius: 12px;
+  border: 1px solid var(--line);
+
+  background: var(--panel2);
+  color: var(--text);
+
+  font-size: .92rem;
+  font-weight: 500;
+
+  transition:
+    border-color .2s ease,
+    box-shadow .2s ease,
+    background .2s ease;
+}
+
+/* Placeholder */
+#editStockModal input::placeholder {
+  color: rgba(255,255,255,.45);
+}
+
+/* Focus state (matches POS + Products forms) */
+#editStockModal input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--panel);
+  box-shadow: 0 0 0 3px var(--focus);
+}
+
+/* Disabled (future-proof) */
+#editStockModal input:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* Full-width field */
+#editStockModal .form-field.full {
+  grid-column: 1 / -1;
+}
+
+/* ==================================================
+   MOBILE TUNING
+================================================== */
+@media (max-width: 480px) {
+
+  #editStockModal input {
+    padding: .75rem .8rem;
+    font-size: .95rem;
+  }
+
+  #editStockModal label {
+    font-size: .75rem;
+  }
+}
+  .btn.primary {
+  background: var(--accent);
+  color: #097603;
+}
+  .btn.danger {
+  background: var(--accent);
+  color: #ff2a04;
+}
+/* ==================================================
+   LOW STOCK WARNING MODAL
+================================================== */
+
+.modal-title.warning i {
+  color: var(--warn);
+}
+
+.low-stock-list {
+  list-style: none;
+  padding: 0;
+  margin: .4rem 0 0;
+  display: grid;
+  gap: .45rem;
+}
+
+.low-stock-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: .45rem .6rem;
+  border-radius: 10px;
+  background: var(--panel2);
+  font-size: .9rem;
+}
+
+.low-stock-list li b {
+  color: var(--text);
+}
+
+.low-stock-list span {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* Mobile tuning */
+@media (max-width: 480px) {
+  .low-stock-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ==================================================
+   LOW STOCK MODAL – ALIGN WITH EDIT & DELETE MODALS
+================================================== */
+
+/* Remove special warning color – inherit standard modal style */
+#lowStockModal .modal-title.warning {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* Match icon color to edit/delete style */
+#lowStockModal .modal-title.warning i {
+  color: var(--danger);
+}
+
+/* Ensure header background matches others */
+#lowStockModal .modal-head {
+  background: var(--panel2);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Body text consistency */
+#lowStockModal .modal-body p {
+  color: var(--text);
+}
+
+/* List rows match profile-row feel */
+#lowStockModal .low-stock-list li {
+  background: var(--panel2);
+  border-radius: 10px;
+}
+
+/* Stock count emphasis (same danger tone as delete) */
+#lowStockModal .low-stock-list span {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* Footer buttons align with other modals */
+#lowStockModal .modal-foot .btn {
+  font-weight: 600;
+}
+
+/* Primary action styled like Edit modal save */
+#lowStockModal .modal-foot .btn:not(.ghost) {
+  background: var(--accent);
+  color: #04bc4b;
+}
+
+/* Hover consistency */
+#lowStockModal .modal-foot .btn:hover {
+  opacity: .92;
+}
+

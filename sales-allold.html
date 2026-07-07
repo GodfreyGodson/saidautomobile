@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Naleng AutoPOS — Dashboard</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/products.css">
+    <link rel="stylesheet" href="./css/products-all.css">
+    <link rel="stylesheet" href="./css/view-sold-products.css">
+</head>
+
+<body>
+    <!-- =========================
+       NAVBAR COMPONENT
+  ========================== -->
+    <header class="topbar" id="topbar">
+        <div class="topbar-left">
+            <button class="icon-btn" id="sidebarToggle" aria-label="Toggle sidebar">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="brand">
+                <span class="brand-mark"><i class="fa-solid fa-gauge-high"></i></span>
+                <span class="brand-text">Naleng <b>AutoPOS</b></span>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+                <span class="theme-dot"></span>
+                <span class="theme-label">Theme</span>
+            </button>
+
+            <div class="user-area">
+                <button class="user-btn" id="userMenuBtn" aria-label="User menu" aria-expanded="false">
+                    <span class="user-avatar"><i class="fa-solid fa-user"></i></span>
+                    <span class="user-name">User X</span>
+                    <i class="fa-solid fa-chevron-down chevron"></i>
+                </button>
+
+                <div class="dropdown" id="userDropdown" role="menu" aria-hidden="true">
+                    <a class="dropdown-item" href="profile.html" data-action="profile">
+                        <i class="fa-regular fa-id-badge"></i> User Profile
+                    </a>
+                    <a class="dropdown-item danger" href="logout.html" data-action="logout">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================
+       APP LAYOUT WRAPPER
+  ========================== -->
+    <div class="app">
+
+        <!-- =========================
+         SIDEBAR COMPONENT
+    ========================== -->
+        <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+            <div class="sidebar-head">
+                <div class="sidebar-title">
+                    <div class="chip"><i class="fa-solid fa-car"></i></div>
+                    <div>
+                        <div class="sidebar-name">AutoPOS Menu</div>
+                        <div class="sidebar-sub">Parts • Lubricants • Services</div>
+                    </div>
+                </div>
+
+                <div class="sidebar-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input id="navSearch" type="search" placeholder="Search menu..." aria-label="Search menu">
+                </div>
+            </div>
+
+            <nav class="nav" id="navLinks">
+                <div class="nav-group">Core</div>
+                <a class="nav-link " href="index.html">
+                    <i class="fa-solid fa-chart-line"></i><span>Dashboard</span>
+                </a>
+                <a class="nav-link" href="pos.html">
+                    <i class="fa-solid fa-cash-register"></i><span>POS Sales</span>
+                </a>
+                <a class="nav-link active" href="view-sold-products.html">
+                    <i class="fa-solid fa-eye"></i><span>View Sales</span>
+                </a>
+                <a class="nav-link" href="invoices.html">
+                    <i class="fa-solid fa-file-invoice-dollar"></i><span>Invoices</span>
+                </a>
+                <a class="nav-link" href="customers.html">
+                    <i class="fa-solid fa-users"></i><span>Customers</span>
+                </a>
+                <a class="nav-link" href="suppliers.html">
+                    <i class="fa-solid fa-truck-field"></i><span>Suppliers</span>
+                </a>
+                <a class="nav-link" href="suppliers-add.html">
+                    <i class="fa-solid fa-warehouse"></i>
+                    <span>Add Supplier</span>
+                </a>
+                <div class="nav-group">Inventory</div>
+                <a class="nav-link" href="products.html">
+                    <i class="fa-solid fa-boxes-stacked"></i><span>Add Products / Parts</span>
+                </a>
+                <a class="nav-link  active" href="products-all.html">
+                    <i class="fa-solid fa-eye"></i><span>View Products / Parts</span>
+                </a>
+                <a class="nav-link" href="lubricants.html">
+                    <i class="fa-solid fa-oil-can"></i><span>Lubricants</span>
+                </a>
+                <a class="nav-link" href="stock.html">
+                    <i class="fa-solid fa-warehouse"></i><span>Stock Levels</span>
+                </a>
+                <a class="nav-link" href="purchase.html">
+                    <i class="fa-solid fa-cart-shopping"></i><span>Purchase Orders</span>
+                </a>
+                <a class="nav-link" href="receiving.html">
+                    <i class="fa-solid fa-clipboard-check"></i><span>Goods Receiving</span>
+                </a>
+
+                <div class="nav-group">Operations</div>
+                <a class="nav-link" href="services.html">
+                    <i class="fa-solid fa-screwdriver-wrench"></i><span>Services / Work Orders</span>
+                </a>
+                <a class="nav-link" href="returns.html">
+                    <i class="fa-solid fa-rotate-left"></i><span>Returns & Refunds</span>
+                </a>
+                <a class="nav-link" href="expenses.html">
+                    <i class="fa-solid fa-receipt"></i><span>Expenses</span>
+                </a>
+
+                <div class="nav-group">Insights</div>
+                <a class="nav-link" href="reports.html">
+                    <i class="fa-solid fa-chart-pie"></i><span>Reports</span>
+                </a>
+                <a class="nav-link" href="analytics.html">
+                    <i class="fa-solid fa-wave-square"></i><span>Analytics</span>
+                </a>
+
+                <div class="nav-group">System</div>
+                <a class="nav-link" href="settings.html">
+                    <i class="fa-solid fa-gear"></i><span>Settings</span>
+                </a>
+                <a class="nav-link" href="users.html">
+                    <i class="fa-solid fa-user-shield"></i><span>Users & Roles</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-foot">
+                <div class="status-pill">
+                    <span class="dot"></span>
+                    <span>System Online</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- =========================
+         MAIN CONTENT COMPONENT
+    ========================== -->
+        <!-- =========================
+   PRODUCTS – MAIN CONTENT (LIST)
+========================= -->
+        <section class="pos-add-product products-list">
+
+            <!-- HEADER -->
+            <header class="pos-add-header products-header">
+                <div>
+                    <h1>Products Sold</h1>
+                    <p>View sold items, track sales quantities, monitor remaining stock, and manage product sales
+                        records.</p>
+                </div>
+
+
+                <button class="pos-btn pos-sell" onclick="window.location.href='pos.html'">
+  <i class="fa-solid fa-plus"></i>
+  Sell Product
+</button>
+
+            </header>
+
+            <!-- SEARCH + META -->
+            <div class="pos-products-toolbar">
+                <div class="pos-customer-search pos-products-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input id="productSearch" type="search" placeholder="Search by product name…" autocomplete="off" />
+                </div>
+
+                <div class="pos-products-meta">
+                    <span class="meta-pill">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        <b id="productsCount">0</b> items
+                    </span>
+                </div>
+            </div>
+
+            <!-- BULK ACTION BAR -->
+            <div class="pos-bulk-bar" id="bulkBar" hidden>
+                <span>
+                    <b id="bulkSelectedCount">0</b> products selected
+                </span>
+
+                <button class="btn danger" id="bulkDeleteBtn">
+                    <i class="fa-solid fa-trash"></i> Delete Selected
+                </button>
+            </div>
+
+            <!-- TABLE (desktop / tablet) -->
+            <div class="pos-form pos-products-table">
+                <div class="pos-table-wrap">
+                    <table class="pos-table" id="productsTable">
+                        <thead>
+                            <tr>
+                                <!-- Bulk select -->
+                                <th class="chk-col">
+                                    <input type="checkbox" id="selectAllProducts" />
+                                </th>
+
+                                <th>#</th>
+                                <th>Product</th>
+
+                                <th class="num">Sell</th>
+                                <th class="num">Sold Qty</th>
+                                <th class="num">Remaining</th>
+                                <th>Date</th>
+
+                                <th class="actions-head">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="productsBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- EMPTY STATE -->
+                <div class="pos-empty" id="productsEmpty" hidden>
+                    <i class="fa-solid fa-box-open"></i>
+                    <p>No products found</p>
+                </div>
+            </div>
+
+            <!-- CARDS (mobile) -->
+            <div class="pos-products-cards" id="productsCards" aria-live="polite"></div>
+
+            <!-- PAGINATION -->
+            <div class="pos-pagination" id="productsPagination">
+                <button class="page-btn" id="prevPage" disabled>
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <span class="page-info" id="pageInfo">Page 1 of 1</span>
+
+                <button class="page-btn" id="nextPage" disabled>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+
+        </section>
+
+        <!-- =========================
+   MODALS + BACKDROP
+========================= -->
+        <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+
+        <!-- ADD / EDIT PRODUCT MODAL -->
+      <section class="modal" id="productFormModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-card">
+  <div class="modal-head">
+    <div class="modal-title">
+      <i class="fa-solid fa-eye"></i> Sale Details
+    </div>
+    <button class="icon-btn" data-close aria-label="Close">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <div class="modal-body">
+    <div class="customer-view-card product-view-card">
+      <div class="customer-avatar product-avatar">
+        <i class="fa-solid fa-cart-shopping"></i>
+      </div>
+
+      <!-- Product name -->
+      <h3 id="vpName">Product Name</h3>
+
+      <!-- Context badges -->
+      <div class="vp-badges">
+        <!-- JS fills these -->
+        <span class="badge-chip" id="vpCategory">Sold Item</span>
+        <span class="badge-chip" id="vpSKU">Invoice Ref</span>
+      </div>
+
+      <!-- Sale metrics -->
+      <div class="customer-view-grid">
+
+        <!-- Unit selling price -->
+        <div class="view-row">
+          <i class="fa-solid fa-tag"></i>
+          <span>
+            <b>Unit Price:</b>
+            <span id="vpSell"></span>
+          </span>
+        </div>
+
+        <!-- Quantity sold -->
+        <div class="view-row">
+          <i class="fa-solid fa-arrow-up-wide-short"></i>
+          <span>
+            <b>Quantity Sold:</b>
+            <span id="vpStock"></span>
+          </span>
+        </div>
+
+        <!-- Remaining stock -->
+        <div class="view-row">
+          <i class="fa-solid fa-warehouse"></i>
+          <span>
+            <b>Remaining Stock:</b>
+            <span id="vpMinStock"></span>
+          </span>
+        </div>
+
+        <!-- Sale date -->
+        <div class="view-row">
+          <i class="fa-solid fa-calendar-day"></i>
+          <span>
+            <b>Sale Date:</b>
+            <span id="vpBuy"></span>
+          </span>
+        </div>
+
+      </div>
+
+      <!-- Notes -->
+      <div class="view-hint">
+        <i class="fa-solid fa-circle-info"></i>
+        <span id="vpDesc">Sale notes</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-foot">
+    <button class="btn ghost" data-close>Close</button>
+    <button class="btn" id="editFromViewBtn">
+      <i class="fa-solid fa-pen"></i> Edit Sale
+    </button>
+  </div>
+</div>
+
+</section>
+
+
+        <!-- VIEW PRODUCT MODAL -->
+        <section class="modal modal-view" id="viewProductModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title">
+        <i class="fa-solid fa-eye"></i> Sale Details
+      </div>
+      <button class="icon-btn" data-close aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="customer-view-card product-view-card">
+        <div class="customer-avatar product-avatar">
+          <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+
+        <h3 id="vpName">Product Name</h3>
+
+        <div class="vp-badges">
+          <span class="badge-chip" id="vpCategory">Sold Item</span>
+          <span class="badge-chip" id="vpSKU">Invoice Ref</span>
+        </div>
+
+        <div class="customer-view-grid">
+          <div class="view-row">
+            <i class="fa-solid fa-tag"></i>
+            <span><b>Unit Price:</b> <span id="vpSell"></span></span>
+          </div>
+          <div class="view-row">
+            <i class="fa-solid fa-arrow-up-wide-short"></i>
+            <span><b>Quantity Sold:</b> <span id="vpStock"></span></span>
+          </div>
+          <div class="view-row">
+            <i class="fa-solid fa-warehouse"></i>
+            <span><b>Remaining Stock:</b> <span id="vpMinStock"></span></span>
+          </div>
+          <div class="view-row">
+            <i class="fa-solid fa-calendar-day"></i>
+            <span><b>Sale Date:</b> <span id="vpBuy"></span></span>
+          </div>
+        </div>
+
+        <div class="view-hint">
+          <i class="fa-solid fa-circle-info"></i>
+          <span id="vpDesc">Sale notes</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn ghost" data-close>Close</button>
+      <button class="btn" id="editFromViewBtn">
+        <i class="fa-solid fa-pen"></i> Edit Sale
+      </button>
+    </div>
+  </div>
+</section>
+
+        <!-- DELETE PRODUCT MODAL -->
+   <section class="modal" id="deleteProductModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title danger">
+        <i class="fa-solid fa-triangle-exclamation"></i> Delete Sale Record
+      </div>
+      <button class="icon-btn" data-close aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <p class="del-lead">You are about to delete this sale:</p>
+
+      <div class="view-hint del-box">
+        <i class="fa-solid fa-receipt"></i>
+        <div>
+          <div id="dpName" class="del-name">Product Name</div>
+          <small id="dpSKU" class="del-sub">Sale reference</small>
+        </div>
+      </div>
+
+      <p class="del-warn">This action cannot be undone.</p>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn ghost" data-close>Cancel</button>
+      <button class="btn danger" id="confirmDeleteProduct">
+        <i class="fa-solid fa-trash"></i> Delete Sale
+      </button>
+    </div>
+  </div>
+</section>
+    <!-- Bulky Delete  -->
+        <section class="modal" id="bulkDeleteModal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title danger">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        Delete Sale Records
+      </div>
+      <button class="icon-btn" data-close>
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <p id="bulkDeleteMessage"></p>
+      <p style="color:#b91c1c;font-weight:900;">
+        This action cannot be undone.
+      </p>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn ghost" data-close>Cancel</button>
+      <button class="btn danger" id="confirmBulkDelete">
+        <i class="fa-solid fa-trash"></i> Delete Records
+      </button>
+    </div>
+  </div>
+</section>
+
+
+
+    </div>
+
+    <!-- =========================
+       FOOTER COMPONENT
+  ========================== -->
+    <footer class="footer">
+        <div>© <span id="year"></span> Naleng AutoPOS</div>
+        <div>Developed &amp; Managed by <b>Naleng Technology</b></div>
+    </footer>
+
+    <!-- =========================
+       MODALS COMPONENT
+  ========================== -->
+    <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+
+    <!-- User Profile Modal -->
+    <section class="modal" id="profileModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-title"><i class="fa-regular fa-id-badge"></i> User Profile</div>
+                <button class="icon-btn" data-close aria-label="Close profile modal"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-grid">
+                    <div class="profile-row"><span>Full Name</span><b id="pName">User X</b></div>
+                    <div class="profile-row"><span>Email</span><b id="pEmail">userx@naleng.co.tz</b></div>
+                    <div class="profile-row"><span>Role</span><b id="pRole">Cashier / Admin</b></div>
+                    <div class="profile-row"><span>Branch</span><b id="pBranch">Dar es Salaam</b></div>
+                </div>
+                <div class="hint">
+                    Tip: Connect this to your backend session (JWT / cookies) for live user details.
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn ghost" data-close>Close</button>
+                <a class="btn" href="settings.html">Manage Account</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logout Confirmation Modal -->
+    <section class="modal" id="logoutModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-title danger"><i class="fa-solid fa-triangle-exclamation"></i> Confirm Logout</div>
+                <button class="icon-btn" data-close aria-label="Close logout modal"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="logout-msg">
+                    You are about to logout from <b>Naleng AutoPOS</b>. Any unsaved changes may be lost.
+                    Are you sure you want to continue?
+                </p>
+                <div class="error-box" id="logoutError" hidden>
+                    <i class="fa-solid fa-circle-xmark"></i>
+                    <span>Logout cancelled. You are still signed in.</span>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn ghost" id="logoutCancel">Cancel</button>
+                <button class="btn danger" id="logoutConfirm">Yes, Logout</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- App JS -->
+    <script src="./js/main.js" defer></script>
+    <script src="./js/pos.js" defer></script>
+    <script src="./js/products-all.js" defer></script>
+    <script src="./js/view-sold-products.js" defer></script>
+
+
+</body>
+
+</html>

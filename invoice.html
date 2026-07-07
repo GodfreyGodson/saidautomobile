@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naleng AutoPOS — Sales Invoice</title>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- Base Styles -->
+  <link rel="stylesheet" href="./css/main.css" />
+  <!-- Invoice Styles -->
+  <link rel="stylesheet" href="./css/create-invoice.css" />
+</head>
+
+<body>
+  <!-- ========================= NAVBAR ========================= -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" id="sidebarToggle" aria-label="Toggle sidebar">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="brand">
+        <span class="brand-mark"><i class="fa-solid fa-gauge-high"></i></span>
+        <span class="brand-text">Naleng <b>AutoPOS</b></span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+        <span class="theme-dot"></span>
+        <span class="theme-label">Theme</span>
+      </button>
+
+      <div class="user-area">
+        <button class="user-btn" id="userMenuBtn" aria-label="User menu" aria-expanded="false">
+          <span class="user-avatar"><i class="fa-solid fa-user"></i></span>
+          <span class="user-name">Loading...</span>
+          <i class="fa-solid fa-chevron-down chevron"></i>
+        </button>
+
+        <div class="dropdown" id="userDropdown" role="menu" aria-hidden="true">
+          <a class="dropdown-item" href="profile.html" data-action="profile">
+            <i class="fa-regular fa-id-badge"></i> User Profile
+          </a>
+          <a class="dropdown-item danger" href="logout.html" data-action="logout">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================= APP WRAPPER ========================= -->
+  <div class="app">
+    <!-- ========================= SIDEBAR ========================= -->
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+      <div class="sidebar-head">
+        <div class="sidebar-title">
+          <div class="chip"><i class="fa-solid fa-car"></i></div>
+          <div>
+            <div class="sidebar-name">AutoPOS Menu</div>
+            <div class="sidebar-sub">Parts • Lubricants • Services</div>
+          </div>
+        </div>
+
+        <div class="sidebar-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="navSearch" type="search" placeholder="Search menu..." aria-label="Search menu">
+        </div>
+      </div>
+
+      <nav class="nav" id="navLinks">
+        <div class="nav-group">Core</div>
+        <a class="nav-link" href="index.html"><i class="fa-solid fa-chart-line"></i><span>Dashboard</span></a>
+        <a class="nav-link" href="pos.html"><i class="fa-solid fa-cash-register"></i><span>POS Sales</span></a>
+        <a class="nav-link" href="view-sold-products.html"><i class="fa-solid fa-eye"></i><span>View Sales</span></a>
+        <a class="nav-link" href="invoices.html"><i class="fa-solid fa-file-invoice-dollar"></i><span>Invoices</span></a>
+        <a class="nav-link active" href="create-invoice.html">
+          <i class="fa-solid fa-receipt"></i><span>Sales Invoice</span>
+        </a>
+        <a class="nav-link" href="customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+        <a class="nav-link" href="customers.html"><i class="fa-solid fa-id-card"></i><span>Add Customer</span></a>
+        <a class="nav-link" href="suppliers.html"><i class="fa-solid fa-truck-field"></i><span>Suppliers</span></a>
+        <a class="nav-link" href="suppliers-add.html"><i class="fa-solid fa-warehouse"></i><span>Add Supplier</span></a>
+
+        <div class="nav-group">Inventory</div>
+        <a class="nav-link" href="products.html"><i class="fa-solid fa-boxes-stacked"></i><span>Add Products / Parts</span></a>
+        <a class="nav-link" href="products-all.html"><i class="fa-solid fa-eye"></i><span>View Products / Parts</span></a>
+        <a class="nav-link" href="lubricants.html"><i class="fa-solid fa-oil-can"></i><span>Lubricants</span></a>
+        <a class="nav-link" href="stock.html"><i class="fa-solid fa-warehouse"></i><span>Stock Levels</span></a>
+        <a class="nav-link" href="purchase.html"><i class="fa-solid fa-cart-shopping"></i><span>Purchase Orders</span></a>
+        <a class="nav-link" href="receiving.html"><i class="fa-solid fa-clipboard-check"></i><span>Goods Receiving</span></a>
+
+        <div class="nav-group">Operations</div>
+        <a class="nav-link" href="services.html"><i class="fa-solid fa-screwdriver-wrench"></i><span>Services / Work Orders</span></a>
+        <a class="nav-link" href="returns.html"><i class="fa-solid fa-rotate-left"></i><span>Returns & Refunds</span></a>
+        <a class="nav-link" href="expenses.html"><i class="fa-solid fa-receipt"></i><span>Expenses</span></a>
+
+        <div class="nav-group">Insights</div>
+        <a class="nav-link" href="reports.html"><i class="fa-solid fa-chart-pie"></i><span>Reports</span></a>
+        <a class="nav-link" href="analytics.html"><i class="fa-solid fa-wave-square"></i><span>Analytics</span></a>
+
+        <div class="nav-group">System</div>
+        <a class="nav-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+        <a class="nav-link" href="users.html"><i class="fa-solid fa-user-shield"></i><span>Users & Roles</span></a>
+        <a class="nav-link" href="invoice-config.html"><i class="fa-solid fa-file-invoice"></i><span>Invoice Config</span></a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="status-pill"><span class="dot"></span><span>System Online</span></div>
+      </div>
+    </aside>
+
+    <!-- ========================= MAIN CONTENT ========================= -->
+    <main class="content" id="content">
+      <!-- Toast Container -->
+      <div id="toastContainer" style="position:fixed; top:80px; right:20px; z-index:9999;"></div>
+
+      <section class="invoice-page">
+        <section class="invoice-card">
+
+          <!-- ===== Deep Blue Header ===== -->
+          <header class="invoice-hero">
+            <div class="invoice-hero-title">
+              <h1>Loading Company...</h1>
+              <p class="invoice-hero-sub">TAX INVOICE</p>
+            </div>
+
+            <div class="invoice-hero-grid">
+              <!-- Business -->
+              <div class="invoice-hero-left">
+                <div class="biz-block">
+                  <div class="biz-name">Loading...</div>
+                  <div class="biz-lines">
+                    Loading address...
+                  </div>
+                </div>
+              </div>
+
+              <!-- Client -->
+              <div class="invoice-hero-right">
+                <div class="billto-head">
+                  <span class="billto-title">Bill To</span>
+                  <span class="billto-badge">Customer</span>
+                </div>
+
+                <div class="billto-lines" id="billToPreview">
+                  <div>Loading customer...</div>
+                </div>
+
+                <div class="hero-meta">
+                  <div class="meta-chip">
+                    <span>Invoice No</span>
+                    <b id="invoiceNumber">Loading...</b>
+                  </div>
+                  <div class="meta-chip">
+                    <span>Date</span>
+                    <b id="invoiceDate">Loading...</b>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <!-- ===== White Body ===== -->
+          <div class="invoice-body">
+
+            <!-- ===== Items ===== -->
+            <section class="invoice-section">
+              <div class="section-head">
+                <h2>Invoice Items</h2>
+                <div class="section-sub">Swipe the table on small screens to view all columns.</div>
+              </div>
+
+              <div class="invoice-table-wrap" role="region" aria-label="Invoice items table">
+                <div class="table-scroll-hint" aria-hidden="true">
+                  <i class="fa-solid fa-hand-pointer"></i>
+                  <span>Swipe to view more</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </div>
+
+                <div class="invoice-table-scroll" tabindex="0">
+                  <table class="invoice-table">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Product</th>
+                        <th class="num">Qty</th>
+                        <th class="num">Unit Price</th>
+                        <th class="num">Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td colspan="5" style="text-align:center; padding:20px; color:#6b7280;">
+                          <i class="fa-solid fa-spinner fa-spin"></i> Loading items...
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <!-- ===== Calculation ===== -->
+            <section class="invoice-summary" aria-label="Invoice totals">
+              <div class="sum-row"><span>Sub Total</span><b id="subTotal">0</b></div>
+              <div class="sum-row"><span>Discount</span><b id="discount">0</b></div>
+              <div class="sum-row"><span>VAT (18%)</span><b id="vat">0</b></div>
+              <div class="sum-grand">
+                <span>Grand Total</span>
+                <b id="grandTotal">0 TZS</b>
+              </div>
+            </section>
+
+            <!-- ===== Payment Method ===== -->
+            <section class="invoice-section">
+              <div class="section-head">
+                <h2>Payment Method</h2>
+                <div class="section-sub">Choose one option to show the relevant payment details.</div>
+              </div>
+
+              <div class="payment-methods" id="paymentMethods">
+                <label class="pay-opt"><input type="radio" name="pay" value="cash" checked> <span>Cash</span></label>
+                <label class="pay-opt"><input type="radio" name="pay" value="bank"> <span>Bank</span></label>
+                <label class="pay-opt"><input type="radio" name="pay" value="mobile"> <span>Mobile Money</span></label>
+                <label class="pay-opt"><input type="radio" name="pay" value="credit"> <span>Credit</span></label>
+              </div>
+
+              <div class="payment-details" id="payCash">
+                <b>Cash Payment</b><br>
+                Loading payment details...
+              </div>
+
+              <div class="payment-details" id="payBank" hidden>
+                <b>Bank Details</b><br>
+                Loading bank details...
+              </div>
+
+              <div class="payment-details" id="payMobile" hidden>
+                <b>Mobile Money</b><br>
+                Loading mobile details...
+              </div>
+
+              <div class="payment-details" id="payCredit" hidden>
+                <b>Credit Terms</b><br>
+                Loading credit terms...
+              </div>
+            </section>
+
+            <!-- ===== Notice ===== -->
+            <div class="invoice-notice">
+              <i class="fa-solid fa-circle-info"></i>
+              <p>
+                <b>Notice:</b> Goods once sold will not be returned unless damaged or incorrect.
+                Returns must be made within 48 hours with original receipt.
+              </p>
+            </div>
+          </div>
+
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========================= FOOTER ========================= -->
+  <footer class="footer">
+    <div>© <span id="year"></span> Naleng AutoPOS</div>
+    <div>Developed &amp; Managed by <b>Naleng Technology</b></div>
+  </footer>
+
+  <!-- App JS -->
+  <script src="./js/invoice.js" defer></script>
+</body>
+</html>

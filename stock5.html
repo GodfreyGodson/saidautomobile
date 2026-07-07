@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Naliway — Stock Levels</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/stock.css" />
+
+    <!-- Auth Script -->
+    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=SI66JdJ4MNbOWoVJ0brjfzKY7gQivsduxg5jLZjLRR8OqxgCL4Fg4cdJXsMUSazUGzBQ3QgVTM52KyPsZGdl6lcX6fYBO3o4w7wEXd3LcdIUugyc5l0UhaEF4ObSv30952fyFNwZTQry8IfKtkIk-aiwEblT4IGvzueDliVUTLve_V5NdHu_lPTfSCop2DW3EWMsOq3Qeg1HdHhiLB8lQOAToHH7sQAMf7aENrXA7JXcWKhUnRHNCU8a2VR_LRt8tdxlvyjuYD7zspzL36NOig" charset="UTF-8"></script><script src="./js/auth.js" defer></script>
+      <style>   
+   /* =========================================================
+   AUTOPOS – REGISTER CUSTOMER PAGE
+   Clean Responsive Layout
+========================================================= */
+
+
+/* =========================================================
+   GLOBAL FIXES
+========================================================= */
+
+html, body{
+  width:100%;
+  overflow-x:hidden;
+}
+
+
+/* App layout */
+.app{
+  display:flex;
+  width:100%;
+  min-height:calc(100vh - 70px);
+}
+
+
+/* Sidebar width */
+.sidebar{
+  width:260px;
+  min-width:260px;
+}
+
+
+/* =========================================================
+   MOBILE NAVBAR LAYOUT
+   Brand LEFT | Burger RIGHT
+   Profile under burger
+========================================================= */
+
+@media (max-width:600px){
+
+  .topbar{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+
+  /* row 1 */
+  .topbar-left{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    order:1;
+  }
+
+  .topbar-left .brand{
+    order:1;
+  }
+
+  #sidebarToggle{
+    order:2;
+    margin-left:auto;
+  }
+
+  /* row 2 */
+  .topbar-right{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    order:2;
+    margin-top:6px;
+  }
+
+  .theme-btn{
+    order:1;
+  }
+
+  .user-area{
+    order:2;
+    margin-left:auto;
+    display:flex;
+    justify-content:flex-end;
+  }
+
+  .user-btn{
+    max-width:190px;
+  }
+
+}
+
+
+/* =========================================================
+   PAGE LAYOUT
+========================================================= */
+
+.pos-add-product{
+
+  flex:1;
+  width:100%;
+
+  padding:40px 40px 60px;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  box-sizing:border-box;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.pos-add-header{
+  width:100%;
+  max-width:900px;
+}
+
+.pos-add-header h1{
+  font-size:28px;
+  font-weight:700;
+  margin-bottom:6px;
+}
+
+.pos-add-header p{
+  color:#6b7280;
+  margin-bottom:28px;
+}
+
+
+/* =========================================================
+   FORM CARD
+========================================================= */
+
+.pos-form{
+
+  width:100%;
+  max-width:900px;
+
+  background:#ffffff;
+
+  padding:32px;
+
+  border-radius:12px;
+
+  border:1px solid #eee;
+
+  box-shadow:0 8px 30px rgba(0,0,0,.05);
+}
+
+
+/* =========================================================
+   FORM GRID
+========================================================= */
+
+.pos-form-grid{
+
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:24px;
+
+  width:100%;
+}
+
+
+.pos-field{
+  display:flex;
+  flex-direction:column;
+}
+
+.pos-field.full{
+  grid-column:span 2;
+}
+
+
+/* =========================================================
+   LABELS
+========================================================= */
+
+.pos-field label{
+
+  font-size:14px;
+
+  font-weight:600;
+
+  margin-bottom:6px;
+
+  color:#111827;
+}
+
+.req{
+  color:#ef4444;
+}
+
+
+/* =========================================================
+   INPUTS
+========================================================= */
+
+.pos-field input,
+.pos-field select,
+.pos-field textarea{
+
+  width:100%;
+
+  padding:11px 12px;
+
+  border-radius:8px;
+
+  border:1px solid #d1d5db;
+
+  font-size:14px;
+
+  background:#fff;
+
+  transition:all .2s ease;
+
+  box-sizing:border-box;
+}
+
+.pos-field textarea{
+
+  resize:vertical;
+
+  min-height:110px;
+}
+
+.pos-field input:focus,
+.pos-field select:focus,
+.pos-field textarea:focus{
+
+  border-color:#2563eb;
+
+  outline:none;
+
+  box-shadow:0 0 0 2px rgba(37,99,235,.1);
+}
+
+
+/* =========================================================
+   HELP + ERROR TEXT
+========================================================= */
+
+.pos-help{
+  font-size:12px;
+  color:#6b7280;
+  margin-top:5px;
+}
+
+.pos-error{
+  color:#ef4444;
+  font-size:12px;
+  margin-top:5px;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.pos-form-actions{
+
+  display:flex;
+
+  justify-content:flex-end;
+
+  gap:12px;
+
+  margin-top:20px;
+}
+
+.pos-btn{
+
+  border:none;
+
+  padding:11px 18px;
+
+  font-size:14px;
+
+  border-radius:8px;
+
+  cursor:pointer;
+
+  display:inline-flex;
+
+  align-items:center;
+
+  gap:6px;
+
+  transition:all .2s ease;
+}
+
+
+/* Save button */
+
+.pos-sell{
+
+  background:#2563eb;
+
+  color:#fff;
+}
+
+.pos-sell:hover{
+
+  background:#1e40af;
+}
+
+
+/* Cancel button */
+
+.pos-cancel{
+
+  background:#f3f4f6;
+
+  color:#374151;
+}
+
+.pos-cancel:hover{
+
+  background:#e5e7eb;
+}
+
+
+/* =========================================================
+   LARGE DESKTOP OPTIMIZATION
+========================================================= */
+
+@media (min-width:1400px){
+
+  .pos-add-product{
+    padding-left:60px;
+    padding-right:60px;
+  }
+
+  .pos-form{
+    max-width:1000px;
+  }
+
+}
+
+@media (min-width:1800px){
+
+  .pos-form{
+    max-width:1100px;
+  }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width:900px){
+
+  .app{
+    flex-direction:column;
+  }
+
+  .sidebar{
+    position:fixed;
+    left:-260px;
+  }
+
+  .pos-add-product{
+    padding:20px;
+  }
+
+  .pos-form-grid{
+    grid-template-columns:1fr;
+  }
+
+  .pos-field.full{
+    grid-column:span 1;
+  }
+
+}
+     /* Sidebar hidden (mobile) */
+@media (max-width:900px){
+
+  .sidebar{
+    position:fixed;
+    top:70px;
+    left:-260px;
+    height:100%;
+    z-index:1000;
+    transition:left .3s ease;
+  }
+
+  .sidebar.sidebar-open{
+    left:0;
+  }
+
+}
+     /* =========================================================
+   SIDEBAR TOGGLE FIX
+========================================================= */
+
+/* default mobile hidden */
+@media (max-width:900px){
+
+  .sidebar{
+    position:fixed;
+    top:70px;
+    left:-260px;
+    height:100%;
+    z-index:1200;
+    transition:left 0.3s ease;
+  }
+
+  /* when opened */
+  .sidebar.open{
+    left:0;
+  }
+
+}
+    </style>
+    
+
+    <style>
+        .loading-spinner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px;
+            color: var(--text-light);
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .card-icon.warning { color: #f59e0b; }
+        .card-icon.danger { color: #ef4444; }
+        
+        .stock-pill {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .stock-ok { background: #d1fae5; color: #065f46; }
+        .stock-low { background: #fef3c7; color: #92400e; }
+        .stock-out { background: #fee2e2; color: #991b1b; }
+        
+        .pos-actions {
+            display: flex;
+            gap: 5px;
+            justify-content: flex-end;
+        }
+        
+        .pos-action-btn {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        
+        .pos-action-btn.view { background: #dbeafe; color: #1e40af; }
+        .pos-action-btn.edit { background: #f0f9ff; color: #0c4a6e; }
+        .pos-action-btn.delete { background: #fee2e2; color: #991b1b; }
+        
+        .pos-action-btn:hover {
+            transform: translateY(-1px);
+            opacity: 0.9;
+        }
+        
+        .low-stock-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+        }
+        
+        .low-stock-list li {
+            padding: 8px 12px;
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        
+        .btn.primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn.ghost {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        
+        .btn.danger {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .btn.warning {
+            background: #f59e0b;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-1px);
+            opacity: 0.9;
+        }
+        
+        .badge {
+            background: var(--primary);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+    </style>
+
+    <style>
+        /* =========================
+           TABLE VISIBILITY + HORIZONTAL SCROLL
+        ========================== */
+        .content{
+            min-width:0;
+            width:100%;
+            box-sizing:border-box;
+            padding-bottom:32px;
+        }
+
+        .pos-stock,
+        .pos-card,
+        .pos-table-wrap,
+        .pos-table-toolbar,
+        .welcome,
+        .grid.cards{
+            max-width:100%;
+            min-width:0;
+            box-sizing:border-box;
+        }
+
+        .pos-card{
+            background:#fff;
+            border:1px solid #e7ebf3;
+            border-radius:24px;
+            box-shadow:0 10px 30px rgba(15, 23, 42, 0.05);
+            overflow:hidden;
+        }
+
+        .pos-table-toolbar{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:16px;
+            flex-wrap:wrap;
+            padding:20px 20px 12px;
+        }
+
+        .pos-table-actions{
+            display:flex;
+            gap:12px;
+            align-items:center;
+            flex-wrap:wrap;
+        }
+
+        .pos-table-actions input[type="search"]{
+            min-width:260px;
+            max-width:100%;
+        }
+
+        .pos-table-wrap{
+            width:100%;
+            overflow-x:auto;
+            overflow-y:hidden;
+            -webkit-overflow-scrolling:touch;
+            padding:0 20px 18px;
+            scrollbar-width:thin;
+            scrollbar-color:#c7d2e3 #edf2f8;
+        }
+
+        .pos-table-wrap::-webkit-scrollbar{
+            height:10px;
+        }
+
+        .pos-table-wrap::-webkit-scrollbar-track{
+            background:#edf2f8;
+            border-radius:999px;
+        }
+
+        .pos-table-wrap::-webkit-scrollbar-thumb{
+            background:#c7d2e3;
+            border-radius:999px;
+        }
+
+        .pos-table{
+            width:100%;
+            min-width:1120px;
+            border-collapse:separate;
+            border-spacing:0;
+        }
+
+        .pos-table thead th{
+            position:sticky;
+            top:0;
+            background:#f8fafc;
+            z-index:1;
+            white-space:nowrap;
+        }
+
+        .pos-table th,
+        .pos-table td{
+            white-space:nowrap;
+            vertical-align:middle;
+        }
+
+        .pos-table td:nth-child(2){
+            min-width:220px;
+            white-space:normal;
+        }
+
+        .product-info{
+            display:flex;
+            flex-direction:column;
+            gap:4px;
+            min-width:180px;
+        }
+
+        .product-info small{
+            color:#64748b;
+            line-height:1.45;
+        }
+
+        .pos-actions{
+            display:flex;
+            align-items:center;
+            justify-content:flex-end;
+            gap:8px;
+            min-width:118px;
+        }
+
+        .pos-action-btn{
+            width:38px;
+            height:38px;
+            border:1px solid #e5e7eb;
+            background:#fff;
+            color:#0f3b78;
+            border-radius:12px;
+            box-shadow:none;
+        }
+
+        .pos-action-btn.view{ color:#123d7a; background:#eef4ff; border-color:#d7e4ff; }
+        .pos-action-btn.edit{ color:#0f3b78; background:#f7f9fc; border-color:#e5eaf2; }
+        .pos-action-btn.delete{ color:#b42318; background:#fff5f5; border-color:#ffd7d7; }
+
+        @media (max-width: 1100px){
+            .content{
+                padding-inline:18px;
+            }
+
+            .welcome,
+            .grid.cards,
+            .pos-stock{
+                width:100%;
+                max-width:100%;
+            }
+        }
+
+        @media (max-width: 768px){
+            .content{
+                padding-inline:14px;
+            }
+
+            .pos-stock-header h1,
+            .welcome-left h1{
+                line-height:1.2;
+            }
+
+            .pos-table-toolbar{
+                padding:16px 16px 10px;
+                align-items:stretch;
+            }
+
+            .pos-table-actions{
+                width:100%;
+                align-items:stretch;
+            }
+
+            .pos-table-actions input[type="search"],
+            .pos-table-actions .btn{
+                width:100%;
+                min-width:0;
+            }
+
+            .pos-table-wrap{
+                padding:0 16px 16px;
+            }
+
+            .pos-table{
+                min-width:980px;
+            }
+        }
+
+        @media (max-width: 600px){
+            .quick-actions{
+                gap:10px;
+            }
+
+            .qa-btn{
+                background:transparent !important;
+                border:1px solid #e5e7eb;
+                box-shadow:none;
+            }
+
+            .pos-action-btn,
+            .pos-action-btn.view,
+            .pos-action-btn.edit,
+            .pos-action-btn.delete{
+                background:transparent;
+                border-color:#e5e7eb;
+                color:#0f3b78;
+            }
+
+            .pos-table-wrap{
+                border-top:1px solid #eef2f7;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <!-- =========================
+       NAVBAR COMPONENT
+    ========================== -->
+    <header class="topbar" id="topbar">
+        <div class="topbar-left">
+            <button class="icon-btn" id="sidebarToggle" aria-label="Toggle sidebar">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="brand">
+                <span class="brand-mark"><i class="fa-solid fa-warehouse"></i></span>
+                <span class="brand-text">Nali<b>way</b></span>
+            </div>
+        </div>
+
+        
+    </header>
+
+    <!-- =========================
+       APP LAYOUT WRAPPER
+    ========================== -->
+    <div class="app">
+
+       <!-- =========================
+         SIDEBAR COMPONENT
+    ========================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+      <div class="sidebar-head">
+        <div class="sidebar-title">
+          <div class="chip"><i class="fa-solid fa-car"></i></div>
+          <div>
+            <div class="sidebar-name">Naliway Menu</div>
+            <div class="sidebar-sub">Parts • Lubricants • Services</div>
+          </div>
+        </div>
+
+        <div class="sidebar-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="navSearch" type="search" placeholder="Search menu..." aria-label="Search menu">
+        </div>
+      </div>
+
+      <nav class="nav" id="navLinks">
+        <div class="nav-group">Core</div>
+        <a class="nav-link active" href="index.html">
+          <i class="fa-solid fa-chart-line"></i><span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="pos.html">
+          <i class="fa-solid fa-cash-register"></i><span>POS Sales</span>
+        </a>
+          <a class="nav-link" href="sales-all.html">
+          <i class="fa-solid fa-eye"></i><span>All Sales</span>
+        </a>
+           <a class="nav-link" href="customers.html">
+          <i class="fa-solid fa-id-card"></i><span>Add Customer</span>
+        </a>
+        <a class="nav-link" href="customers-all.html">
+          <i class="fa-solid fa-users"></i><span>All Customers</span>
+        </a>
+       <a class="nav-link" href="debtors.html">
+          <i class="fa-solid fa-hand-holding-dollar"></i><span>All Debtors</span>
+        </a>
+        <div class="nav-group">Inventory</div>
+       <a class="nav-link" href="products.html">
+          <i class="fa-solid fa-boxes-stacked"></i><span>Add Products / Parts</span>
+        </a>
+        <a class="nav-link" href="products-all.html">
+          <i class="fa-solid fa-eye"></i><span>View Products / Parts</span>
+        </a>   
+        <a class="nav-link" href="stock.html">
+          <i class="fa-solid fa-warehouse"></i><span>Stock Levels</span>
+        </a>
+        <a class="nav-link" href="purchase.html">
+          <i class="fa-solid fa-cart-shopping"></i><span>Purchase Orders</span>
+        </a>
+        <a class="nav-link" href="suppliers-add.html">
+          <i class="fa-solid fa-warehouse"></i>
+          <span>Add Supplier</span>
+        </a>
+          <a class="nav-link" href="suppliers.html">
+          <i class="fa-solid fa-truck-field"></i><span>Suppliers</span>
+        </a>
+        <div class="nav-group">Operations</div>
+        <a class="nav-link" href="returns.html">
+          <i class="fa-solid fa-rotate-left"></i><span>Returns & Refunds</span>
+        </a>
+        <a class="nav-link" href="expenses.html">
+          <i class="fa-solid fa-receipt"></i><span>Expenses</span>
+        </a>
+
+        <div class="nav-group">Insights</div>
+        <a class="nav-link" href="reports.html">
+          <i class="fa-solid fa-chart-pie"></i><span>Reports</span>
+        </a>
+        <a class="nav-link" href="analytics.html">
+          <i class="fa-solid fa-wave-square"></i><span>Analytics</span>
+        </a>
+
+        <div class="nav-group">System</div>
+        <a class="nav-link" href="settings.html">
+          <i class="fa-solid fa-gear"></i><span>Settings</span>
+        </a>
+        <a class="nav-link" href="users.html">
+          <i class="fa-solid fa-user-shield"></i><span>Users & Roles</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="status-pill">
+          <span class="dot"></span>
+          <span>System Online</span>
+        </div>
+      </div>
+    </aside>
+
+        <!-- =========================
+         MAIN CONTENT COMPONENT
+        ========================== -->
+        <main class="content" id="content">
+            <!-- Welcome Section -->
+            <section class="welcome">
+                <div class="welcome-left">
+                    <h1>Stock Management, <span class="accent" id="welcomeUserName">User</span> 📦</h1>
+                    <p>
+                        Monitor inventory levels, track stock value, and receive alerts for low-stock items.
+                        Keep your auto parts business running smoothly with real-time stock visibility.
+                    </p>
+                    <div class="rule"></div>
+
+                    <div class="quick-actions">
+                        <a class="qa-btn" href="products.html"><i class="fa-solid fa-plus"></i> Add New Product</a>
+                        <button class="qa-btn" id="checkLowStockBtn"><i class="fa-solid fa-exclamation-triangle"></i> Check Low Stock</button>
+                        <a class="qa-btn ghost" href="reports.html"><i class="fa-solid fa-file-lines"></i> Stock Report</a>
+                    </div>
+                </div>
+
+                <div class="welcome-right">
+                    <div class="hero-card">
+                        <div class="hero-title">Stock Overview</div>
+                        <div class="hero-metrics">
+                            <div class="hero-metric">
+                                <div class="k">Total Value</div>
+                                <div class="v" id="kpiTotalValue">TZS 0</div>
+                            </div>
+                            <div class="hero-metric">
+                                <div class="k">Active Products</div>
+                                <div class="v" id="kpiActive">0</div>
+                            </div>
+                            <div class="hero-metric">
+                                <div class="k warn">Low Stock</div>
+                                <div class="v warn" id="kpiLow">0</div>
+                            </div>
+                        </div>
+                        <div class="hero-note">
+                            <i class="fa-solid fa-circle-info"></i>
+                            Total value calculated at buying price. Update stock regularly.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stock Statistics Cards -->
+            <section class="grid cards" id="stockStats">
+                <article class="card">
+                    <div class="card-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+                    <div>
+                        <div class="card-k">Total Products</div>
+                        <div class="card-v" id="totalProducts">0</div>
+                        <div class="card-sub">All active products in inventory</div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+                    <div>
+                        <div class="card-k">Total Stock Value</div>
+                        <div class="card-v" id="totalStockValue">TZS 0</div>
+                        <div class="card-sub">Current inventory value</div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon warning"><i class="fa-solid fa-exclamation-triangle"></i></div>
+                    <div>
+                        <div class="card-k">Low Stock Items</div>
+                        <div class="card-v" id="lowStockCount">0</div>
+                        <div class="card-sub">Below reorder level</div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon danger"><i class="fa-solid fa-circle-xmark"></i></div>
+                    <div>
+                        <div class="card-k">Out of Stock</div>
+                        <div class="card-v" id="outOfStockCount">0</div>
+                        <div class="card-sub">Need urgent restocking</div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Stock Table Section -->
+            <section class="pos-stock">
+                <header class="pos-stock-header">
+                    <h1>Stock Levels</h1>
+                    <p>Monitor product availability, low-stock alerts, and manage inventory actions.</p>
+                </header>
+
+                <div class="pos-card">
+                    <div class="pos-table-toolbar">
+                        <div class="pos-table-info">
+                            <i class="fa-solid fa-warehouse"></i>
+                            <span>All Products in Stock</span>
+                            <span class="badge" id="productCount">0</span>
+                        </div>
+
+                        <div class="pos-table-actions">
+                            <input type="search" id="stockSearch" placeholder="Search by name or SKU..." />
+                            <button class="btn primary" id="refreshStockBtn">
+                                <i class="fa-solid fa-rotate-right"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pos-table-wrap">
+                        <table class="pos-table" id="stockTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>SKU</th>
+                                    <th>Stock</th>
+                                    <th>Min Level</th>
+                                    <th>Status</th>
+                                    <th>Buying Price</th>
+                                    <th>Selling Price</th>
+                                    <th class="align-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stockRows">
+                                <!-- Loading row -->
+                                <tr id="loadingRow">
+                                    <td colspan="10" class="text-center">
+                                        <div class="loading-spinner">
+                                            <i class="fa-solid fa-spinner fa-spin"></i>
+                                            <span>Loading stock data...</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- =========================
+       FOOTER COMPONENT
+    ========================== -->
+    <footer class="footer">
+        <div>© <span id="year"></span> Naliway</div>
+        <div>Powered by <b>Naleng</b></div>
+    </footer>
+
+    <!-- =========================
+       MODALS COMPONENT
+    ========================== -->
+    <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+
+    <!-- View Stock Modal -->
+    <section class="modal" id="viewStockModal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-title">
+                    <i class="fa-regular fa-eye"></i> Stock Details
+                </div>
+                <button class="icon-btn" data-close>
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="profile-grid">
+                    <div class="profile-row"><span>Product Name</span><b id="vName"></b></div>
+                    <div class="profile-row"><span>Category</span><b id="vCategory"></b></div>
+                    <div class="profile-row"><span>SKU</span><b id="vSku"></b></div>
+                    <div class="profile-row"><span>Current Stock</span><b id="vStock"></b> units</div>
+                    <div class="profile-row"><span>Reorder Level</span><b id="vMin"></b> units</div>
+                    <div class="profile-row"><span>Stock Status</span><span id="vStatus"></span></div>
+                    <div class="profile-row"><span>Buying Price</span><b id="vBuying">TZS 0</b></div>
+                    <div class="profile-row"><span>Selling Price</span><b id="vSelling">TZS 0</b></div>
+                    <div class="profile-row"><span>Profit Margin</span><b id="vMargin">0%</b></div>
+                </div>
+            </div>
+
+            <div class="modal-foot">
+                <button class="btn ghost" data-close>Close</button>
+                <button class="btn primary" id="editFromViewBtn">
+                    <i class="fa-solid fa-edit"></i> Edit Product
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Edit Stock Modal -->
+    <section class="modal" id="editStockModal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-title">
+                    <i class="fa-regular fa-pen-to-square"></i> Edit Product
+                </div>
+                <button class="icon-btn" data-close>
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form class="modal-body" id="editStockForm">
+                <div class="form-grid">
+                    <div class="form-field full">
+                        <label>Product Name *</label>
+                        <input type="text" id="eName" required />
+                    </div>
+
+                    <div class="form-field">
+                        <label>Current Stock *</label>
+                        <input type="number" id="eStock" min="0" required />
+                    </div>
+
+                    <div class="form-field">
+                        <label>Reorder Level *</label>
+                        <input type="number" id="eMinStock" min="0" required />
+                    </div>
+
+                    <div class="form-field">
+                        <label>Buying Price (TZS) *</label>
+                        <input type="number" id="eBuyingPrice" min="0" step="0.01" required />
+                    </div>
+
+                    <div class="form-field">
+                        <label>Selling Price (TZS) *</label>
+                        <input type="number" id="eSellingPrice" min="0" step="0.01" required />
+                    </div>
+                </div>
+            </form>
+
+            <div class="modal-foot">
+                <button class="btn ghost" data-close>Cancel</button>
+                <button class="btn primary" id="saveEditBtn">
+                    <i class="fa-solid fa-check"></i> Save Changes
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Delete Stock Modal -->
+    <section class="modal" id="deleteStockModal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-title danger">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Delete Product
+                </div>
+                <button class="icon-btn" data-close>
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <p>You are about to delete: <b id="dName"></b></p>
+                <p class="danger-text">
+                    <i class="fa-solid fa-circle-exclamation"></i> 
+                    This action cannot be undone. All sales records will be preserved, but the product will be removed from inventory.
+                </p>
+            </div>
+
+            <div class="modal-foot">
+                <button class="btn ghost" data-close>Cancel</button>
+                <button class="btn danger" id="confirmDeleteBtn">
+                    <i class="fa-solid fa-trash"></i> Delete Product
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Low Stock Alert Modal -->
+    <section class="modal" id="lowStockModal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-title warning">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Low Stock Alert
+                </div>
+                <button class="icon-btn" data-close>
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <p>The following products have reached or fallen below their reorder level:</p>
+                <ul id="lowStockList" class="low-stock-list"></ul>
+                <p class="hint">
+                    <i class="fa-solid fa-lightbulb"></i> 
+                    Consider creating purchase orders for these items.
+                </p>
+            </div>
+
+            <div class="modal-foot">
+                <button class="btn ghost" data-close>Close</button>
+                <a class="btn warning" href="purchase.html">
+                    <i class="fa-solid fa-cart-shopping"></i> Create Purchase Order
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Profile Modal -->
+    <section class="modal" id="profileModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-title"><i class="fa-regular fa-id-badge"></i> User Profile</div>
+                <button class="icon-btn" data-close aria-label="Close profile modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-grid">
+                    <div class="profile-row"><span>Full Name</span><b id="pName">User X</b></div>
+                    <div class="profile-row"><span>Email</span><b id="pEmail">user@naleng.co.tz</b></div>
+                    <div class="profile-row"><span>Role</span><b id="pRole">Cashier</b></div>
+                    <div class="profile-row"><span>Status</span><b id="pStatus">Active</b></div>
+                </div>
+                <div class="hint">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Profile information is retrieved from your backend session.
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn ghost" data-close>Close</button>
+                <a class="btn primary" href="settings.html">Manage Account</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logout Confirmation Modal -->
+    <section class="modal" id="logoutModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-title danger"><i class="fa-solid fa-triangle-exclamation"></i> Confirm Logout</div>
+                <button class="icon-btn" data-close aria-label="Close logout modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="logout-msg">
+                    You are about to logout from <b>Naleng AutoPOS</b>. Any unsaved changes may be lost.
+                    Are you sure you want to continue?
+                </p>
+                <div class="error-box" id="logoutError" hidden>
+                    <i class="fa-solid fa-circle-xmark"></i>
+                    <span>Logout cancelled. You are still signed in.</span>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn ghost" id="logoutCancelBtn">Cancel</button>
+                <button class="btn danger" id="logoutConfirmBtn">Yes, Logout</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <!-- Scripts -->
+<script src="./js/main.js" defer></script>
+<script src="./js/auth.js" defer></script>
+
+<!-- Stock Management Script -->
+<script>
+/* ==================================================
+   STOCK LEVELS – Naleng AutoPOS (DYNAMIC WITH BACKEND)
+   With View | Edit | Delete | Low-Stock Warning
+================================================== */
+
+// Use API_BASE_URL from auth.js, don't redeclare it
+let stockData = [];
+let currentProductId = null;
+
+/* ===== ELEMENTS ===== */
+const stockRows = document.getElementById("stockRows");
+const search = document.getElementById("stockSearch");
+const backdrop = document.getElementById("modalBackdrop");
+
+/* Modals */
+const viewModal = document.getElementById("viewStockModal");
+const editModal = document.getElementById("editStockModal");
+const deleteModal = document.getElementById("deleteStockModal");
+const lowStockModal = document.getElementById("lowStockModal");
+const lowStockList = document.getElementById("lowStockList");
+
+/* Statistics Elements */
+const totalProductsEl = document.getElementById("totalProducts");
+const totalStockValueEl = document.getElementById("totalStockValue");
+const lowStockCountEl = document.getElementById("lowStockCount");
+const outOfStockCountEl = document.getElementById("outOfStockCount");
+const kpiTotalValueEl = document.getElementById("kpiTotalValue");
+const kpiActiveEl = document.getElementById("kpiActive");
+const kpiLowEl = document.getElementById("kpiLow");
+
+/* ===== AUTH CHECK ===== */
+async function checkAuth() {
+    if (!window.isAuthenticated || !window.isAuthenticated()) {
+        window.location.href = 'login.html';
+        return false;
+    }
+    return true;
+}
+
+/* ===== MODAL HELPERS ===== */
+function openModal(modal) {
+    backdrop.hidden = false;
+    modal.setAttribute("aria-hidden", "false");
+    modal.style.display = 'grid';
+}
+
+function closeModals() {
+    backdrop.hidden = true;
+    [
+        viewModal,
+        editModal,
+        deleteModal,
+        lowStockModal,
+        document.getElementById('profileModal'),
+        document.getElementById('logoutModal')
+    ].forEach(m => {
+        if (m) {
+            m.setAttribute("aria-hidden", "true");
+            m.style.display = 'none';
+        }
+    });
+}
+
+/* ===== STATUS LOGIC ===== */
+function statusOf(item) {
+    if (item.stock === 0) return ["Out of Stock", "stock-out"];
+    if (item.stock <= item.min_stock) return ["Low Stock", "stock-low"];
+    return ["In Stock", "stock-ok"];
+}
+
+/* ===== FETCH STOCK DATA FROM BACKEND ===== */
+async function fetchStockData() {
+    try {
+        const token = window.getAuthToken();
+        if (!token) {
+            await window.logoutUser();
+            return;
+        }
+
+        showLoading();
+
+        const response = await fetch(`${window.API_BASE_URL}/products?per_page=1000`, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Accept': 'application/json'
+            }
+        });
+
+        if (response.status === 401) {
+            await window.logoutUser();
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const data = await response.json();
+        stockData = data.data || data;
+        
+        renderTable(stockData);
+        calculateStatistics();
+        checkLowStock();
+
+    } catch (error) {
+        console.error('Error fetching stock data:', error);
+        showError('Failed to load stock data. Please try again.');
+    }
+}
+
+/* ===== RENDER TABLE ===== */
+function renderTable(data) {
+    if (!stockRows) return;
+    
+    if (!data || data.length === 0) {
+        stockRows.innerHTML = `
+            <tr>
+                <td colspan="10" class="text-center">
+                    <div class="loading-spinner">
+                        <i class="fa-solid fa-box-open"></i>
+                        <span>No products found in inventory</span>
+                    </div>
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    let html = '';
+    data.forEach((item, i) => {
+        const [label, cls] = statusOf(item);
+        const buyingPrice = parseFloat(item.buying_price || 0).toLocaleString();
+        const sellingPrice = parseFloat(item.selling_price || 0).toLocaleString();
+
+        html += `
+            <tr>
+                <td data-label="#">${i + 1}</td>
+                <td data-label="Product">
+                    <div class="product-info">
+                        <b>${item.name}</b>
+                        ${item.description ? `<small>${item.description.substring(0, 50)}${item.description.length > 50 ? '...' : ''}</small>` : ''}
+                    </div>
+                </td>
+                <td data-label="Category">${item.category?.name || 'N/A'}</td>
+                <td data-label="SKU"><code>${item.sku || "-"}</code></td>
+                <td data-label="In Stock"><b>${item.stock}</b></td>
+                <td data-label="Reorder Level">${item.min_stock}</td>
+                <td data-label="Status">
+                    <span class="stock-pill ${cls}">${label}</span>
+                </td>
+                <td data-label="Buying Price">TZS ${buyingPrice}</td>
+                <td data-label="Selling Price">TZS ${sellingPrice}</td>
+                <td data-label="Actions" class="align-right">
+                    <div class="pos-actions">
+                        <button
+                            class="pos-action-btn view"
+                            aria-label="View stock"
+                            onclick="viewItem(${item.id})">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+
+                        <button
+                            class="pos-action-btn edit"
+                            aria-label="Edit stock"
+                            onclick="editItem(${item.id})">
+                            <i class="fa-regular fa-pen-to-square"></i>
+                        </button>
+
+                        <button
+                            class="pos-action-btn delete"
+                            aria-label="Delete stock"
+                            onclick="deleteItem(${item.id}, '${item.name.replace(/'/g, "\\'")}')">
+                            <i class="fa-regular fa-trash-can"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `;
+    });
+
+    stockRows.innerHTML = html;
+    
+    // Update product count badge
+    const productCount = document.getElementById("productCount");
+    if (productCount) {
+        productCount.textContent = data.length;
+    }
+}
+
+/* ===== CALCULATE STATISTICS ===== */
+/* ===== CALCULATE STATISTICS ===== */
+function calculateStatistics() {
+    console.log('Calculating statistics from stock data:', stockData);
+    
+    if (!stockData || stockData.length === 0) {
+        console.log('No stock data available');
+        resetStatistics();
+        return;
+    }
+
+    let totalValue = 0;
+    let lowStockCount = 0;
+    let outOfStockCount = 0;
+    let activeProducts = 0;
+
+    stockData.forEach((item, index) => {
+        console.log(`Item ${index + 1}:`, {
+            name: item.name,
+            stock: item.stock,
+            min_stock: item.min_stock,
+            buying_price: item.buying_price,
+            is_active: item.is_active
+        });
+
+        // Check if product is active
+        if (item.is_active !== false) { // Handle undefined/null as active
+            activeProducts++;
+        }
+        
+        // Calculate stock value (stock × buying_price)
+        const stockValue = (parseFloat(item.stock) || 0) * (parseFloat(item.buying_price) || 0);
+        totalValue += stockValue;
+        
+        // Check stock status
+        const stockQty = parseFloat(item.stock) || 0;
+        const minStockQty = parseFloat(item.min_stock) || 0;
+        
+        if (stockQty === 0) {
+            console.log(`  -> Out of Stock: ${item.name}`);
+            outOfStockCount++;
+        } else if (stockQty <= minStockQty) {
+            console.log(`  -> Low Stock: ${item.name} (${stockQty} ≤ ${minStockQty})`);
+            lowStockCount++;
+        }
+    });
+
+    console.log('Final Statistics:', {
+        totalProducts: stockData.length,
+        totalValue: totalValue,
+        lowStockCount: lowStockCount,
+        outOfStockCount: outOfStockCount,
+        activeProducts: activeProducts
+    });
+
+    // Update statistics cards
+    if (totalProductsEl) {
+        totalProductsEl.textContent = stockData.length;
+        console.log('Updated totalProducts:', stockData.length);
+    }
+    
+    if (totalStockValueEl) {
+        totalStockValueEl.textContent = `TZS ${totalValue.toLocaleString()}`;
+        console.log('Updated totalStockValue:', totalValue);
+    }
+    
+    if (lowStockCountEl) {
+        lowStockCountEl.textContent = lowStockCount;
+        console.log('Updated lowStockCount:', lowStockCount);
+    }
+    
+    if (outOfStockCountEl) {
+        outOfStockCountEl.textContent = outOfStockCount;
+        console.log('Updated outOfStockCount:', outOfStockCount);
+    }
+    
+    // Update KPI cards
+    if (kpiTotalValueEl) {
+        kpiTotalValueEl.textContent = `TZS ${totalValue.toLocaleString()}`;
+    }
+    
+    if (kpiActiveEl) {
+        kpiActiveEl.textContent = activeProducts;
+    }
+    
+    if (kpiLowEl) {
+        kpiLowEl.textContent = lowStockCount + outOfStockCount;
+    }
+}
+function resetStatistics() {
+    const elements = [totalProductsEl, lowStockCountEl, outOfStockCountEl, kpiActiveEl, kpiLowEl];
+    elements.forEach(el => {
+        if (el) el.textContent = '0';
+    });
+    
+    const valueElements = [totalStockValueEl, kpiTotalValueEl];
+    valueElements.forEach(el => {
+        if (el) el.textContent = 'TZS 0';
+    });
+    
+    const productCount = document.getElementById("productCount");
+    if (productCount) productCount.textContent = '0';
+}
+
+/* ===== VIEW ITEM ===== */
+window.viewItem = async (id) => {
+    try {
+        const token = window.getAuthToken();
+        const response = await fetch(`${window.API_BASE_URL}/products/${id}`, {
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Accept': 'application/json'
+            }
+        });
+
+        if (!response.ok) throw new Error('Failed to fetch product details');
+        
+        const product = await response.json();
+        const [label, cls] = statusOf(product);
+        const buyingPrice = parseFloat(product.buying_price || 0).toLocaleString();
+        const sellingPrice = parseFloat(product.selling_price || 0).toLocaleString();
+        const profitMargin = product.buying_price > 0 
+            ? (((product.selling_price - product.buying_price) / product.buying_price) * 100).toFixed(1)
+            : 0;
+
+        // Fill modal with product data
+        document.getElementById("vName").textContent = product.name;
+        document.getElementById("vCategory").textContent = product.category?.name || 'N/A';
+        document.getElementById("vSku").textContent = product.sku || "-";
+        document.getElementById("vStock").textContent = product.stock;
+        document.getElementById("vMin").textContent = product.min_stock;
+        document.getElementById("vStatus").innerHTML = `<span class="stock-pill ${cls}">${label}</span>`;
+        document.getElementById("vBuying").textContent = `TZS ${buyingPrice}`;
+        document.getElementById("vSelling").textContent = `TZS ${sellingPrice}`;
+        document.getElementById("vMargin").textContent = `${profitMargin}%`;
+
+        // Store current product ID for edit button
+        currentProductId = id;
+
+        openModal(viewModal);
+
+    } catch (error) {
+        console.error('Error viewing product:', error);
+        alert('Failed to load product details');
+    }
+};
+
+/* ===== EDIT ITEM ===== */
+window.editItem = async (id) => {
+    try {
+        const token = window.getAuthToken();
+        const response = await fetch(`${window.API_BASE_URL}/products/${id}`, {
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Accept': 'application/json'
+            }
+        });
+
+        if (!response.ok) throw new Error('Failed to fetch product for editing');
+        
+        const product = await response.json();
+        currentProductId = id;
+
+        // Fill form with product data
+        document.getElementById("eName").value = product.name;
+        document.getElementById("eStock").value = product.stock;
+        document.getElementById("eMinStock").value = product.min_stock;
+        document.getElementById("eBuyingPrice").value = product.buying_price;
+        document.getElementById("eSellingPrice").value = product.selling_price;
+
+        openModal(editModal);
+
+    } catch (error) {
+        console.error('Error editing product:', error);
+        alert('Failed to load product for editing');
+    }
+};
+
+/* ===== DELETE ITEM ===== */
+window.deleteItem = (id, name) => {
+    currentProductId = id;
+    document.getElementById("dName").textContent = name;
+    openModal(deleteModal);
+};
+
+/* ===== HELPER FUNCTIONS ===== */
+function showLoading() {
+    if (stockRows) {
+        stockRows.innerHTML = `
+            <tr id="loadingRow">
+                <td colspan="10" class="text-center">
+                    <div class="loading-spinner">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        <span>Loading stock data...</span>
+                    </div>
+                </td>
+            </tr>
+        `;
+    }
+}
+
+function showError(message) {
+    if (stockRows) {
+        stockRows.innerHTML = `
+            <tr>
+                <td colspan="10" class="text-center">
+                    <div class="error-message">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span>${message}</span>
+                    </div>
+                </td>
+            </tr>
+        `;
+    }
+}
+
+/* ===== EVENT LISTENERS ===== */
+document.addEventListener('DOMContentLoaded', async function() {
+    // Check authentication
+    const isAuth = await checkAuth();
+    if (!isAuth) return;
+
+    // Update user UI
+    if (window.updateUserUI) {
+        window.updateUserUI();
+    }
+
+    // Setup modal event listeners
+    document.querySelectorAll("[data-close]").forEach(btn =>
+        btn.addEventListener("click", closeModals)
+    );
+
+    backdrop.addEventListener("click", closeModals);
+
+    // Setup logout functionality
+    document.getElementById('logoutConfirmBtn')?.addEventListener('click', async (e) => {
+        e.preventDefault();
+        if (window.logoutUser) {
+            await window.logoutUser();
+        }
+    });
+
+    // User menu logout
+    document.querySelectorAll('[data-action="logout"]').forEach(link => {
+        link.addEventListener('click', async (e) => {
+            e.preventDefault();
+            if (window.logoutUser) {
+                await window.logoutUser();
+            }
+        });
+    });
+
+    // Profile modal
+    document.querySelectorAll('[data-action="profile"]').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            openModal(document.getElementById('profileModal'));
+        });
+    });
+
+    // Logout cancel button
+    document.getElementById('logoutCancelBtn')?.addEventListener('click', function() {
+        closeModals();
+    });
+
+    // Save edit button
+    document.getElementById("saveEditBtn")?.addEventListener("click", async () => {
+        try {
+            const token = window.getAuthToken();
+            const formData = {
+                name: document.getElementById("eName").value.trim(),
+                stock: parseInt(document.getElementById("eStock").value),
+                min_stock: parseInt(document.getElementById("eMinStock").value),
+                buying_price: parseFloat(document.getElementById("eBuyingPrice").value),
+                selling_price: parseFloat(document.getElementById("eSellingPrice").value)
+            };
+
+            const response = await fetch(`${window.API_BASE_URL}/products/${currentProductId}`, {
+                method: 'PUT',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.message || 'Failed to update product');
+            }
+
+            alert('Product updated successfully');
+            closeModals();
+            await fetchStockData();
+
+        } catch (error) {
+            console.error('Error updating product:', error);
+            alert(error.message || 'Failed to update product');
+        }
+    });
+
+    // Confirm delete button
+    document.getElementById("confirmDeleteBtn")?.addEventListener("click", async () => {
+        try {
+            const token = window.getAuthToken();
+            const response = await fetch(`${window.API_BASE_URL}/products/${currentProductId}`, {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Accept': 'application/json'
+                }
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.message || 'Failed to delete product');
+            }
+
+            alert('Product deleted successfully');
+            closeModals();
+            await fetchStockData();
+
+        } catch (error) {
+            console.error('Error deleting product:', error);
+            alert(error.message || 'Failed to delete product');
+        }
+    });
+
+    // Check low stock button
+    document.getElementById('checkLowStockBtn')?.addEventListener('click', function(e) {
+        e.preventDefault();
+        checkLowStock();
+        if (document.getElementById('lowStockList').innerHTML) {
+            openModal(lowStockModal);
+        } else {
+            alert('No low stock items found.');
+        }
+    });
+
+    // Refresh stock button
+    document.getElementById('refreshStockBtn')?.addEventListener('click', function() {
+        fetchStockData();
+    });
+
+    // Edit from view button
+    document.getElementById('editFromViewBtn')?.addEventListener('click', function() {
+        closeModals();
+        if (currentProductId) {
+            editItem(currentProductId);
+        }
+    });
+
+    // Search functionality
+    search?.addEventListener("input", (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        
+        if (!query) {
+            renderTable(stockData);
+            return;
+        }
+
+        const filtered = stockData.filter(item =>
+            item.name?.toLowerCase().includes(query) ||
+            item.category?.name?.toLowerCase().includes(query) ||
+            item.sku?.toLowerCase().includes(query) ||
+            item.description?.toLowerCase().includes(query)
+        );
+
+        renderTable(filtered);
+    });
+
+    // Setup footer year
+    const yearSpan = document.getElementById('year');
+    if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+    }
+
+    // Load stock data
+    await fetchStockData();
+});
+
+/* ===== LOW STOCK WARNING ===== */
+function checkLowStock() {
+    const lowItems = stockData.filter(
+        item => item.stock > 0 && item.stock <= item.min_stock
+    );
+    
+    const outItems = stockData.filter(
+        item => item.stock === 0
+    );
+
+    if (lowItems.length === 0 && outItems.length === 0) return;
+
+    let html = '';
+    
+    if (lowItems.length > 0) {
+        html += '<li><strong>Low Stock Items:</strong></li>';
+        lowItems.slice(0, 5).forEach(item => {
+            html += `<li><b>${item.name}</b><span>${item.stock} left (min: ${item.min_stock})</span></li>`;
+        });
+        if (lowItems.length > 5) {
+            html += `<li>...and ${lowItems.length - 5} more</li>`;
+        }
+    }
+    
+    if (outItems.length > 0) {
+        html += '<li><strong>Out of Stock:</strong></li>';
+        outItems.slice(0, 3).forEach(item => {
+            html += `<li><b>${item.name}</b><span>0 units</span></li>`;
+        });
+        if (outItems.length > 3) {
+            html += `<li>...and ${outItems.length - 3} more</li>`;
+        }
+    }
+
+    if (lowStockList) {
+        lowStockList.innerHTML = html;
+    }
+}
+</script>
+    
+     <script>
+     /* =========================================================
+   NAVBAR CONTROLS + THEME TOGGLE
+   Adds functional logic for:
+   - Sidebar toggle
+   - Theme switch
+   - Mobile sidebar behavior
+   - Accessibility states
+========================================================= */
+
+(function(){
+
+ /* -----------------------------
+   SIDEBAR TOGGLE
+------------------------------*/
+function setupNavbarToggle(){
+
+  const toggle  = document.getElementById("sidebarToggle");
+  const sidebar = document.getElementById("sidebar");
+
+  if(!toggle || !sidebar) return;
+
+  toggle.addEventListener("click", function(e){
+    e.preventDefault();
+
+    /* toggle body state */
+    document.body.classList.toggle("sidebar-open");
+
+    const isOpen = document.body.classList.contains("sidebar-open");
+
+    /* toggle sidebar class */
+    if(isOpen){
+      sidebar.classList.add("open");
+    }else{
+      sidebar.classList.remove("open");
+    }
+
+    toggle.setAttribute("aria-expanded", isOpen);
+  });
+
+  /* click outside closes sidebar */
+  document.addEventListener("click", function(e){
+
+    if(
+      document.body.classList.contains("sidebar-open") &&
+      !sidebar.contains(e.target) &&
+      !toggle.contains(e.target)
+    ){
+      document.body.classList.remove("sidebar-open");
+      sidebar.classList.remove("open");
+      toggle.setAttribute("aria-expanded","false");
+    }
+
+  });
+
+}
+  /* -----------------------------
+     THEME TOGGLE (LIGHT / DARK)
+  ------------------------------*/
+  function setupThemeToggle(){
+
+    const btn = document.getElementById("themeToggle");
+
+    if(!btn) return;
+
+    const root = document.body;
+
+    const STORAGE_KEY = "naliway-theme";
+
+    function applyTheme(theme){
+
+      if(theme === "dark"){
+        root.classList.add("dark");
+      }else{
+        root.classList.remove("dark");
+      }
+
+      localStorage.setItem(STORAGE_KEY, theme);
+
+      btn.setAttribute("aria-pressed", theme === "dark");
+    }
+
+    /* load saved theme */
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if(saved){
+      applyTheme(saved);
+    }else{
+
+      /* auto detect system theme */
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      applyTheme(prefersDark ? "dark" : "light");
+    }
+
+    /* toggle theme */
+    btn.addEventListener("click", function(){
+
+      const isDark = root.classList.contains("dark");
+
+      applyTheme(isDark ? "light" : "dark");
+
+    });
+
+  }
+
+
+  /* -----------------------------
+     NAVBAR SHADOW ON SCROLL
+  ------------------------------*/
+  function setupNavbarScrollEffect(){
+
+    const topbar = document.getElementById("topbar");
+
+    if(!topbar) return;
+
+    window.addEventListener("scroll", ()=>{
+
+      if(window.scrollY > 10){
+        topbar.classList.add("scrolled");
+      }else{
+        topbar.classList.remove("scrolled");
+      }
+
+    });
+
+  }
+
+
+  /* -----------------------------
+     INITIALIZE NAVBAR FEATURES
+  ------------------------------*/
+  function initializeNavbar(){
+
+    setupNavbarToggle();
+    setupThemeToggle();
+    setupNavbarScrollEffect();
+
+  }
+
+  document.addEventListener("DOMContentLoaded", initializeNavbar);
+
+})();
+    </script>
+
+</body>
+</html>

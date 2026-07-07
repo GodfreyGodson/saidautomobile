@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Naleng AutoPOS — Reports & Analytics</title>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- SweetAlert2 & Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/products.css">
+  <link rel="stylesheet" href="./css/products-all.css">
+  <link rel="stylesheet" href="./css/view-sold-products.css">
+
+  <style>
+    .warning-banner { background: #fef9c3; color: #854d0e; padding: 0.75rem; border-radius: 0.5rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; border-left: 4px solid #eab308; }
+    .profit-positive { color: #10b981; font-weight: bold; }
+    .profit-negative { color: #ef4444; font-weight: bold; }
+    .cogs-fixed { background: #d1fae5; color: #065f46; padding: 0.25rem 0.5rem; border-radius: 0.375rem; font-size: 0.75rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+      <div class="brand"><span class="brand-mark"><i class="fa-solid fa-chart-pie"></i></span><span>Naleng <b>AutoPOS</b></span></div>
+    </div>
+    <div class="topbar-right">
+      <button class="theme-btn" id="themeToggle"><i class="fa-solid fa-moon"></i> Theme</button>
+      <div class="user-area">
+        <button class="user-btn" id="userMenuBtn"><i class="fa-solid fa-user"></i> <span id="userName">Loading...</span> <i class="fa-solid fa-chevron-down"></i></button>
+        <div class="dropdown" id="userDropdown">
+          <a class="dropdown-item" data-action="profile"><i class="fa-regular fa-id-badge"></i> Profile</a>
+          <a class="dropdown-item danger" data-action="logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <div class="sidebar-title">
+          <div class="chip"><i class="fa-solid fa-car"></i></div>
+          <div><div class="sidebar-name">AutoPOS Menu</div><div class="sidebar-sub">Parts • Lubricants • Services</div></div>
+        </div>
+        <div class="sidebar-search"><i class="fa-solid fa-magnifying-glass"></i><input id="navSearch" placeholder="Search menu..."></div>
+      </div>
+      <nav class="nav" id="navLinks">
+        <div class="nav-group">Core</div>
+        <a class="nav-link" href="index.html"><i class="fa-solid fa-chart-line"></i><span>Dashboard</span></a>
+        <a class="nav-link" href="pos.html"><i class="fa-solid fa-cash-register"></i><span>POS Sales</span></a>
+        <a class="nav-link" href="invoices.html"><i class="fa-solid fa-file-invoice-dollar"></i><span>Invoices</span></a>
+        <a class="nav-link" href="customers-all.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+        <a class="nav-link" href="customers.html"><i class="fa-solid fa-id-card"></i><span>Add Customer</span></a>
+        <a class="nav-link" href="suppliers.html"><i class="fa-solid fa-truck-field"></i><span>Suppliers</span></a>
+        <a class="nav-link" href="suppliers-add.html"><i class="fa-solid fa-warehouse"></i><span>Add Supplier</span></a>
+        <div class="nav-group">Inventory</div>
+        <a class="nav-link" href="products.html"><i class="fa-solid fa-boxes-stacked"></i><span>Add Products / Parts</span></a>
+        <a class="nav-link" href="products-all.html"><i class="fa-solid fa-eye"></i><span>View Products / Parts</span></a>
+        <a class="nav-link" href="lubricants.html"><i class="fa-solid fa-oil-can"></i><span>Lubricants</span></a>
+        <a class="nav-link" href="stock.html"><i class="fa-solid fa-warehouse"></i><span>Stock Levels</span></a>
+        <a class="nav-link" href="purchase.html"><i class="fa-solid fa-cart-shopping"></i><span>Purchase Orders</span></a>
+        <a class="nav-link" href="receiving.html"><i class="fa-solid fa-clipboard-check"></i><span>Goods Receiving</span></a>
+        <div class="nav-group">Operations</div>
+        <a class="nav-link" href="services.html"><i class="fa-solid fa-screwdriver-wrench"></i><span>Services / Work Orders</span></a>
+        <a class="nav-link" href="returns.html"><i class="fa-solid fa-rotate-left"></i><span>Returns & Refunds</span></a>
+        <a class="nav-link" href="expenses.html"><i class="fa-solid fa-receipt"></i><span>Expenses</span></a>
+        <div class="nav-group">Insights</div>
+        <a class="nav-link active" href="reports.html"><i class="fa-solid fa-chart-pie"></i><span>Reports</span></a>
+        <a class="nav-link" href="analytics.html"><i class="fa-solid fa-wave-square"></i><span>Analytics</span></a>
+        <div class="nav-group">System</div>
+        <a class="nav-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+        <a class="nav-link" href="users.html"><i class="fa-solid fa-user-shield"></i><span>Users & Roles</span></a>
+      </nav>
+      <div class="sidebar-foot"><div class="status-pill"><span class="dot"></span><span>System Online</span></div></div>
+    </aside>
+
+    <main class="content">
+      <div class="page-header" style="margin-bottom: 1.5rem;">
+        <h1><i class="fa-solid fa-chart-pie"></i> Reports & Analytics</h1>
+        <p>Real-time P&L, profit breakdown, inventory valuation, payment method analysis & credit sales tracking</p>
+      </div>
+
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+        <button class="pos-btn" id="exportProductsBtn" style="background:#8b5cf6;color:white;"><i class="fa-solid fa-box"></i> Export Products</button>
+        <button class="pos-btn" id="exportSoldBtn" style="background:#3b82f6;color:white;"><i class="fa-solid fa-cart-shopping"></i> Export Sold Items</button>
+        <button class="pos-btn" id="exportTransactionsBtn" style="background:#6366f1;color:white;"><i class="fa-solid fa-receipt"></i> Export Transactions</button>
+        <button class="pos-btn" id="exportAllBtn" style="background:#10b981;color:white;"><i class="fa-solid fa-database"></i> Complete Export</button>
+      </div>
+
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+        <button class="report-type-btn active" data-report="transactions" style="padding:0.5rem 1rem; border-radius:2rem; background:var(--primary); color:white; border:none;">Transactions</button>
+        <button class="report-type-btn" data-report="profit-loss" style="padding:0.5rem 1rem; border-radius:2rem; background:#e5e7eb; border:none;">P&L Statement</button>
+        <button class="report-type-btn" data-report="cogs" style="padding:0.5rem 1rem; border-radius:2rem; background:#e5e7eb; border:none;">COGS & Margin</button>
+        <button class="report-type-btn" data-report="inventory" style="padding:0.5rem 1rem; border-radius:2rem; background:#e5e7eb; border:none;">Inventory</button>
+        <button class="report-type-btn" data-report="payment-breakdown" style="padding:0.5rem 1rem; border-radius:2rem; background:#e5e7eb; border:none;">Payment Breakdown</button>
+        <button class="report-type-btn" data-report="credit-analysis" style="padding:0.5rem 1rem; border-radius:2rem; background:#e5e7eb; border:none;">Credit Sales</button>
+        <button class="report-type-btn" data-report="revenue" style="padding:0.5rem 1rem; border-radius:2rem; background:#e5e7eb; border:none;">Revenue Trend</button>
+      </div>
+
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end; margin-bottom: 1.5rem; padding: 1rem; background: var(--bg-surface); border-radius: 1rem; border: 1px solid var(--border);">
+        <div><label style="font-size:0.7rem; text-transform:uppercase;">Start Date</label><br><input type="date" id="startDate" style="padding:0.5rem; border-radius:0.5rem; border:1px solid var(--border);"></div>
+        <div><label style="font-size:0.7rem; text-transform:uppercase;">End Date</label><br><input type="date" id="endDate" style="padding:0.5rem; border-radius:0.5rem; border:1px solid var(--border);"></div>
+        <div id="groupByGroup" style="display:none;"><label style="font-size:0.7rem; text-transform:uppercase;">Group By</label><br><select id="groupBy" style="padding:0.5rem; border-radius:0.5rem;"><option value="day">Day</option><option value="month">Month</option><option value="quarter">Quarter</option></select></div>
+        <button class="pos-btn pos-sell" id="generateBtn"><i class="fa-solid fa-chart-line"></i> Generate</button>
+        <button class="pos-btn" id="downloadExcelBtn" style="background:#10b981;color:white;"><i class="fa-solid fa-file-excel"></i> Download CSV</button>
+      </div>
+
+      <div id="errorMsg" style="margin-bottom:1rem;"></div>
+      <div id="warningMsg" class="warning-banner" style="display:none;"><i class="fa-solid fa-triangle-exclamation"></i> <span id="warningText"></span></div>
+
+      <div id="statsCards"><div class="grid cards"><article class="card"><div class="card-icon"><i class="fa-solid fa-spinner fa-spin"></i></div><div><div class="card-v">Loading stats...</div></div></article></div></div>
+      <div id="chartsContainer"></div>
+      <div id="tablesContainer"></div>
+    </main>
+  </div>
+
+  <footer class="footer"><div>© <span id="year"></span> Naleng AutoPOS</div><div>Developed & Managed by <b>Naleng Technology</b></div></footer>
+
+  <!-- Modals -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+  <section class="modal" id="profileModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head"><div class="modal-title"><i class="fa-regular fa-id-badge"></i> User Profile</div><button class="icon-btn" data-close><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="modal-body"><div class="profile-grid"><div class="profile-row"><span>Full Name</span><b id="pName">Loading...</b></div><div class="profile-row"><span>Email</span><b id="pEmail">Loading...</b></div><div class="profile-row"><span>Role</span><b id="pRole">Loading...</b></div><div class="profile-row"><span>Branch</span><b id="pBranch">Dar es Salaam</b></div></div></div>
+      <div class="modal-foot"><button class="btn ghost" data-close>Close</button><a class="btn" href="settings.html">Manage Account</a></div>
+    </div>
+  </section>
+  <section class="modal" id="logoutModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head"><div class="modal-title danger"><i class="fa-solid fa-triangle-exclamation"></i> Confirm Logout</div><button class="icon-btn" data-close><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="modal-body"><p class="logout-msg">You are about to logout from <b>Naleng AutoPOS</b>. Are you sure?</p></div>
+      <div class="modal-foot"><button class="btn ghost" id="logoutCancel">Cancel</button><button class="btn danger" id="logoutConfirm">Yes, Logout</button></div>
+    </div>
+  </section>
+  <section class="modal" id="transactionModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head"><span class="modal-title"><i class="fa-solid fa-receipt"></i> Transaction Details</span><button class="icon-btn" data-close-modal="transactionModal"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="modal-body" id="transactionModalBody"></div>
+      <div class="modal-foot"><button class="btn ghost" data-close-modal="transactionModal">Close</button></div>
+    </div>
+  </section>
+
+  <script>
+    // ======================== API CONFIG ========================
+    const API_BASE_URL = 'https://posapi.naleng.co.tz/public/api';
+    let currentReportType = 'transactions';
+    let currentGroup = 'day';
+    let charts = {};
+    
+    // Store product buying prices - KEY FIX FOR COGS
+    let productDatabase = new Map(); // Map product_id -> full product object
+    let cogsCalculated = false;
+
+    function getToken() { return localStorage.getItem('auth_token'); }
+
+    async function apiFetch(endpoint, options = {}) {
+      const token = getToken();
+      if (!token) throw new Error('No auth token');
+      const res = await fetch(`${API_BASE_URL}${endpoint}`, {
+        ...options,
+        headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/json', 'Content-Type': 'application/json', ...options.headers }
+      });
+      if (res.status === 401) { localStorage.clear(); window.location.href = 'login.html'; throw new Error('Unauthorized'); }
+      if (!res.ok) {
+        let errMsg = `HTTP ${res.status}`;
+        try { const errJson = await res.json(); errMsg = errJson.message || errMsg; if (errJson.errors) errMsg += ': ' + JSON.stringify(errJson.errors); } catch(e) {}
+        throw new Error(errMsg);
+      }
+      return res.json();
+    }
+
+    // ======================== LOAD ALL PRODUCTS WITH BUYING PRICES ========================
+    async function loadAllProducts() {
+      try {
+        console.log('🔄 Loading all products with buying prices...');
+        const data = await apiFetch('/products?per_page=5000');
+        const products = data.data || [];
+        productDatabase.clear();
+        
+        for (const product of products) {
+          if (product.id) {
+            productDatabase.set(product.id, {
+              id: product.id,
+              name: product.name,
+              sku: product.sku,
+              buying_price: Number(product.buying_price) || 0,
+              selling_price: Number(product.selling_price) || 0,
+              stock: Number(product.stock) || 0
+            });
+            // Also store by SKU for fallback
+            if (product.sku) {
+              productDatabase.set(`sku:${product.sku}`, productDatabase.get(product.id));
+            }
+          }
+        }
+        
+        console.log(`✅ Loaded ${productDatabase.size} product records with buying prices`);
+        
+        // Count products with buying_price > 0
+        let productsWithBuyingPrice = 0;
+        for (let [id, p] of productDatabase.entries()) {
+          if (typeof id === 'number' && p.buying_price > 0) productsWithBuyingPrice++;
+        }
+        console.log(`📊 Products with buying_price > 0: ${productsWithBuyingPrice}`);
+        
+        if (productsWithBuyingPrice === 0) {
+          showWarning('⚠️ Hakuna products zilizo na buying_price! Tafadhali weka bei za ununuzi kwenye products.');
+        }
+        
+        return true;
+      } catch (err) {
+        console.error('❌ Failed to load products:', err);
+        showWarning('Imeshindwa kupata bei za ununuzi. COGS itakuwa 0. Angalia connection yako.');
+        return false;
+      }
+    }
+
+    // ======================== FIXED COGS CALCULATION ========================
+    function calculateCOGSForSale(sale) {
+      if (!sale || !sale.items || sale.items.length === 0) {
+        return 0;
+      }
+      
+      let totalCOGS = 0;
+      let missingProducts = [];
+      let calculatedItems = [];
+      
+      for (const item of sale.items) {
+        let buyingPrice = 0;
+        let productId = item.product_id;
+        let productName = item.product_name || item.product?.name || 'Unknown';
+        
+        // STRATEGY 1: Direct from item.product object
+        if (item.product && item.product.buying_price !== undefined && item.product.buying_price !== null) {
+          buyingPrice = Number(item.product.buying_price);
+          if (buyingPrice > 0) {
+            calculatedItems.push({ name: productName, qty: item.quantity, price: buyingPrice, source: 'item.product' });
+          }
+        }
+        
+        // STRATEGY 2: From productDatabase by ID
+        if (buyingPrice === 0 && productId && productDatabase.has(productId)) {
+          const product = productDatabase.get(productId);
+          buyingPrice = product.buying_price;
+          if (buyingPrice > 0) {
+            calculatedItems.push({ name: productName, qty: item.quantity, price: buyingPrice, source: 'database:id' });
+          }
+        }
+        
+        // STRATEGY 3: From productDatabase by product_name (fallback)
+        if (buyingPrice === 0 && productName && productName !== 'Unknown') {
+          for (let [id, product] of productDatabase.entries()) {
+            if (typeof id === 'number' && product.name && product.name.toLowerCase() === productName.toLowerCase()) {
+              buyingPrice = product.buying_price;
+              if (buyingPrice > 0) {
+                calculatedItems.push({ name: productName, qty: item.quantity, price: buyingPrice, source: 'database:name' });
+                break;
+              }
+            }
+          }
+        }
+        
+        // STRATEGY 4: From item.buying_price if directly stored
+        if (buyingPrice === 0 && item.buying_price) {
+          buyingPrice = Number(item.buying_price);
+          if (buyingPrice > 0) {
+            calculatedItems.push({ name: productName, qty: item.quantity, price: buyingPrice, source: 'item.buying_price' });
+          }
+        }
+        
+        if (buyingPrice === 0) {
+          missingProducts.push(productName || `Product ID: ${productId}`);
+        }
+        
+        totalCOGS += (item.quantity * buyingPrice);
+      }
+      
+      // Log missing products warning (once per session)
+      if (missingProducts.length > 0 && !window._cogsWarningShown) {
+        window._cogsWarningShown = true;
+        const uniqueMissing = [...new Set(missingProducts)];
+        console.warn(`⚠️ Missing buying_price for: ${uniqueMissing.join(', ')}`);
+        showWarning(`Bidhaa zifuatazo hazina buying_price: ${uniqueMissing.slice(0, 5).join(', ')}${uniqueMissing.length > 5 ? '...' : ''}. Tafadhali update product buying prices.`);
+      }
+      
+      if (calculatedItems.length > 0) {
+        console.log(`📊 Sale ${sale.invoice_number}: COGS = ${formatCurrency(totalCOGS)} from ${calculatedItems.length} items`);
+      }
+      
+      return totalCOGS;
+    }
+
+    // Helper to enrich sale with COGS
+    function enrichSaleWithCOGS(sale) {
+      const cogs = calculateCOGSForSale(sale);
+      const revenue = Number(sale.total_amount) || 0;
+      const profit = revenue - cogs;
+      return {
+        ...sale,
+        computed_cogs: cogs,
+        computed_profit: profit,
+        computed_margin: revenue > 0 ? (profit / revenue * 100) : 0
+      };
+    }
+
+    // ======================== AUTH & UI ========================
+    async function checkAuth() {
+      try { const user = await apiFetch('/user'); localStorage.setItem('auth_user', JSON.stringify(user)); return true; } 
+      catch(e) { window.location.href = 'login.html'; return false; }
+    }
+    
+    function updateUserUI() {
+      const userStr = localStorage.getItem('auth_user');
+      if (userStr) {
+        try {
+          const user = JSON.parse(userStr);
+          document.getElementById('userName').innerText = user.full_name || user.name || 'User';
+          document.getElementById('pName').innerText = user.full_name || user.name;
+          document.getElementById('pEmail').innerText = user.email || '';
+          document.getElementById('pRole').innerText = user.role?.name || user.role || 'Staff';
+        } catch(e) {}
+      }
+    }
+    
+    async function logout() { 
+      try { await apiFetch('/logout', { method: 'POST' }); } catch(e) {} 
+      localStorage.clear(); 
+      window.location.href = 'login.html'; 
+    }
+    
+    function showError(msg) { 
+      const errDiv = document.getElementById('errorMsg'); 
+      errDiv.innerHTML = `<div style="background:#ef4444;color:white;padding:0.75rem;border-radius:0.5rem;"><i class="fa-solid fa-circle-exclamation"></i> ${msg}</div>`; 
+      setTimeout(() => errDiv.innerHTML = '', 8000); 
+    }
+    
+    function showWarning(msg) { 
+      const w = document.getElementById('warningMsg'); 
+      document.getElementById('warningText').innerHTML = msg; 
+      w.style.display = 'flex'; 
+      setTimeout(() => w.style.display = 'none', 10000); 
+    }
+    
+    function formatCurrency(val) { 
+      let num = Number(val); 
+      return isNaN(num) ? 'TZS 0' : 'TZS ' + num.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 }); 
+    }
+    
+    function formatDate(iso) { 
+      if (!iso) return ''; 
+      return iso.split('T')[0]; 
+    }
+    
+    function getCustomerName(sale) { 
+      return sale.customer?.name ?? sale.customer_name ?? 'Walk-in'; 
+    }
+    
+    function getProductName(item) { 
+      return item.product?.name ?? item.product_name ?? 'Unknown Product'; 
+    }
+    
+    function showLoader(show) {
+      let el = document.getElementById('loader');
+      if (show && !el) { 
+        let d = document.createElement('div'); 
+        d.id = 'loader'; 
+        d.style.cssText = 'position:fixed; inset:0; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:1000;'; 
+        d.innerHTML = '<div style="background:white; padding:20px; border-radius:12px;"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</div>'; 
+        document.body.appendChild(d); 
+      } else if (!show && el) el.remove();
+    }
+
+    // ======================== REPORT HANDLERS ========================
+    async function generateReport() {
+      const start = document.getElementById('startDate').value;
+      const end = document.getElementById('endDate').value;
+      currentGroup = document.getElementById('groupBy').value;
+      
+      if (!start || !end) { 
+        Swal.fire('Error', 'Select start and end dates', 'warning'); 
+        return; 
+      }
+      
+      showLoader(true); 
+      document.getElementById('errorMsg').innerHTML = '';
+      
+      try {
+        if (currentReportType === 'transactions') await loadTransactions(start, end);
+        else if (currentReportType === 'profit-loss') await loadProfitLoss(start, end);
+        else if (currentReportType === 'cogs') await loadCogsReport(start, end);
+        else if (currentReportType === 'inventory') await loadInventory();
+        else if (currentReportType === 'payment-breakdown') await loadPaymentBreakdown(start, end);
+        else if (currentReportType === 'credit-analysis') await loadCreditAnalysis(start, end);
+        else if (currentReportType === 'revenue') await loadRevenueTrend(start, end);
+      } catch (err) { 
+        showError(err.message); 
+        Swal.fire('Error', err.message, 'error'); 
+      } finally { 
+        showLoader(false); 
+      }
+    }
+
+    // ========== TRANSACTIONS WITH FIXED COGS ==========
+    async function loadTransactions(start, end) {
+      const data = await apiFetch(`/sales?start_date=${start}&end_date=${end}&per_page=500`);
+      const sales = data.data || [];
+      
+      if (!sales.length) {
+        document.getElementById('statsCards').innerHTML = '<div class="grid cards"><article class="card">No transactions found</article></div>';
+        document.getElementById('tablesContainer').innerHTML = '';
+        document.getElementById('chartsContainer').innerHTML = '';
+        return;
+      }
+
+      // Enrich each sale with COGS calculation
+      const enrichedSales = sales.map(sale => enrichSaleWithCOGS(sale));
+      
+      const totalRev = enrichedSales.reduce((s, t) => s + (Number(t.total_amount) || 0), 0);
+      const totalCogs = enrichedSales.reduce((s, t) => s + t.computed_cogs, 0);
+      const totalProfit = totalRev - totalCogs;
+      const avgMargin = totalRev ? (totalProfit / totalRev * 100) : 0;
+
+      document.getElementById('statsCards').innerHTML = `
+        <div class="grid cards">
+          <article class="card"><div class="card-icon"><i class="fa-solid fa-chart-line"></i></div><div><div class="card-k">Revenue</div><div class="card-v">${formatCurrency(totalRev)}</div></div></article>
+          <article class="card"><div class="card-icon"><i class="fa-solid fa-boxes"></i></div><div><div class="card-k">COGS</div><div class="card-v">${formatCurrency(totalCogs)}</div><div class="card-sub"><span class="cogs-fixed"><i class="fa-solid fa-check-circle"></i> Calculated from buying prices</span></div></div></article>
+          <article class="card"><div class="card-icon"><i class="fa-solid fa-chart-simple"></i></div><div><div class="card-k">Gross Profit</div><div class="card-v ${totalProfit>=0?'profit-positive':'profit-negative'}">${formatCurrency(totalProfit)}</div></div></article>
+          <article class="card"><div class="card-icon"><i class="fa-solid fa-percent"></i></div><div><div class="card-k">Avg Margin</div><div class="card-v">${avgMargin.toFixed(2)}%</div></div></article>
+          <article class="card"><div class="card-icon"><i class="fa-solid fa-receipt"></i></div><div><div class="card-k">Transactions</div><div class="card-v">${sales.length}</div></div></article>
+        </div>
+      `;
+
+      // Chart
+      const recent = enrichedSales.slice(-15).reverse();
+      document.getElementById('chartsContainer').innerHTML = `
+        <section class="grid charts">
+          <article class="panel">
+            <div class="panel-head"><div><div class="panel-title">Revenue vs COGS vs Profit (Last 15 invoices)</div><div class="panel-sub">Bar chart - COGS now calculated from buying prices</div></div><div class="pill"><i class="fa-solid fa-chart-simple"></i> Analysis</div></div>
+            <div class="chart-wrap"><canvas id="transChart" height="200"></canvas></div>
+          </article>
+        </section>
+      `;
+      
+      const ctx = document.getElementById('transChart')?.getContext('2d');
+      if (ctx && recent.length) {
+        if (charts.trans) charts.trans.destroy();
+        charts.trans = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: recent.map(s => s.invoice_number),
+            datasets: [
+              { label: 'Revenue', data: recent.map(s => Number(s.total_amount) || 0), backgroundColor: '#3b82f6' },
+              { label: 'COGS', data: recent.map(s => s.computed_cogs), backgroundColor: '#ef4444' },
+              { label: 'Profit', data: recent.map(s => s.computed_profit), backgroundColor: '#10b981' }
+            ]
+          },
+          options: { 
+            responsive: true, 
+            maintainAspectRatio: false, 
+            scales: { y: { ticks: { callback: v => 'TZS ' + v.toLocaleString() } } } 
+          }
+        });
+      }
+
+      // Table with COGS column
+      document.getElementById('tablesContainer').innerHTML = `
+        <div class="pos-form" style="margin-top:1.5rem;">
+          <div class="pos-table-wrap">
+            <table class="pos-table">
+              <thead>
+                <tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Payment</th><th>Revenue</th><th>COGS</th><th>Profit</th><th>Margin</th><th>Action</th></tr>
+              </thead>
+              <tbody>
+                ${enrichedSales.map(s => {
+                  const profit = s.computed_profit;
+                  const margin = s.computed_margin;
+                  return `<tr>
+                    <td><strong>${s.invoice_number}</strong></td>
+                    <td>${formatDate(s.created_at)}</td>
+                    <td>${getCustomerName(s)}</td>
+                    <td><span class="badge-chip">${s.payment_method}</span></td>
+                    <td>${formatCurrency(s.total_amount)}</td>
+                    <td><strong>${formatCurrency(s.computed_cogs)}</strong></td>
+                    <td class="${profit>=0?'profit-positive':'profit-negative'}">${formatCurrency(profit)}</td>
+                    <td>${margin.toFixed(1)}%</td>
+                    <td><button class="icon-btn view-trans" data-id="${s.id}" style="color:var(--info)"><i class="fa-solid fa-eye"></i></button></td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      attachTransactionView(enrichedSales);
+    }
+
+    function attachTransactionView(sales) {
+      document.querySelectorAll('.view-trans').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = parseInt(btn.dataset.id);
+          const sale = sales.find(s => s.id === id);
+          if (sale) showTransactionModal(sale);
+        });
+      });
+    }
+
+    function showTransactionModal(sale) {
+      const modal = document.getElementById('transactionModal');
+      const body = document.getElementById('transactionModalBody');
+      const profit = sale.computed_profit;
+      const margin = sale.computed_margin;
+      
+      body.innerHTML = `
+        <h4>${sale.invoice_number}</h4>
+        <p><strong>Date:</strong> ${formatDate(sale.created_at)} | <strong>Customer:</strong> ${getCustomerName(sale)} | <strong>Payment:</strong> ${sale.payment_method}</p>
+        <div class="grid cards" style="margin-bottom:1rem">
+          <article class="card">Revenue: ${formatCurrency(sale.total_amount)}</article>
+          <article class="card">COGS: ${formatCurrency(sale.computed_cogs)}</article>
+          <article class="card">Profit: ${formatCurrency(profit)}</article>
+          <article class="card">Margin: ${margin.toFixed(2)}%</article>
+        </div>
+        <h5>Items Sold</h5>
+        <div class="pos-table-wrap">
+          <table class="pos-table">
+            <thead><tr><th>Product</th><th>Qty</th><th>Unit Price</th><th>Total</th><th>Buying Price</th></tr></thead>
+            <tbody>${(sale.items || []).map(i => {
+              const buyingPrice = calculateItemBuyingPrice(i);
+              return `<tr>
+                <td>${getProductName(i)}</td>
+                <td>${i.quantity}</td>
+                <td>${formatCurrency(i.unit_price)}</td>
+                <td>${formatCurrency(i.total_price)}</td>
+                <td>${formatCurrency(buyingPrice)}</td>
+              </tr>`;
+            }).join('')}</tbody>
+          </table>
+        </div>
+      `;
+      document.getElementById('modalBackdrop').hidden = false;
+      modal.style.display = 'block';
+    }
+    
+    function calculateItemBuyingPrice(item) {
+      if (item.product && item.product.buying_price) return Number(item.product.buying_price);
+      if (item.product_id && productDatabase.has(item.product_id)) {
+        return productDatabase.get(item.product_id).buying_price;
+      }
+      return 0;
+    }
+
+    // ========== P&L ==========
+    async function loadProfitLoss(start, end) {
+      // Get sales and calculate COGS manually for accurate P&L
+      const salesData = await apiFetch(`/sales?start_date=${start}&end_date=${end}&per_page=500`);
+      const sales = salesData.data || [];
+      
+      let totalRevenue = 0;
+      let totalCOGS = 0;
+      
+      for (const sale of sales) {
+        totalRevenue += Number(sale.total_amount) || 0;
+        totalCOGS += calculateCOGSForSale(sale);
+      }
+      
+      const grossProfit = totalRevenue - totalCOGS;
+      const grossMargin = totalRevenue > 0 ? (grossProfit / totalRevenue * 100) : 0;
+      
+      document.getElementById('statsCards').innerHTML = `
+        <div class="grid cards">
+          <article class="card"><div class="card-icon"><i class="fa-solid fa-dollar-sign"></i></div><div><div class="card-k">Total Revenue</div><div class="card-v">${formatCurrency(totalRevenue)}</div></div></article>
+          <article class="card"><div class="card-icon"><i class="fa-solid fa-box"></i></div><div><div class="card-k">COGS</div><div class="card-v">${formatCurrency(totalCOGS)}</div></div></article>
+          <article class="card"><div class="card-icon"><i class="fa-solid fa-chart-line"></i></div><div><div class="card-k">Gross Profit</div><div class="card-v ${grossProfit>=0?'profit-positive':'profit-negative'}">${formatCurrency(grossProfit)}</div></div></article>
+          <article class="card"><div class="card-icon"><i class="fa-solid fa-percent"></i></div><div><div class="card-k">Gross Margin</div><div class="card-v">${grossMargin.toFixed(2)}%</div></div></article>
+        </div>
+      `;
+      document.getElementById('chartsContainer').innerHTML = '';
+      document.getElementById('tablesContainer').innerHTML = `
+        <div class="pos-form">
+          <div class="pos-table-wrap">
+            <table class="pos-table">
+              <thead><tr><th>Metric</th><th>Amount</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Revenue</strong></td><td>${formatCurrency(totalRevenue)}</td></tr>
+                <tr><td><strong>COGS (Cost of Goods Sold)</strong></td><td>${formatCurrency(totalCOGS)}</td></tr>
+                <tr><td><strong>Gross Profit</strong></td><td class="${grossProfit>=0?'profit-positive':'profit-negative'}">${formatCurrency(grossProfit)}</td></tr>
+                <tr><td><strong>Gross Margin</strong></td><td>${grossMargin.toFixed(2)}%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // ========== COGS REPORT ==========
+    async function loadCogsReport(start, end) {
+      const data = await apiFetch(`/sales?start_date=${start}&end_date=${end}&per_page=500`);
+      const sales = data.data || [];
+      
+      // Calculate COGS per product
+      const productCOGS = new Map();
+      
+      for (const sale of sales) {
+        for (const item of sale.items || []) {
+          const productId = item.product_id;
+          const productName = getProductName(item);
+          const qty = item.quantity;
+          let buyingPrice = 0;
+          
+          if (item.product && item.product.buying_price) {
+            buyingPrice = Number(item.product.buying_price);
+          } else if (productId && productDatabase.has(productId)) {
+            buyingPrice = productDatabase.get(productId).buying_price;
+          }
+          
+          const cogsValue = qty * buyingPrice;
+          const revenueValue = Number(item.total_price) || 0;
+          
+          if (!productCOGS.has(productId)) {
+            productCOGS.set(productId, {
+              name: productName,
+              quantity: 0,
+              cogs: 0,
+              revenue: 0
+            });
+          }
+          
+          const p = productCOGS.get(productId);
+          p.quantity += qty;
+          p.cogs += cogsValue;
+          p.revenue += revenueValue;
+        }
+      }
+      
+      const productsArray = Array.from(productCOGS.values()).map(p => ({
+        ...p,
+        profit: p.revenue - p.cogs,
+        margin: p.revenue > 0 ? ((p.revenue - p.cogs) / p.revenue * 100) : 0
+      }));
+      
+      const totalRevenue = productsArray.reduce((s, p) => s + p.revenue, 0);
+      const totalCOGS = productsArray.reduce((s, p) => s + p.cogs, 0);
+      const totalProfit = totalRevenue - totalCOGS;
+      
+      document.getElementById('statsCards').innerHTML = `
+        <div class="grid cards">
+          <article class="card">Total Revenue: ${formatCurrency(totalRevenue)}</article>
+          <article class="card">Total COGS: ${formatCurrency(totalCOGS)}</article>
+          <article class="card">Total Profit: ${formatCurrency(totalProfit)}</article>
+          <article class="card">Products Sold: ${productsArray.length}</article>
+        </div>
+      `;
+      
+      document.getElementById('tablesContainer').innerHTML = `
+        <div class="pos-form">
+          <div class="pos-table-wrap">
+            <table class="pos-table">
+              <thead><tr><th>Product</th><th>Qty Sold</th><th>Revenue</th><th>COGS</th><th>Profit</th><th>Margin</th></tr></thead>
+              <tbody>${productsArray.map(p => `
+                <tr>
+                  <td><strong>${p.name}</strong></td>
+                  <td>${p.quantity}</td>
+                  <td>${formatCurrency(p.revenue)}</td>
+                  <td>${formatCurrency(p.cogs)}</td>
+                  <td class="${p.profit>=0?'profit-positive':'profit-negative'}">${formatCurrency(p.profit)}</td>
+                  <td>${p.margin.toFixed(1)}%</td>
+                </tr>
+              `).join('')}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      document.getElementById('chartsContainer').innerHTML = '';
+    }
+
+    // ========== INVENTORY ==========
+    async function loadInventory() {
+      const data = await apiFetch('/products?per_page=500');
+      const products = data.data || [];
+      const totalValue = products.reduce((s, p) => s + (Number(p.stock) * (Number(p.buying_price) || 0)), 0);
+      const potentialRevenue = products.reduce((s, p) => s + (Number(p.stock) * (Number(p.selling_price) || 0)), 0);
+      const lowStock = products.filter(p => Number(p.stock) < 20).length;
+      
+      document.getElementById('statsCards').innerHTML = `
+        <div class="grid cards">
+          <article class="card">Inventory Value (at cost): ${formatCurrency(totalValue)}</article>
+          <article class="card">Potential Revenue: ${formatCurrency(potentialRevenue)}</article>
+          <article class="card">Potential Profit: ${formatCurrency(potentialRevenue - totalValue)}</article>
+          <article class="card">Low Stock Items: ${lowStock}</article>
+        </div>
+      `;
+      
+      document.getElementById('tablesContainer').innerHTML = `
+        <div class="pos-form">
+          <div class="pos-table-wrap">
+            <table class="pos-table">
+              <thead><tr><th>Name</th><th>SKU</th><th>Stock</th><th>Buying Price</th><th>Selling Price</th><th>Inventory Value</th></tr></thead>
+              <tbody>${products.map(p => `
+                <tr>
+                  <td><strong>${p.name}</strong></td>
+                  <td>${p.sku || '-'}</td>
+                  <td>${p.stock}</td>
+                  <td>${formatCurrency(p.buying_price)}</td>
+                  <td>${formatCurrency(p.selling_price)}</td>
+                  <td>${formatCurrency((p.stock || 0) * (p.buying_price || 0))}</td>
+                </tr>
+              `).join('')}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      document.getElementById('chartsContainer').innerHTML = '';
+    }
+
+    // ========== PAYMENT BREAKDOWN ==========
+    async function loadPaymentBreakdown(start, end) {
+      const data = await apiFetch(`/sales?start_date=${start}&end_date=${end}&per_page=500`);
+      const sales = data.data || [];
+      
+      const paymentMethods = {};
+      for (const sale of sales) {
+        const method = sale.payment_method || 'unknown';
+        if (!paymentMethods[method]) {
+          paymentMethods[method] = { total: 0, count: 0 };
+        }
+        paymentMethods[method].total += Number(sale.total_amount) || 0;
+        paymentMethods[method].count++;
+      }
+      
+      let cardsHtml = `<div class="grid cards">`;
+      for (const [method, data] of Object.entries(paymentMethods)) {
+        const icon = method === 'cash' ? 'money-bill' : (method === 'card' ? 'credit-card' : 'mobile-alt');
+        cardsHtml += `
+          <article class="card">
+            <div class="card-icon"><i class="fa-solid fa-${icon}"></i></div>
+            <div>
+              <div class="card-k">${method.toUpperCase()}</div>
+              <div class="card-v">${formatCurrency(data.total)}</div>
+              <div class="card-sub">Transactions: ${data.count}</div>
+            </div>
+          </article>
+        `;
+      }
+      cardsHtml += `</div>`;
+      document.getElementById('statsCards').innerHTML = cardsHtml;
+      document.getElementById('tablesContainer').innerHTML = '';
+      document.getElementById('chartsContainer').innerHTML = '';
+    }
+
+    // ========== CREDIT ANALYSIS ==========
+    async function loadCreditAnalysis(start, end) {
+      const data = await apiFetch('/debtors?per_page=200');
+      const debtors = data.data || [];
+      const totalOutstanding = debtors.reduce((s, d) => s + (Number(d.balance) || 0), 0);
+      const overdueAmount = debtors.filter(d => d.status === 'overdue').reduce((s, d) => s + (Number(d.balance) || 0), 0);
+      const totalCreditSales = debtors.reduce((s, d) => s + (Number(d.total_amount) || 0), 0);
+      
+      document.getElementById('statsCards').innerHTML = `
+        <div class="grid cards">
+          <article class="card">Total Credit Sales: ${formatCurrency(totalCreditSales)}</article>
+          <article class="card">Outstanding: ${formatCurrency(totalOutstanding)}</article>
+          <article class="card">Overdue: ${formatCurrency(overdueAmount)}</article>
+          <article class="card">Active Debtors: ${debtors.filter(d => d.status !== 'paid').length}</article>
+        </div>
+      `;
+      
+      document.getElementById('tablesContainer').innerHTML = `
+        <div class="pos-form">
+          <div class="pos-table-wrap">
+            <table class="pos-table">
+              <thead><tr><th>Invoice</th><th>Customer</th><th>Total</th><th>Paid</th><th>Balance</th><th>Due Date</th><th>Status</th></tr></thead>
+              <tbody>${debtors.map(d => `
+                <tr>
+                  <td>${d.sale?.invoice_number || 'N/A'}</td>
+                  <td>${d.customer_name}</td>
+                  <td>${formatCurrency(d.total_amount)}</td>
+                  <td>${formatCurrency(d.paid_amount)}</td>
+                  <td class="${(Number(d.balance)||0)>0?'profit-negative':'profit-positive'}">${formatCurrency(d.balance)}</td>
+                  <td>${d.due_date ? formatDate(d.due_date) : ''}</td>
+                  <td><span class="badge-chip">${d.status}</span></td>
+                </tr>
+              `).join('')}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      document.getElementById('chartsContainer').innerHTML = '';
+    }
+
+    // ========== REVENUE TREND ==========
+    async function loadRevenueTrend(start, end) {
+      const groupBy = currentGroup;
+      const data = await apiFetch(`/sales?start_date=${start}&end_date=${end}&per_page=500`);
+      const sales = data.data || [];
+      
+      // Group sales by period
+      const grouped = {};
+      for (const sale of sales) {
+        let period;
+        const date = new Date(sale.created_at);
+        if (groupBy === 'day') {
+          period = date.toISOString().split('T')[0];
+        } else if (groupBy === 'month') {
+          period = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+        } else {
+          const quarter = Math.floor(date.getMonth() / 3) + 1;
+          period = `${date.getFullYear()}-Q${quarter}`;
+        }
+        
+        if (!grouped[period]) grouped[period] = 0;
+        grouped[period] += Number(sale.total_amount) || 0;
+      }
+      
+      const periods = Object.keys(grouped).sort();
+      const revenues = periods.map(p => grouped[p]);
+      const totalRevenue = revenues.reduce((a, b) => a + b, 0);
+      
+      document.getElementById('statsCards').innerHTML = `<div class="grid cards"><article class="card">Total Revenue: ${formatCurrency(totalRevenue)}</article></div>`;
+      
+      document.getElementById('chartsContainer').innerHTML = `
+        <section class="grid charts">
+          <article class="panel">
+            <div class="panel-head"><div><div class="panel-title">Revenue Trend (${groupBy})</div><div class="panel-sub">Grouped by ${groupBy}</div></div><div class="pill"><i class="fa-solid fa-chart-line"></i> Trend</div></div>
+            <div class="chart-wrap"><canvas id="trendChart" height="200"></canvas></div>
+          </article>
+        </section>
+      `;
+      
+      const ctx = document.getElementById('trendChart')?.getContext('2d');
+      if (ctx && periods.length) {
+        if (charts.trend) charts.trend.destroy();
+        charts.trend = new Chart(ctx, {
+          type: 'line',
+          data: { 
+            labels: periods, 
+            datasets: [{ label: 'Revenue', data: revenues, borderColor: '#0a2c4e', backgroundColor: 'rgba(10,44,78,0.1)', fill: true }] 
+          },
+          options: { responsive: true, maintainAspectRatio: false }
+        });
+      }
+      document.getElementById('tablesContainer').innerHTML = '';
+    }
+
+    // ======================== EXPORT FUNCTIONS ========================
+    function downloadCSV(filename, rows, headers) {
+      if (!rows.length) { Swal.fire('No data', 'Nothing to export', 'warning'); return; }
+      const csvRows = [headers.join(',')];
+      for (const row of rows) {
+        const vals = headers.map(h => {
+          let val = row[h] !== undefined ? row[h] : '';
+          if (typeof val === 'string' && (val.includes(',') || val.includes('"'))) val = `"${val.replace(/"/g, '""')}"`;
+          return val;
+        });
+        csvRows.push(vals.join(','));
+      }
+      const blob = new Blob(["\uFEFF" + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a'); 
+      link.href = URL.createObjectURL(blob); 
+      link.download = filename; 
+      link.click(); 
+      URL.revokeObjectURL(link.href);
+    }
+
+    async function exportProducts() {
+      const data = await apiFetch('/products?per_page=500');
+      const products = data.data || [];
+      const rows = products.map(p => ({ 
+        Name: p.name, 
+        SKU: p.sku, 
+        Stock: p.stock, 
+        Buying_Price_TZS: p.buying_price, 
+        Selling_Price_TZS: p.selling_price,
+        Inventory_Value_TZS: (p.stock || 0) * (p.buying_price || 0)
+      }));
+      downloadCSV(`products_${new Date().toISOString().slice(0,10)}.csv`, rows, ['Name','SKU','Stock','Buying_Price_TZS','Selling_Price_TZS','Inventory_Value_TZS']);
+      Swal.fire('Exported', `${products.length} products`, 'success');
+    }
+    
+    async function exportSoldItems() {
+      const start = document.getElementById('startDate').value, end = document.getElementById('endDate').value;
+      const data = await apiFetch(`/sales?start_date=${start}&end_date=${end}&per_page=500`);
+      const sales = data.data || [];
+      const rows = sales.flatMap(s => (s.items || []).map(i => ({ 
+        Invoice: s.invoice_number, 
+        Date: formatDate(s.created_at), 
+        Product: getProductName(i), 
+        Qty: i.quantity, 
+        Unit_Price: i.unit_price, 
+        Total_Revenue: i.total_price,
+        Buying_Price: calculateItemBuyingPrice(i),
+        Profit: (i.total_price || 0) - (i.quantity * calculateItemBuyingPrice(i))
+      })));
+      if (!rows.length) { Swal.fire('No data', 'No sold items', 'info'); return; }
+      downloadCSV(`sold_items_${start}_to_${end}.csv`, rows, ['Invoice','Date','Product','Qty','Unit_Price','Total_Revenue','Buying_Price','Profit']);
+      Swal.fire('Exported', `${rows.length} items`, 'success');
+    }
+    
+    async function exportTransactions() {
+      const start = document.getElementById('startDate').value, end = document.getElementById('endDate').value;
+      const data = await apiFetch(`/sales?start_date=${start}&end_date=${end}&per_page=500`);
+      const sales = data.data || [];
+      const rows = sales.map(s => {
+        const cogs = calculateCOGSForSale(s);
+        const profit = (Number(s.total_amount) || 0) - cogs;
+        return { 
+          Invoice: s.invoice_number, 
+          Date: formatDate(s.created_at), 
+          Customer: getCustomerName(s), 
+          Payment: s.payment_method, 
+          Revenue_TZS: s.total_amount, 
+          COGS_TZS: cogs, 
+          Profit_TZS: profit,
+          Margin_Percent: s.total_amount ? (profit / Number(s.total_amount) * 100).toFixed(2) : 0
+        };
+      });
+      downloadCSV(`transactions_${start}_to_${end}.csv`, rows, ['Invoice','Date','Customer','Payment','Revenue_TZS','COGS_TZS','Profit_TZS','Margin_Percent']);
+      Swal.fire('Exported', `${rows.length} transactions`, 'success');
+    }
+    
+    async function exportComplete() { 
+      await exportProducts(); 
+      await exportSoldItems(); 
+      await exportTransactions(); 
+      Swal.fire('Complete Export', 'All CSV files generated', 'success'); 
+    }
+
+    // ======================== UI SETUP ========================
+    function setupUI() {
+      document.getElementById('sidebarToggle')?.addEventListener('click', () => document.getElementById('sidebar')?.classList.toggle('open'));
+      document.getElementById('themeToggle')?.addEventListener('click', () => { 
+        document.body.classList.toggle('dark'); 
+        localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light'); 
+      });
+      if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark');
+
+      const userBtn = document.getElementById('userMenuBtn'), userDropdown = document.getElementById('userDropdown');
+      userBtn?.addEventListener('click', (e) => { e.stopPropagation(); userDropdown?.classList.toggle('open'); });
+      document.addEventListener('click', () => userDropdown?.classList.remove('open'));
+      
+      document.querySelectorAll('[data-action="profile"]').forEach(link => link.addEventListener('click', e => { 
+        e.preventDefault(); 
+        Swal.fire('Profile', 'User profile details', 'info'); 
+      }));
+      
+      document.querySelectorAll('[data-action="logout"]').forEach(link => link.addEventListener('click', async e => { 
+        e.preventDefault(); 
+        const conf = await Swal.fire({ title: 'Logout?', text: 'Are you sure?', icon: 'question', showCancelButton: true }); 
+        if (conf.isConfirmed) logout(); 
+      }));
+
+      document.getElementById('year').innerText = new Date().getFullYear();
+      const today = new Date(); 
+      const monthAgo = new Date(); 
+      monthAgo.setDate(monthAgo.getDate() - 30);
+      document.getElementById('startDate').value = monthAgo.toISOString().split('T')[0];
+      document.getElementById('endDate').value = today.toISOString().split('T')[0];
+
+      const groupDiv = document.getElementById('groupByGroup');
+      groupDiv.style.display = currentReportType === 'revenue' ? 'flex' : 'none';
+
+      document.querySelectorAll('.report-type-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.report-type-btn').forEach(b => { 
+            b.style.background = '#e5e7eb'; 
+            b.style.color = 'inherit'; 
+          });
+          btn.style.background = 'var(--primary)'; 
+          btn.style.color = 'white';
+          currentReportType = btn.dataset.report;
+          groupDiv.style.display = currentReportType === 'revenue' ? 'flex' : 'none';
+          generateReport();
+        });
+      });
+
+      document.getElementById('generateBtn')?.addEventListener('click', generateReport);
+      document.getElementById('downloadExcelBtn')?.addEventListener('click', () => {
+        if (currentReportType === 'transactions') exportTransactions();
+        else if (currentReportType === 'cogs') exportSoldItems();
+        else if (currentReportType === 'inventory') exportProducts();
+        else exportTransactions();
+      });
+      document.getElementById('exportProductsBtn')?.addEventListener('click', exportProducts);
+      document.getElementById('exportSoldBtn')?.addEventListener('click', exportSoldItems);
+      document.getElementById('exportTransactionsBtn')?.addEventListener('click', exportTransactions);
+      document.getElementById('exportAllBtn')?.addEventListener('click', exportComplete);
+
+      document.querySelectorAll('[data-close], [data-close-modal]').forEach(btn => btn.addEventListener('click', () => {
+        document.getElementById('transactionModal').style.display = 'none';
+        document.getElementById('modalBackdrop').hidden = true;
+        document.getElementById('profileModal').style.display = 'none';
+        document.getElementById('logoutModal').style.display = 'none';
+      }));
+      
+      document.getElementById('modalBackdrop')?.addEventListener('click', () => {
+        document.getElementById('transactionModal').style.display = 'none';
+        document.getElementById('profileModal').style.display = 'none';
+        document.getElementById('logoutModal').style.display = 'none';
+        document.getElementById('modalBackdrop').hidden = true;
+      });
+
+      generateReport();
+    }
+
+    async function init() {
+      const ok = await checkAuth();
+      if (!ok) return;
+      updateUserUI();
+ 
+      await loadAllProducts();
+      setupUI();
+    }
+    
+    init();
+  </script>
+</body>
+</html>

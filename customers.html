@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Naleng AutoPOS — Add Customer</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/products.css">
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+    <!-- =========================
+       NAVBAR COMPONENT
+    ========================== -->
+    <header class="topbar" id="topbar">
+        <div class="topbar-left">
+            <button class="icon-btn" id="sidebarToggle" aria-label="Toggle sidebar">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="brand">
+                <span class="brand-mark"><i class="fa-solid fa-gauge-high"></i></span>
+                <span class="brand-text">Naleng <b>AutoPOS</b></span>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+                <span class="theme-dot"></span>
+                <span class="theme-label">Theme</span>
+            </button>
+
+            <div class="user-area">
+                <button class="user-btn" id="userMenuBtn" aria-label="User menu" aria-expanded="false">
+                    <span class="user-avatar"><i class="fa-solid fa-user"></i></span>
+                    <span class="user-name">Loading...</span>
+                    <i class="fa-solid fa-chevron-down chevron"></i>
+                </button>
+
+                <div class="dropdown" id="userDropdown" role="menu" aria-hidden="true">
+                    <a class="dropdown-item" href="#" data-action="profile">
+                        <i class="fa-regular fa-id-badge"></i> User Profile
+                    </a>
+                    <a class="dropdown-item danger" href="#" data-action="logout">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================
+       APP LAYOUT WRAPPER
+    ========================== -->
+    <div class="app">
+
+        <!-- =========================
+         SIDEBAR COMPONENT
+    ========================== -->
+        <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+            <div class="sidebar-head">
+                <div class="sidebar-title">
+                    <div class="chip"><i class="fa-solid fa-car"></i></div>
+                    <div>
+                        <div class="sidebar-name">AutoPOS Menu</div>
+                        <div class="sidebar-sub">Parts • Lubricants • Services</div>
+                    </div>
+                </div>
+
+                <div class="sidebar-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input id="navSearch" type="search" placeholder="Search menu..." aria-label="Search menu">
+                </div>
+            </div>
+
+            <nav class="nav" id="navLinks">
+                <div class="nav-group">Core</div>
+                <a class="nav-link" href="index.html">
+                    <i class="fa-solid fa-chart-line"></i><span>Dashboard</span>
+                </a>
+                <a class="nav-link" href="pos.html">
+                    <i class="fa-solid fa-cash-register"></i><span>POS Sales</span>
+                </a>
+                <a class="nav-link" href="invoices.html">
+                    <i class="fa-solid fa-file-invoice-dollar"></i><span>Invoices</span>
+                </a>
+                <a class="nav-link" href="customers-all.html">
+                    <i class="fa-solid fa-users"></i><span>Customers</span>
+                </a>
+                <a class="nav-link active" href="customers.html">
+                    <i class="fa-solid fa-id-card"></i><span>Add Customer</span>
+                </a>
+                <a class="nav-link" href="suppliers.html">
+                    <i class="fa-solid fa-truck-field"></i><span>Suppliers</span>
+                </a>
+                <a class="nav-link" href="suppliers-add.html">
+                    <i class="fa-solid fa-warehouse"></i>
+                    <span>Add Supplier</span>
+                </a>
+                <div class="nav-group">Inventory</div>
+                <a class="nav-link" href="products.html">
+                    <i class="fa-solid fa-boxes-stacked"></i><span>Add Products / Parts</span>
+                </a>
+                <a class="nav-link" href="products-all.html">
+                    <i class="fa-solid fa-eye"></i><span>View Products / Parts</span>
+                </a>
+                <a class="nav-link" href="lubricants.html">
+                    <i class="fa-solid fa-oil-can"></i><span>Lubricants</span>
+                </a>
+                <a class="nav-link" href="stock.html">
+                    <i class="fa-solid fa-warehouse"></i><span>Stock Levels</span>
+                </a>
+                <a class="nav-link" href="purchase.html">
+                    <i class="fa-solid fa-cart-shopping"></i><span>Purchase Orders</span>
+                </a>
+                <a class="nav-link" href="receiving.html">
+                    <i class="fa-solid fa-clipboard-check"></i><span>Goods Receiving</span>
+                </a>
+
+                <div class="nav-group">Operations</div>
+                <a class="nav-link" href="services.html">
+                    <i class="fa-solid fa-screwdriver-wrench"></i><span>Services / Work Orders</span>
+                </a>
+                <a class="nav-link" href="returns.html">
+                    <i class="fa-solid fa-rotate-left"></i><span>Returns & Refunds</span>
+                </a>
+                <a class="nav-link" href="expenses.html">
+                    <i class="fa-solid fa-receipt"></i><span>Expenses</span>
+                </a>
+
+                <div class="nav-group">Insights</div>
+                <a class="nav-link" href="reports.html">
+                    <i class="fa-solid fa-chart-pie"></i><span>Reports</span>
+                </a>
+                <a class="nav-link" href="analytics.html">
+                    <i class="fa-solid fa-wave-square"></i><span>Analytics</span>
+                </a>
+
+                <div class="nav-group">System</div>
+                <a class="nav-link" href="settings.html">
+                    <i class="fa-solid fa-gear"></i><span>Settings</span>
+                </a>
+                <a class="nav-link" href="users.html">
+                    <i class="fa-solid fa-user-shield"></i><span>Users & Roles</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-foot">
+                <div class="status-pill">
+                    <span class="dot"></span>
+                    <span>System Online</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- =========================
+         MAIN CONTENT COMPONENT
+        ========================== -->
+        <!-- =========================
+           REGISTER CUSTOMER – MAIN CONTENT
+        ========================= -->
+        <section class="pos-add-product">
+
+            <header class="pos-add-header">
+                <h1>Register Customer</h1>
+                <p>Add a new customer for POS sales, invoicing, and reporting.</p>
+            </header>
+
+            <div class="pos-form" id="posRegisterCustomerCard">
+                <form class="pos-form-grid" id="posRegisterCustomerForm" novalidate>
+
+                    <!-- CUSTOMER NAME -->
+                    <div class="pos-field full">
+                        <label for="cName">Customer Name <span class="req">*</span></label>
+                        <input id="cName" name="cName" type="text" placeholder="e.g., John Mwakasege" />
+                        <small class="pos-help">Full name of the customer or business.</small>
+                        <small class="pos-error" id="errCName" hidden></small>
+                    </div>
+
+                    <!-- PHONE NUMBER -->
+                    <div class="pos-field">
+                        <label for="cPhone">Phone Number <span class="req">*</span></label>
+                        <input id="cPhone" name="cPhone" type="tel" placeholder="e.g., 0744 760 112" />
+                        <small class="pos-help">Primary contact number.</small>
+                        <small class="pos-error" id="errCPhone" hidden></small>
+                    </div>
+
+                    <!-- EMAIL -->
+                    <div class="pos-field">
+                        <label for="cEmail">Email Address (Optional)</label>
+                        <input id="cEmail" name="cEmail" type="email" placeholder="e.g., john@email.com" />
+                        <small class="pos-help">Used for invoices & communication.</small>
+                        <small class="pos-error" id="errCEmail" hidden></small>
+                    </div>
+
+                    <!-- CUSTOMER TYPE -->
+                    <div class="pos-field">
+                        <label for="cType">Customer Type <span class="req">*</span></label>
+                        <select id="cType" name="cType">
+                            <option value="">Select customer type…</option>
+                            <option value="walk-in">Walk-in</option>
+                            <option value="partner">Partner</option>
+                        </select>
+                        <small class="pos-help">Partners may receive special pricing.</small>
+                        <small class="pos-error" id="errCType" hidden></small>
+                    </div>
+
+                    <!-- ADDRESS -->
+                    <div class="pos-field full">
+                        <label for="cAddress">Address (Optional)</label>
+                        <textarea id="cAddress" name="cAddress" placeholder="Street, area, city or branch"></textarea>
+                    </div>
+
+                    <!-- ACTIONS -->
+                    <div class="pos-field full">
+                        <div class="pos-form-actions">
+                            <button type="button" class="pos-btn pos-cancel" id="posClearCustomer">
+                                <i class="fa-solid fa-eraser"></i> Clear
+                            </button>
+                            <button type="submit" class="pos-btn pos-sell" id="posSaveCustomer">
+                                <i class="fa-solid fa-user-plus"></i> Save Customer
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- =========================
+       FOOTER COMPONENT
+    ========================== -->
+    <footer class="footer">
+        <div>© <span id="year"></span> Naleng AutoPOS</div>
+        <div>Developed &amp; Managed by <b>Naleng Technology</b></div>
+    </footer>
+
+    <!-- =========================
+       MODALS COMPONENT
+    ========================== -->
+    <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+
+    <!-- User Profile Modal -->
+    <section class="modal" id="profileModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-title"><i class="fa-regular fa-id-badge"></i> User Profile</div>
+                <button class="icon-btn" data-close aria-label="Close profile modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-grid">
+                    <div class="profile-row"><span>Full Name</span><b id="pName">-</b></div>
+                    <div class="profile-row"><span>Email</span><b id="pEmail">-</b></div>
+                    <div class="profile-row"><span>Role</span><b id="pRole">-</b></div>
+                    <div class="profile-row"><span>Branch</span><b id="pBranch">-</b></div>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn ghost" data-close>Close</button>
+                <a class="btn" href="settings.html">Manage Account</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logout Confirmation Modal -->
+    <section class="modal" id="logoutModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-title danger"><i class="fa-solid fa-triangle-exclamation"></i> Confirm Logout</div>
+                <button class="icon-btn" data-close aria-label="Close logout modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="logout-msg">
+                    You are about to logout from <b>Naleng AutoPOS</b>. Any unsaved changes may be lost.
+                    Are you sure you want to continue?
+                </p>
+                <div class="error-box" id="logoutError" hidden>
+                    <i class="fa-solid fa-circle-xmark"></i>
+                    <span>Logout cancelled. You are still signed in.</span>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn ghost" id="logoutCancel">Cancel</button>
+                <button class="btn danger" id="logoutConfirm">Yes, Logout</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- MAIN JAVASCRIPT -->
+    <script>
+        // ============================================================
+        // CONFIGURATION
+        // ============================================================
+        const API_BASE_URL = 'https://posapi.naleng.co.tz/public/api';
+
+        // ============================================================
+        // UTILITY FUNCTIONS
+        // ============================================================
+        function showError(fieldId, message) {
+            const errorEl = document.getElementById(`err${fieldId.charAt(0).toUpperCase() + fieldId.slice(1)}`);
+            if (errorEl) {
+                errorEl.textContent = message;
+                errorEl.hidden = false;
+                const input = document.getElementById(fieldId);
+                if (input) input.classList.add('error');
+            }
+        }
+
+        function clearErrors() {
+            document.querySelectorAll('.pos-error').forEach(el => el.hidden = true);
+            document.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+        }
+
+        // ============================================================
+        // AUTHENTICATION FUNCTIONS
+        // ============================================================
+        async function checkAuth() {
+            const token = localStorage.getItem('auth_token');
+            const user = localStorage.getItem('auth_user');
+
+            if (!token || !user) {
+                window.location.href = 'login.html';
+                return false;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/user`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (!response.ok) {
+                    localStorage.clear();
+                    window.location.href = 'login.html';
+                    return false;
+                }
+
+                return true;
+            } catch (error) {
+                localStorage.clear();
+                window.location.href = 'login.html';
+                return false;
+            }
+        }
+
+        function updateUserInfo() {
+            const userStr = localStorage.getItem('auth_user');
+            if (userStr) {
+                try {
+                    const user = JSON.parse(userStr);
+                    document.querySelectorAll('.user-name').forEach(el => {
+                        el.textContent = user.full_name || 'User';
+                    });
+
+                    if (document.getElementById('pName')) {
+                        document.getElementById('pName').textContent = user.full_name || '-';
+                        document.getElementById('pEmail').textContent = user.email || '-';
+                        document.getElementById('pRole').textContent = user.role?.name || user.role || '-';
+                        document.getElementById('pBranch').textContent = user.branch || 'Main Branch';
+                    }
+                } catch (error) {
+                    console.error('Error parsing user:', error);
+                }
+            }
+        }
+
+        // ============================================================
+        // MODAL HELPERS
+        // ============================================================
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.setAttribute('aria-hidden', 'false');
+                modal.style.display = 'block';
+                document.getElementById('modalBackdrop').hidden = false;
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.setAttribute('aria-hidden', 'true');
+                modal.style.display = 'none';
+                document.getElementById('modalBackdrop').hidden = true;
+            }
+        }
+
+        // ============================================================
+        // FORM HANDLING
+        // ============================================================
+        const form = document.getElementById('posRegisterCustomerForm');
+        const clearBtn = document.getElementById('posClearCustomer');
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('cName').value.trim();
+            const phone = document.getElementById('cPhone').value.trim();
+            const email = document.getElementById('cEmail').value.trim();
+            const type = document.getElementById('cType').value;
+            const address = document.getElementById('cAddress').value.trim();
+
+            // Validation
+            clearErrors();
+
+            if (!name) {
+                showError('cName', 'Customer name is required');
+                document.getElementById('cName').focus();
+                return;
+            }
+
+            if (!phone) {
+                showError('cPhone', 'Phone number is required');
+                document.getElementById('cPhone').focus();
+                return;
+            }
+
+            if (!type) {
+                showError('cType', 'Customer type is required');
+                document.getElementById('cType').focus();
+                return;
+            }
+
+            const saveBtn = document.getElementById('posSaveCustomer');
+            const originalText = saveBtn.innerHTML;
+            saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+            saveBtn.disabled = true;
+
+            try {
+                const token = localStorage.getItem('auth_token');
+                if (!token) {
+                    Swal.fire('Error', 'Please login first', 'error');
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                const response = await fetch(`${API_BASE_URL}/customers`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        full_name: name,
+                        phone: phone,
+                        email: email || null,
+                        customer_type: type,
+                        address: address || null,
+                        is_active: true
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    if (data.errors) {
+                        const errors = Object.values(data.errors).flat();
+                        throw new Error(errors.join(', '));
+                    }
+                    throw new Error(data.message || 'Failed to save customer');
+                }
+
+                await Swal.fire({
+                    icon: 'success',
+                    title: 'Customer Registered!',
+                    text: `${data.customer.full_name} has been added successfully.`,
+                    timer: 3000,
+                    showConfirmButton: false
+                });
+
+                form.reset();
+                clearErrors();
+
+            } catch (error) {
+                console.error('Error:', error);
+                Swal.fire('Error', error.message || 'Network error. Please try again.', 'error');
+            } finally {
+                saveBtn.innerHTML = originalText;
+                saveBtn.disabled = false;
+            }
+        });
+
+        // Clear button
+        clearBtn.addEventListener('click', function() {
+            form.reset();
+            clearErrors();
+        });
+
+        // ============================================================
+        // UI INITIALIZATION
+        // ============================================================
+        async function initializePage() {
+            const isAuthenticated = await checkAuth();
+            if (!isAuthenticated) return;
+
+            updateUserInfo();
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // Sidebar Toggle
+            document.getElementById('sidebarToggle')?.addEventListener('click', () => {
+                document.getElementById('sidebar')?.classList.toggle('open');
+            });
+
+            // Theme Toggle
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', () => {
+                    document.body.classList.toggle('dark');
+                    localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+                });
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.body.classList.add('dark');
+                }
+            }
+
+            // User Menu
+            const userMenuBtn = document.getElementById('userMenuBtn');
+            const userDropdown = document.getElementById('userDropdown');
+            if (userMenuBtn && userDropdown) {
+                userMenuBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    userDropdown.classList.toggle('open');
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!userDropdown.contains(e.target) && !userMenuBtn.contains(e.target)) {
+                        userDropdown.classList.remove('open');
+                    }
+                });
+            }
+
+            // Profile action
+            document.querySelector('[data-action="profile"]')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                updateUserInfo();
+                openModal('profileModal');
+            });
+
+            // Logout action
+            document.querySelector('[data-action="logout"]')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal('logoutModal');
+            });
+
+            // Logout confirm
+            document.getElementById('logoutConfirm')?.addEventListener('click', () => {
+                localStorage.clear();
+                window.location.href = 'login.html';
+            });
+
+            document.getElementById('logoutCancel')?.addEventListener('click', () => {
+                closeModal('logoutModal');
+            });
+
+            // Close modals with backdrop
+            document.getElementById('modalBackdrop')?.addEventListener('click', function() {
+                document.querySelectorAll('.modal[aria-hidden="false"]').forEach(modal => {
+                    modal.setAttribute('aria-hidden', 'true');
+                    modal.style.display = 'none';
+                });
+                this.hidden = true;
+            });
+
+            document.querySelectorAll('[data-close]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const modal = this.closest('.modal');
+                    if (modal) {
+                        modal.setAttribute('aria-hidden', 'true');
+                        modal.style.display = 'none';
+                        document.getElementById('modalBackdrop').hidden = true;
+                    }
+                });
+            });
+
+            console.log('Add Customer page initialized successfully');
+        }
+
+        document.addEventListener('DOMContentLoaded', initializePage);
+    </script>
+
+</body>
+</html>

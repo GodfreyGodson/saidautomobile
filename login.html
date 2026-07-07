@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naleng AutoPOS — Login</title>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- Styles -->
+  <style>
+    /* =========================================================
+     ROOT + RESET (SCROLL SAFE)
+    ========================================================= */
+    :root {
+        --bg: #f6f8fc;
+        --panel: rgba(255, 255, 255, .92);
+        --deep: #062a57;
+        --deep2: #0b3d7a;
+        --orange: #ff7a18;
+        --text: #0b1b33;
+        --muted: #5a6b7d;
+        --line: rgba(12, 28, 55, .12);
+        --shadow: 0 20px 55px rgba(2, 10, 28, .12);
+        --radius2: 26px;
+        --focus: rgba(255, 122, 24, .25);
+        --success: #10b981;
+        --error: #ef4444;
+        --success-bg: rgba(16, 185, 129, 0.1);
+        --error-bg: rgba(239, 68, 68, 0.1);
+        --info: #3b82f6;
+        --info-bg: rgba(59, 130, 246, 0.1);
+    }
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    html {
+        height: 100%;
+    }
+
+    body {
+        min-height: 100%;
+        margin: 0;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    /* =========================================================
+     BACKGROUND
+    ========================================================= */
+    .bg {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background:
+            radial-gradient(900px 500px at 15% 15%, rgba(11, 61, 122, .14), transparent 55%),
+            radial-gradient(800px 450px at 85% 20%, rgba(255, 122, 24, .16), transparent 55%),
+            var(--bg);
+    }
+
+    .bg-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(255, 255, 255, .75), rgba(255, 255, 255, .55));
+        backdrop-filter: blur(8px);
+    }
+
+    .bg-grid {
+        position: absolute;
+        inset: 0;
+        background-image: 
+            linear-gradient(to right, rgba(12, 28, 55, .02) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(12, 28, 55, .02) 1px, transparent 1px);
+        background-size: 48px 48px;
+    }
+
+    .bg-auto {
+        position: absolute;
+        inset: 0;
+        opacity: .06;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600'%3E%3Cpath d='M200,300 Q350,250 500,300 T800,300' stroke='%23062a57' fill='none' stroke-width='8'/%3E%3Ccircle cx='300' cy='300' r='20' fill='%23062a57'/%3E%3Ccircle cx='700' cy='300' r='20' fill='%23062a57'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: 60% 30%;
+        background-size: 400px;
+    }
+
+    .waves {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 120px;
+        pointer-events: none;
+    }
+
+    .wave {
+        position: absolute;
+        width: 120%;
+        left: -10%;
+        height: 140px;
+    }
+
+    .wave-1 { fill: rgba(6, 42, 87, .12); }
+    .wave-2 { fill: rgba(255, 122, 24, .10); bottom: 14px; }
+    .wave-3 { fill: rgba(11, 61, 122, .10); bottom: 28px; }
+
+    /* =========================================================
+     MAIN LAYOUT
+    ========================================================= */
+    .shell {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 12px;
+        gap: 14px;
+    }
+
+    /* =========================================================
+     AUTH CARD
+    ========================================================= */
+    .auth {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 450px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius2);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        animation: fadeInUp 0.6s ease-out;
+        backdrop-filter: blur(10px);
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .auth-head {
+        padding: 28px 24px;
+        background: linear-gradient(135deg, var(--deep), var(--deep2));
+        color: #fff;
+    }
+
+    .auth-title {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .auth-ico {
+        width: 56px;
+        height: 56px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, .15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
+    }
+
+    .auth-title h2 {
+        margin: 0;
+        font-size: 1.75rem;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+    }
+
+    .auth-title p {
+        margin: 4px 0 0;
+        opacity: .85;
+        font-size: 0.9rem;
+    }
+
+    .auth-badges {
+        display: flex;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    .badge {
+        background: rgba(255, 255, 255, .18);
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: .75rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 500;
+    }
+
+    /* =========================================================
+     TOAST / ALERT
+    ========================================================= */
+    .toast {
+        padding: 12px 16px;
+        margin: 16px;
+        border-radius: 14px;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+        from {
+            transform: translateX(20px);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    .toast-success {
+        background: var(--success-bg);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        color: var(--success);
+    }
+
+    .toast-error {
+        background: var(--error-bg);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        color: var(--error);
+    }
+
+    .toast-info {
+        background: var(--info-bg);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: var(--info);
+    }
+
+    .toast i {
+        font-size: 1.1rem;
+    }
+
+    /* =========================================================
+     FORM
+    ========================================================= */
+    .form {
+        padding: 24px;
+    }
+
+    .field {
+        margin-bottom: 20px;
+    }
+
+    .field label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 8px;
+    }
+
+    .req {
+        color: var(--error);
+    }
+
+    .control {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        border-radius: 16px;
+        border: 1.5px solid var(--line);
+        background: rgba(255, 255, 255, .8);
+        transition: all 0.2s ease;
+    }
+
+    .control:focus-within {
+        border-color: var(--orange);
+        box-shadow: 0 0 0 3px var(--focus);
+    }
+
+    .control.error {
+        border-color: var(--error);
+    }
+
+    .control i {
+        color: var(--deep2);
+        font-size: 1rem;
+    }
+
+    .control input {
+        width: 100%;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        font-size: 15px;
+    }
+
+    .control input::placeholder {
+        color: var(--muted);
+        opacity: 0.6;
+    }
+
+    .control .icon {
+        background: none;
+        border: none;
+        color: var(--muted);
+        cursor: pointer;
+        padding: 4px;
+        transition: color 0.2s;
+    }
+
+    .control .icon:hover {
+        color: var(--deep);
+    }
+
+    .error-msg {
+        font-size: 12px;
+        color: var(--error);
+        margin-top: 6px;
+        display: block;
+    }
+
+    /* =========================================================
+     FORM UTILITIES
+    ========================================================= */
+    .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 20px 0 16px;
+    }
+
+    .check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        color: var(--muted);
+    }
+
+    .check input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--deep);
+        cursor: pointer;
+    }
+
+    .link {
+        color: var(--orange);
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: opacity 0.2s;
+    }
+
+    .link:hover {
+        text-decoration: underline;
+        opacity: 0.85;
+    }
+
+    /* =========================================================
+     BUTTONS
+    ========================================================= */
+    .submit {
+        width: 100%;
+        padding: 14px;
+        border-radius: 18px;
+        border: 0;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 1rem;
+        color: #fff;
+        background: linear-gradient(135deg, var(--deep), var(--deep2));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        position: relative;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .submit:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(6, 42, 87, 0.3);
+    }
+
+    .submit:active:not(:disabled) {
+        transform: translateY(0);
+    }
+
+    .submit:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .spin {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: white;
+        animation: spin 1s linear infinite;
+        display: none;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    .submit.loading .spin {
+        display: block;
+    }
+
+    .submit.loading i,
+    .submit.loading span:not(.spin) {
+        visibility: hidden;
+    }
+
+    .divider {
+        position: relative;
+        margin: 24px 0 20px;
+        text-align: center;
+        font-weight: 600;
+        font-size: .75rem;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+
+    .divider::before,
+    .divider::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 42%;
+        height: 1px;
+        background: var(--line);
+    }
+
+    .divider::before {
+        left: 0;
+    }
+
+    .divider::after {
+        right: 0;
+    }
+
+    .divider span {
+        background: var(--panel);
+        padding: 0 12px;
+    }
+
+    .register-btn {
+        width: 100%;
+        padding: 13px;
+        border-radius: 18px;
+        border: 2px dashed rgba(255, 122, 24, .5);
+        background: transparent;
+        color: var(--orange);
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: all 0.2s ease;
+    }
+
+    .register-btn:hover {
+        background: rgba(255, 122, 24, .12);
+        border-style: solid;
+    }
+
+    /* =========================================================
+     FOOTER
+    ========================================================= */
+    .footer {
+        margin-top: 10px;
+        font-size: .8rem;
+        font-weight: 500;
+        color: var(--muted);
+        text-align: center;
+    }
+
+    /* =========================================================
+     PAGE LOADER
+    ========================================================= */
+    .page-loader {
+        position: fixed;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(8px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .page-loader.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .loader-card {
+        background: var(--panel);
+        padding: 28px 32px;
+        border-radius: var(--radius2);
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        min-width: 240px;
+    }
+
+    .loader-spin {
+        width: 44px;
+        height: 44px;
+        border: 3px solid rgba(6, 42, 87, 0.1);
+        border-radius: 50%;
+        border-top-color: var(--deep);
+        animation: spin 1s linear infinite;
+    }
+
+    .loader-card span {
+        font-weight: 500;
+        color: var(--deep);
+    }
+
+    /* =========================================================
+     MOBILE RESPONSIVE
+    ========================================================= */
+    @media (max-width: 600px) {
+        .auth-card {
+            border-radius: 22px;
+        }
+        
+        .auth-title {
+            flex-direction: column;
+            text-align: center;
+            gap: 12px;
+        }
+        
+        .auth-badges {
+            justify-content: center;
+        }
+        
+        .form {
+            padding: 20px;
+        }
+        
+        .row {
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-start;
+        }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Background visuals -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg-overlay"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-auto"></div>
+    <div class="waves">
+      <svg class="wave wave-1" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,60 C150,120 350,0 600,60 C850,120 1050,0 1200,60 L1200,120 L0,120 Z"></path>
+      </svg>
+      <svg class="wave wave-2" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,50 C200,120 400,0 600,50 C800,100 1000,10 1200,50 L1200,120 L0,120 Z"></path>
+      </svg>
+      <svg class="wave wave-3" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,65 C180,10 420,120 650,60 C900,0 1050,120 1200,60 L1200,120 L0,120 Z"></path>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <main class="shell">
+    <!-- Login Form -->
+    <section class="auth" aria-label="Login form">
+      <div class="auth-card">
+        <div class="auth-head">
+          <div class="auth-title">
+            <span class="auth-ico"><i class="fa-solid fa-right-to-bracket"></i></span>
+            <div>
+              <h2>Welcome Back</h2>
+              <p>Login to continue to AutoPOS</p>
+            </div>
+          </div>
+          <div class="auth-badges">
+            <span class="badge"><i class="fa-solid fa-bolt"></i> Fast Access</span>
+            <span class="badge"><i class="fa-solid fa-shield-haltered"></i> Secure</span>
+          </div>
+        </div>
+
+        <!-- Toast Messages -->
+        <div class="toast" id="toast" style="display: none;"></div>
+
+        <form class="form" id="loginForm" novalidate>
+          <!-- EMAIL -->
+          <div class="field" id="fieldEmail">
+            <label for="email">Email Address <span class="req">*</span></label>
+            <div class="control" id="emailControl">
+              <i class="fa-solid fa-envelope"></i>
+              <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                placeholder="e.g., admin@naleng.co.tz" 
+                autocomplete="username" 
+                required 
+              />
+            </div>
+            <small class="error-msg" id="errEmail" style="display: none;"></small>
+          </div>
+
+          <!-- PASSWORD -->
+          <div class="field" id="fieldPassword">
+            <label for="password">Password <span class="req">*</span></label>
+            <div class="control" id="passwordControl">
+              <i class="fa-solid fa-key"></i>
+              <input 
+                type="password" 
+                id="password" 
+                name="password" 
+                placeholder="Enter your password" 
+                autocomplete="current-password" 
+                required 
+              />
+              <button class="icon" id="togglePass" type="button" aria-label="Show password">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+            <small class="error-msg" id="errPass" style="display: none;"></small>
+          </div>
+
+          <!-- REMEMBER ME & FORGOT PASSWORD -->
+          <div class="row">
+            <label class="check">
+              <input type="checkbox" id="remember" />
+              <span>Remember me</span>
+            </label>
+            <a class="link" href="javascript:void(0)" id="forgotLink">
+              <i class="fa-solid fa-question-circle"></i> Forgot password?
+            </a>
+          </div>
+
+          <!-- LOGIN BUTTON -->
+          <button class="submit" id="loginBtn" type="submit">
+            <span class="spin" aria-hidden="true"></span>
+            <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            <span>Sign In</span>
+          </button>
+
+          <!-- DIVIDER -->
+          <div class="divider">
+            <span>New here?</span>
+          </div>
+
+          <!-- REGISTER BUTTON -->
+          <button class="register-btn" type="button" id="registerBtn">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Create New Account</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div>© 2025 Naleng AutoPOS — All rights reserved</div>
+    </footer>
+  </main>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="loader-card">
+      <span class="loader-spin"></span>
+      <span>Authenticating...</span>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // =========================================================
+    // API CONFIGURATION
+    // =========================================================
+    // Change this to your production URL when deploying
+    const API_BASE_URL = 'https://posapi.naleng.co.tz/public/api';
+    // For local development, uncomment below and comment above:
+    // const API_BASE_URL = 'http://localhost:8000/api';
+    
+    // =========================================================
+    // DOM ELEMENTS
+    // =========================================================
+    const loginForm = document.getElementById('loginForm');
+    const loginBtn = document.getElementById('loginBtn');
+    const togglePass = document.getElementById('togglePass');
+    const passwordInput = document.getElementById('password');
+    const emailInput = document.getElementById('email');
+    const registerBtn = document.getElementById('registerBtn');
+    const toast = document.getElementById('toast');
+    const pageLoader = document.getElementById('pageLoader');
+    const forgotLink = document.getElementById('forgotLink');
+    const rememberCheckbox = document.getElementById('remember');
+    const emailControl = document.getElementById('emailControl');
+    const passwordControl = document.getElementById('passwordControl');
+    const errEmail = document.getElementById('errEmail');
+    const errPass = document.getElementById('errPass');
+
+    // =========================================================
+    // HELPER FUNCTIONS
+    // =========================================================
+    
+    // Show toast message
+    function showToast(message, type = 'error') {
+        toast.style.display = 'flex';
+        toast.className = `toast toast-${type}`;
+        toast.innerHTML = `
+            <i class="fa-solid ${type === 'success' ? 'fa-circle-check' : type === 'info' ? 'fa-circle-info' : 'fa-circle-exclamation'}"></i>
+            <span>${message}</span>
+        `;
+        
+        setTimeout(() => {
+            toast.style.display = 'none';
+        }, 5000);
+    }
+
+    // Show error on field
+    function showError(fieldId, message) {
+        if (fieldId === 'email') {
+            emailControl.classList.add('error');
+            errEmail.textContent = message;
+            errEmail.style.display = 'block';
+        } else if (fieldId === 'password') {
+            passwordControl.classList.add('error');
+            errPass.textContent = message;
+            errPass.style.display = 'block';
+        }
+    }
+
+    // Clear error on field
+    function clearError(fieldId) {
+        if (fieldId === 'email') {
+            emailControl.classList.remove('error');
+            errEmail.style.display = 'none';
+            errEmail.textContent = '';
+        } else if (fieldId === 'password') {
+            passwordControl.classList.remove('error');
+            errPass.style.display = 'none';
+            errPass.textContent = '';
+        }
+    }
+
+    // Clear all errors
+    function clearAllErrors() {
+        clearError('email');
+        clearError('password');
+    }
+
+    // Toggle password visibility
+    function togglePasswordVisibility() {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        
+        const icon = togglePass.querySelector('i');
+        icon.classList.toggle('fa-eye');
+        icon.classList.toggle('fa-eye-slash');
+        
+        togglePass.setAttribute('aria-label', 
+            type === 'password' ? 'Show password' : 'Hide password'
+        );
+    }
+
+    // Show/hide loading state
+    function setLoading(isLoading) {
+        if (isLoading) {
+            pageLoader.classList.add('active');
+            loginBtn.classList.add('loading');
+            loginBtn.disabled = true;
+        } else {
+            pageLoader.classList.remove('active');
+            loginBtn.classList.remove('loading');
+            loginBtn.disabled = false;
+        }
+    }
+
+    // Validate form
+    function validateForm() {
+        let isValid = true;
+        
+        // Email validation
+        const email = emailInput.value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        
+        if (!email) {
+            showError('email', 'Email address is required');
+            isValid = false;
+        } else if (!emailRegex.test(email)) {
+            showError('email', 'Please enter a valid email address');
+            isValid = false;
+        } else {
+            clearError('email');
+        }
+        
+        // Password validation
+        const password = passwordInput.value;
+        if (!password) {
+            showError('password', 'Password is required');
+            isValid = false;
+        } else if (password.length < 6) {
+            showError('password', 'Password must be at least 6 characters');
+            isValid = false;
+        } else {
+            clearError('password');
+        }
+        
+        return isValid;
+    }
+
+    // Check if user is already logged in
+    function checkAuthStatus() {
+        const token = localStorage.getItem('auth_token');
+        const user = localStorage.getItem('auth_user');
+        
+        if (token && user) {
+            window.location.href = 'index.html';
+        }
+    }
+
+    // Load saved credentials if "Remember me" was checked
+    function loadSavedCredentials() {
+        const savedEmail = localStorage.getItem('saved_email');
+        const savedRemember = localStorage.getItem('remember_me');
+        
+        if (savedEmail && savedRemember === 'true') {
+            emailInput.value = savedEmail;
+            rememberCheckbox.checked = true;
+        }
+    }
+
+    // Check for pending registration from signup page
+    function checkPendingRegistration() {
+        const pending = localStorage.getItem('pending_registration');
+        if (pending) {
+            try {
+                const info = JSON.parse(pending);
+                if (emailInput && info.email) {
+                    emailInput.value = info.email;
+                    showToast(`Account created successfully! Please login with your password.`, 'success');
+                }
+                localStorage.removeItem('pending_registration');
+            } catch(e) {
+                console.error('Error parsing pending registration:', e);
+            }
+        }
+    }
+
+    // Check if redirected from reset password
+    function checkResetSuccess() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const resetSuccess = urlParams.get('reset_success');
+        
+        if (resetSuccess === 'true') {
+            showToast('Password reset successful! Please login with your new password.', 'success');
+            // Clean URL
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+    }
+
+    // =========================================================
+    // LOGIN HANDLER
+    // =========================================================
+    async function handleLogin(event) {
+        event.preventDefault();
+        
+        clearAllErrors();
+        toast.style.display = 'none';
+        
+        if (!validateForm()) {
+            return;
+        }
+        
+        setLoading(true);
+        
+        try {
+            const formData = {
+                email: emailInput.value.trim(),
+                password: passwordInput.value
+            };
+            
+            const response = await fetch(`${API_BASE_URL}/login`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            });
+            
+            const data = await response.json();
+            
+            if (!response.ok) {
+                if (data.errors) {
+                    Object.keys(data.errors).forEach(field => {
+                        showError(field, data.errors[field][0]);
+                    });
+                    showToast(data.message || 'Login failed');
+                } else {
+                    showToast(data.message || 'Invalid email or password. Please try again.');
+                }
+                return;
+            }
+            
+            // Login successful
+            showToast(data.message || 'Login successful! Redirecting...', 'success');
+            
+            // Save auth data
+            localStorage.setItem('auth_token', data.token);
+            localStorage.setItem('auth_user', JSON.stringify(data.user));
+            localStorage.setItem('auth_role', data.role);
+            localStorage.setItem('auth_permissions', JSON.stringify(data.permissions || []));
+            
+            // Handle remember me
+            if (rememberCheckbox.checked) {
+                localStorage.setItem('remember_me', 'true');
+                localStorage.setItem('saved_email', formData.email);
+            } else {
+                localStorage.removeItem('remember_me');
+                localStorage.removeItem('saved_email');
+            }
+            
+            // Redirect after short delay
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+            
+        } catch (error) {
+            console.error('Login error:', error);
+            showToast('Network error. Please check your connection and try again.');
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    // =========================================================
+    // NAVIGATION HANDLERS
+    // =========================================================
+    
+    function redirectToRegister() {
+        window.location.href = 'register.html';
+    }
+    
+    function handleForgotPassword(e) {
+        e.preventDefault();
+        window.location.href = 'forgot-password.html';
+    }
+
+    // =========================================================
+    // EVENT LISTENERS
+    // =========================================================
+    
+    loginForm.addEventListener('submit', handleLogin);
+    togglePass.addEventListener('click', togglePasswordVisibility);
+    registerBtn.addEventListener('click', redirectToRegister);
+    forgotLink.addEventListener('click', handleForgotPassword);
+    
+    // Clear errors on input
+    emailInput.addEventListener('input', () => clearError('email'));
+    passwordInput.addEventListener('input', () => clearError('password'));
+    
+    // Enter key support
+    document.addEventListener('keypress', (event) => {
+        if (event.key === 'Enter' && !loginBtn.disabled && loginForm) {
+            loginForm.dispatchEvent(new Event('submit'));
+        }
+    });
+    
+    // Input field animations
+    document.querySelectorAll('.control input').forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.style.transform = 'translateY(-2px)';
+        });
+        
+        input.addEventListener('blur', function() {
+            this.parentElement.style.transform = 'translateY(0)';
+        });
+    });
+
+    // =========================================================
+    // INITIALIZATION
+    // =========================================================
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        checkAuthStatus();
+        loadSavedCredentials();
+        checkPendingRegistration();
+        checkResetSuccess();
+    });
+  </script>
+</body>
+</html>

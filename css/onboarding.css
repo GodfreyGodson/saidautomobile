@@ -1,0 +1,437 @@
+/* =========================================================
+   Naleng AutoPOS — Onboarding + Login
+   Deep Blue + Orange | Automobile vibe | Modern UI/UX
+========================================================= */
+
+/* =========================
+   ROOT + RESET
+========================= */
+:root{
+  --bg:#f6f8fc;
+  --panel: rgba(255,255,255,.92);
+  --panel2: rgba(255,255,255,.72);
+
+  --deep:#062a57;
+  --deep2:#0b3d7a;
+  --orange:#ff7a18;
+  --orange2:#ff9a3c;
+
+  --text:#0b1b33;
+  --muted:#5a6b7d;
+  --line: rgba(12,28,55,.12);
+
+  --shadow: 0 20px 55px rgba(2,10,28,.12);
+  --shadow2: 0 10px 28px rgba(2,10,28,.10);
+
+  --radius: 18px;
+  --radius2: 26px;
+
+  --focus: rgba(255,122,24,.25);
+}
+
+*,
+*::before,
+*::after{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  height:100%;
+  margin:0;
+  overflow:hidden; /* 🔥 removes vertical + horizontal scrolling */
+}
+
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a{ color:inherit; text-decoration:none }
+button,input{ font-family:inherit }
+
+/* =========================
+   BACKGROUND LAYERS
+========================= */
+.bg{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(1200px 600px at 10% 10%, rgba(11,61,122,.14), transparent 55%),
+    radial-gradient(900px 500px at 90% 10%, rgba(255,122,24,.16), transparent 55%),
+    var(--bg);
+}
+
+.bg-overlay{
+  position:absolute;
+  inset:0;
+  background: linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.55));
+  backdrop-filter: blur(8px);
+}
+
+.bg-grid{
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(to right, rgba(12,28,55,.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12,28,55,.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  opacity:.5;
+}
+
+.bg-auto{
+  position:absolute;
+  inset:-120px;
+  background:
+    radial-gradient(circle at 15% 25%, rgba(1, 26, 57, 0.1) 0 2px, transparent 40px),
+    radial-gradient(circle at 80% 30%, rgba(255, 108, 3, 0.1) 0 2px, transparent 44px),
+    radial-gradient(circle at 30% 80%, rgba(11,61,122,.09) 0 2px, transparent 50px),
+    radial-gradient(circle at 70% 85%, rgba(146, 80, 19, 0.1) 0 2px, transparent 52px);
+}
+
+/* Waves */
+.waves{
+  position:fixed;            /* was absolute */
+  left:0;
+  right:0;
+  bottom:0;
+  height:140px;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.wave{
+  position:absolute;
+  left:-10%;
+  width:120%;
+  height:160px;
+  fill: rgba(6,42,87,.12);
+}
+
+.wave-2{ fill: rgba(255,122,24,.10); bottom:14px }
+.wave-3{ fill: rgba(11,61,122,.10); bottom:28px }
+
+/* =========================
+   CENTERED LOGIN/REGISTER VIEW
+========================= */
+.shell{
+  height:100vh;
+  display:grid;
+  grid-template-rows: 1fr auto auto;
+  align-items:center;
+  justify-items:center;
+  gap: 10px;
+}
+
+/* =========================
+   AUTH / LOGIN CARD
+========================= */
+.auth{
+  width:min(420px,92vw);
+  display:flex;
+  justify-content:center;
+}
+
+.auth-card{
+  width:100%;
+  background: var(--panel);
+  border:1px solid var(--line);
+  border-radius: var(--radius2);
+  box-shadow: var(--shadow);
+  overflow:hidden;
+  backdrop-filter: blur(14px);
+}
+
+.auth-head{
+  padding:16px;
+  background: linear-gradient(135deg, var(--deep), var(--deep2));
+  color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.15);
+}
+
+.auth-title{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+.auth-ico{
+  width:44px;
+  height:44px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  background: rgba(255,255,255,.12);
+}
+
+.auth-head h2{
+  margin:0;
+  font-weight:980;
+}
+
+.auth-head p{
+  margin:4px 0 0;
+  opacity:.9;
+  font-weight:600;
+}
+
+.auth-badges{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+
+.badge{
+  padding:7px 10px;
+  border-radius:999px;
+  background: rgba(255,255,255,.14);
+  font-size:.8rem;
+  font-weight:800;
+}
+
+/* =========================
+   FORM
+========================= */
+.form{
+  padding:16px;
+}
+
+.field{
+  margin-top:12px;
+}
+
+.field label{
+  display:block;
+  font-size:12px;
+  font-weight:900;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+
+.req{ color:#b51230 }
+
+.control{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px;
+  border-radius:16px;
+  border:1px solid var(--line);
+  background: rgba(255,255,255,.7);
+  box-shadow: var(--shadow2);
+}
+
+.control:focus-within{
+  border-color: rgba(255,122,24,.45);
+  box-shadow:0 0 0 3px var(--focus);
+}
+
+.control input{
+  width:100%;
+  border:0;
+  outline:0;
+  background:transparent;
+  font-weight:800;
+}
+
+.control .icon{
+  border:0;
+  background:none;
+  cursor:pointer;
+}
+
+/* Errors */
+.field.has-error .control{
+  border-color: rgba(220,38,38,.45);
+}
+
+.error{
+  margin-top:6px;
+  padding:8px 10px;
+  font-size:.85rem;
+  color:#b91c1c;
+  background: rgba(220,38,38,.08);
+  border-radius:12px;
+}
+
+/* =========================
+   ACTIONS
+========================= */
+.row{
+  margin-top:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.check{
+  display:flex;
+  gap:8px;
+  font-weight:700;
+  color:var(--muted);
+}
+
+.link{
+  font-weight:900;
+  color:var(--deep2);
+}
+
+.submit{
+  width:100%;
+  margin-top:14px;
+  padding:14px;
+  border-radius:18px;
+  border:0;
+  cursor:pointer;
+  font-weight:950;
+  color:#fff;
+  background: linear-gradient(135deg, var(--deep), var(--deep2));
+  box-shadow: var(--shadow);
+}
+
+.ghost-btn{
+  width:100%;
+  margin-top:10px;
+  padding:13px;
+  border-radius:18px;
+  background: rgba(255,255,255,.65);
+  border:1px solid var(--line);
+  font-weight:900;
+}
+/* OR divider between buttons */
+.divider{
+  position: relative;
+  margin: 14px 0 12px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-weight: 900;
+  font-size: .75rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+
+  color: var(--muted);
+}
+
+.divider::before,
+.divider::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  width:42%;
+  height:1px;
+  background: rgba(12,28,55,.18);
+}
+
+.divider::before{
+  left:0;
+}
+
+.divider::after{
+  right:0;
+}
+
+.divider span{
+  background: var(--panel);
+  padding: 0 10px;
+  z-index:1;
+  border-radius: 999px;
+}
+
+/* Register button (secondary action) */
+.register-btn{
+  width:100%;
+  margin-top: 8px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+
+  padding: 13px 14px;
+  border-radius: 18px;
+
+  border: 2px dashed rgba(255,122,24,.45);
+  background: transparent;
+
+  font-weight: 950;
+  font-size: .95rem;
+  color: var(--orange);
+
+  cursor:pointer;
+  transition: 
+    background .2s ease,
+    transform .15s ease,
+    box-shadow .2s ease;
+}
+
+.register-btn i{
+  font-size: 1rem;
+}
+
+.register-btn:hover{
+  background: rgba(255,122,24,.12);
+  box-shadow: 0 8px 22px rgba(255,122,24,.25);
+}
+
+.register-btn:active{
+  transform: scale(.98);
+}
+
+/* =========================
+   FOOTER (CLOSE TO FORM)
+========================= */
+.footer{
+  font-size: .85rem;
+  font-weight: 900;
+  color: var(--muted);
+  text-align:center;
+  padding-bottom: 10px;
+}
+
+
+.footer::before{
+  content:"";
+  display:block;
+  width:36px;
+  height:2px;
+  margin:0 auto 6px;
+  background: var(--line);
+  border-radius:2px;
+}
+
+/* =========================
+   DARK MODE
+========================= */
+body.dark{
+  --bg:#05070d;
+  --panel: rgba(10,14,26,.85);
+  --text:#f1f5ff;
+  --muted: rgba(241,245,255,.7);
+  --line: rgba(241,245,255,.12);
+}
+
+body.dark .bg-overlay{
+  background: linear-gradient(180deg, rgba(5,7,13,.7), rgba(5,7,13,.55));
+}
+
+body.dark .ghost-btn{
+  background: rgba(10,14,26,.7);
+  color:var(--text);
+}
+
+/* =========================
+   MOBILE POLISH
+========================= */
+@media (max-width:600px){
+  .auth-card{
+    border-radius:22px;
+  }
+}

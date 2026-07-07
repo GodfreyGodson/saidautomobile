@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Naliway — POS Sales</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/debtor-register.css" />
+    
+    <style>
+        /* =========================================================
+           MOBILE NAVBAR LAYOUT REFINEMENT
+           Brand LEFT | Burger RIGHT
+           Profile RIGHT below burger
+        ========================================================= */
+        /* =========================================================
+           NALIWAY AUTOPOS NAVBAR SYSTEM
+           Fixed Header + Mobile Responsive Layout
+        ========================================================= */
+
+        /* ===============================
+           FIXED NAVBAR (ALWAYS VISIBLE)
+        ================================ */
+
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            z-index: 9999;
+            background: rgba(255, 255, 255, .92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(12, 28, 55, .10);
+            transition: box-shadow .25s ease, background .25s ease;
+        }
+
+        /* shadow when scrolling */
+        .topbar.scrolled {
+            box-shadow: 0 10px 35px rgba(2, 10, 28, .12);
+        }
+
+        /* ===============================
+           PUSH CONTENT BELOW NAVBAR
+        ================================ */
+        .app {
+            margin-top: 70px;
+        }
+
+        /* ===============================
+           SIDEBAR OFFSET
+        ================================ */
+        .sidebar {
+            top: 70px;
+            height: calc(100vh - 70px);
+        }
+
+        /* =========================================================
+           MOBILE NAVBAR (TOPBAR)
+           Layout:
+           Row1 : Brand | Burger
+           Row2 : Theme | Profile
+        ========================================================= */
+        @media (max-width:600px) {
+            .topbar {
+                height: auto;
+                min-height: var(--topH);
+                padding: 10px 10px 12px;
+                gap: 10px;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                background: rgba(255, 255, 255, .85);
+            }
+
+            .topbar-left {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                order: 1;
+                min-width: 0;
+            }
+
+            .topbar-left .brand {
+                order: 1;
+            }
+
+            #sidebarToggle {
+                order: 2;
+                margin-left: auto;
+            }
+
+            .topbar-right {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                order: 2;
+                margin-top: 6px;
+            }
+
+            .theme-btn {
+                order: 1;
+            }
+
+            .user-area {
+                order: 2;
+                margin-left: auto;
+                display: flex;
+                justify-content: flex-end;
+            }
+
+            .user-btn {
+                max-width: 190px;
+            }
+
+            .icon-btn {
+                width: 42px;
+                height: 42px;
+                border-radius: 14px;
+                box-shadow: 0 10px 24px rgba(2, 10, 28, .08);
+                transition: transform .12s ease, filter .2s ease;
+            }
+
+            .icon-btn:active {
+                transform: scale(.98);
+            }
+
+            .brand {
+                padding: 8px 10px;
+                border-radius: 16px;
+                gap: 10px;
+                background: rgba(255, 255, 255, .95);
+                border: 1px solid rgba(12, 28, 55, .10);
+                box-shadow: 0 10px 24px rgba(2, 10, 28, .08);
+            }
+
+            .brand-mark {
+                width: 34px;
+                height: 34px;
+                border-radius: 12px;
+            }
+
+            .brand-text {
+                font-size: 14px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                max-width: 62vw;
+            }
+
+            .theme-btn {
+                height: 42px;
+                padding: 8px 10px;
+                border-radius: 14px;
+                background: rgba(255, 255, 255, .92);
+                border: 1px solid rgba(12, 28, 55, .10);
+                box-shadow: 0 10px 24px rgba(2, 10, 28, .08);
+            }
+
+            .theme-label {
+                display: none;
+            }
+
+            .user-area {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .user-btn {
+                width: 100%;
+                height: 42px;
+                padding: 7px 10px;
+                border-radius: 14px;
+                background: rgba(255, 255, 255, .92);
+                border: 1px solid rgba(12, 28, 55, .10);
+                box-shadow: 0 10px 24px rgba(2, 10, 28, .08);
+            }
+
+            .user-avatar {
+                width: 32px;
+                height: 32px;
+                border-radius: 12px;
+            }
+
+            .user-name {
+                font-size: 12px;
+                font-weight: 900;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                max-width: 52vw;
+            }
+
+            .dropdown {
+                top: 52px;
+                right: 0;
+                width: min(90vw, 280px);
+                border-radius: 18px;
+                box-shadow: 0 18px 55px rgba(2, 10, 28, .18);
+                border: 1px solid rgba(12, 28, 55, .10);
+            }
+
+            .dropdown-item {
+                padding: 14px;
+                font-size: 14px;
+                border-bottom: 1px solid rgba(12, 28, 55, .08);
+            }
+        }
+
+        /* =========================================================
+           DARK MODE
+        ========================================================= */
+        body.dark .topbar {
+            background: rgba(8, 10, 16, .75);
+            border-bottom: 1px solid rgba(241, 245, 255, .10);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, .35);
+        }
+
+        body.dark .brand,
+        body.dark .theme-btn,
+        body.dark .user-btn,
+        body.dark .icon-btn {
+            background: rgba(10, 14, 26, .72);
+            border-color: rgba(241, 245, 255, .12);
+            box-shadow: 0 14px 38px rgba(0, 0, 0, .35);
+        }
+
+        /* Customer selection */
+        .customer-selection {
+            margin-top: 10px;
+        }
+
+        .customer-select {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            background: white;
+            font-size: 0.9rem;
+        }
+
+        /* Payment method selection */
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .payment-method {
+            padding: 10px;
+            border: 2px solid var(--line);
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .payment-method:hover {
+            border-color: var(--deep);
+        }
+
+        .payment-method.selected {
+            border-color: var(--deep);
+            background: rgba(6, 42, 87, 0.05);
+        }
+
+        .payment-method i {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--deep);
+        }
+
+        /* Notes textarea */
+        .pos-notes {
+            margin-top: 15px;
+        }
+
+        .pos-notes textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            font-size: 0.9rem;
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        /* Credit Customer Modal Styles */
+        .credit-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(4px);
+        }
+
+        .credit-modal-overlay.active {
+            display: flex;
+        }
+
+        .credit-modal {
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .credit-modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f9fafb;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .credit-modal-header h3 {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .close-credit-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6b7280;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .close-credit-modal:hover {
+            background: #e5e7eb;
+            color: #111827;
+        }
+
+        .credit-modal-body {
+            padding: 24px;
+        }
+
+        .credit-sale-summary {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #d1d5db;
+        }
+
+        .credit-sale-summary small {
+            font-size: 0.85rem;
+            color: #4b5563;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .credit-sale-summary h2 {
+            margin: 0;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .credit-badge {
+            background: #2563eb;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #374151;
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #9ca3af;
+        }
+
+        .credit-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .credit-actions button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-cancel {
+            background: #f3f4f6;
+            color: #4b5563;
+            border: 1px solid #d1d5db;
+        }
+
+        .btn-cancel:hover {
+            background: #e5e7eb;
+        }
+
+        .btn-confirm {
+            background: #2563eb;
+            color: white;
+            border: none;
+        }
+
+        .btn-confirm:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-confirm:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Dark mode support */
+        body.dark .credit-modal {
+            background: #1f2937;
+        }
+
+        body.dark .credit-modal-header {
+            background: #111827;
+            border-bottom-color: #374151;
+        }
+
+        body.dark .credit-modal-header h3 {
+            color: #f9fafb;
+        }
+
+        body.dark .close-credit-modal {
+            color: #9ca3af;
+        }
+
+        body.dark .close-credit-modal:hover {
+            background: #374151;
+            color: #f9fafb;
+        }
+
+        body.dark .credit-sale-summary {
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            border-color: #374151;
+        }
+
+        body.dark .credit-sale-summary small {
+            color: #9ca3af;
+        }
+
+        body.dark .credit-sale-summary h2 {
+            color: #f9fafb;
+        }
+
+        body.dark .form-group label {
+            color: #e5e7eb;
+        }
+
+        body.dark .form-group input {
+            background: #374151;
+            border-color: #4b5563;
+            color: #f9fafb;
+        }
+
+        body.dark .form-group input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        body.dark .btn-cancel {
+            background: #374151;
+            border-color: #4b5563;
+            color: #e5e7eb;
+        }
+
+        body.dark .btn-cancel:hover {
+            background: #4b5563;
+        }
+
+        /* Existing customer info display */
+        .selected-customer-info {
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-top: 8px;
+            display: none;
+            font-size: 0.9rem;
+        }
+
+        .selected-customer-info .label {
+            color: #166534;
+            font-weight: 600;
+        }
+
+        .selected-customer-info .name {
+            color: #065f46;
+            font-weight: 700;
+        }
+
+        body.dark .selected-customer-info {
+            background: #1a2e1a;
+            border-color: #22c55e;
+        }
+
+        body.dark .selected-customer-info .label {
+            color: #86efac;
+        }
+
+        body.dark .selected-customer-info .name {
+            color: #4ade80;
+        }
+    </style>
+    
+</head>
+
+<body>
+    <!-- =========================
+       NAVBAR COMPONENT
+    ========================== -->
+    <header class="topbar" id="topbar">
+        <div class="topbar-left">
+            <button class="icon-btn" id="sidebarToggle" aria-label="Toggle sidebar">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="brand">
+                <span class="brand-mark"><i class="fa-solid fa-gauge-high"></i></span>
+                <span class="brand-text">Nali<b>way</b></span>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+                <span class="theme-dot"></span>
+                <span class="theme-label">Theme</span>
+            </button>
+
+            <div class="user-area">
+                <button class="user-btn" id="userMenuBtn" aria-label="User menu" aria-expanded="false">
+                    <span class="user-avatar"><i class="fa-solid fa-user"></i></span>
+                    <span class="user-name">Loading...</span>
+                    <i class="fa-solid fa-chevron-down chevron"></i>
+                </button>
+
+                <div class="dropdown" id="userDropdown" role="menu" aria-hidden="true">
+                    <a class="dropdown-item" href="#" data-action="profile">
+                        <i class="fa-regular fa-id-badge"></i> User Profile
+                    </a>
+                    <a class="dropdown-item danger" href="#" data-action="logout">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================
+       APP LAYOUT WRAPPER
+    ========================== -->
+    <div class="app">
+
+        <!-- =========================
+         SIDEBAR COMPONENT
+        ========================== -->
+        <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+            <div class="sidebar-head">
+                <div class="sidebar-title">
+                    <div class="chip"><i class="fa-solid fa-car"></i></div>
+                    <div>
+                        <div class="sidebar-name">Naliway Menu</div>
+                        <div class="sidebar-sub">Parts • Lubricants • Services</div>
+                    </div>
+                </div>
+
+                <div class="sidebar-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input id="navSearch" type="search" placeholder="Search menu..." aria-label="Search menu">
+                </div>
+            </div>
+
+            <nav class="nav" id="navLinks">
+                <div class="nav-group">Core</div>
+                <a class="nav-link" href="index.html">
+                    <i class="fa-solid fa-chart-line"></i><span>Dashboard</span>
+                </a>
+                <a class="nav-link active" href="pos.html">
+                    <i class="fa-solid fa-cash-register"></i><span>POS Sales</span>
+                </a>
+                <a class="nav-link" href="sales-all.html">
+                    <i class="fa-solid fa-eye"></i><span>All Sales</span>
+                </a>
+                <a class="nav-link" href="customers.html">
+                    <i class="fa-solid fa-id-card"></i><span>Add Customer</span>
+                </a>
+                <a class="nav-link" href="customers-all.html">
+                    <i class="fa-solid fa-users"></i><span>All Customers</span>
+                </a>
+                <a class="nav-link" href="debtors.html">
+                    <i class="fa-solid fa-hand-holding-dollar"></i><span>All Debtors</span>
+                </a>
+                <div class="nav-group">Inventory</div>
+                <a class="nav-link" href="products.html">
+                    <i class="fa-solid fa-boxes-stacked"></i><span>Add Products / Parts</span>
+                </a>
+                <a class="nav-link" href="products-all.html">
+                    <i class="fa-solid fa-eye"></i><span>View Products / Parts</span>
+                </a>
+                <a class="nav-link" href="stock.html">
+                    <i class="fa-solid fa-warehouse"></i><span>Stock Levels</span>
+                </a>
+                <a class="nav-link" href="purchase.html">
+                    <i class="fa-solid fa-cart-shopping"></i><span>Purchase Orders</span>
+                </a>
+                <a class="nav-link" href="suppliers-add.html">
+                    <i class="fa-solid fa-warehouse"></i>
+                    <span>Add Supplier</span>
+                </a>
+                <a class="nav-link" href="suppliers.html">
+                    <i class="fa-solid fa-truck-field"></i><span>Suppliers</span>
+                </a>
+                <div class="nav-group">Operations</div>
+                <a class="nav-link" href="returns.html">
+                    <i class="fa-solid fa-rotate-left"></i><span>Returns & Refunds</span>
+                </a>
+                <a class="nav-link" href="expenses.html">
+                    <i class="fa-solid fa-receipt"></i><span>Expenses</span>
+                </a>
+
+                <div class="nav-group">Insights</div>
+                <a class="nav-link" href="reports.html">
+                    <i class="fa-solid fa-chart-pie"></i><span>Reports</span>
+                </a>
+                <a class="nav-link" href="analytics.html">
+                    <i class="fa-solid fa-wave-square"></i><span>Analytics</span>
+                </a>
+
+                <div class="nav-group">System</div>
+                <a class="nav-link" href="settings.html">
+                    <i class="fa-solid fa-gear"></i><span>Settings</span>
+                </a>
+                <a class="nav-link" href="users.html">
+                    <i class="fa-solid fa-user-shield"></i><span>Users & Roles</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-foot">
+                <div class="status-pill">
+                    <span class="dot"></span>
+                    <span>System Online</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- =========================
+         MAIN CONTENT COMPONENT
+        ========================== -->
+        <main class="content" id="content">
+            <!-- Toast Container -->
+            <div class="pos-toast-container">
+                <div class="toast" id="toast" aria-live="polite" aria-atomic="true" hidden></div>
+            </div>
+
+            <section class="pos-sale">
+                <header class="pos-sale-header">
+                    <h1>POS Sales</h1>
+                    <p>Select items from stock, review the cart, and complete the sale.</p>
+                </header>
+
+                <div class="pos-sale-grid">
+                    <!-- LEFT: PRODUCT SELECTION -->
+                    <section class="pos-stock">
+                        <h3>Available Stock</h3>
+
+                        <!-- Stock Search -->
+                        <div class="pos-stock-search">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="search" id="posStockSearch" placeholder="Search products…" 
+                                   aria-label="Search products" autocomplete="off" />
+                        </div>
+
+                        <!-- Stock List -->
+                        <div class="pos-stock-list" id="posStockList">
+                            <div class="pos-loading">
+                                <i class="fa-solid fa-spinner fa-spin"></i>
+                                <span>Loading products...</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- RIGHT: CART -->
+                    <section class="pos-cart">
+                        <h3>Cart</h3>
+
+                        <div id="posCartItems" class="pos-cart-items">
+                            <p class="pos-empty">No items added</p>
+                        </div>
+
+                        <!-- Customer Selection -->
+                        <div class="pos-input customer-selection">
+                            <label>Select Customer</label>
+                            <select id="posCustomer" class="customer-select">
+                                <option value="">Walk-in Customer</option>
+                            </select>
+                            <div class="selected-customer-info" id="selectedCustomerInfo">
+                                <span class="label">Selected Customer:</span>
+                                <span class="name" id="selectedCustomerName">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Discount Input -->
+                        <div class="pos-input">
+                            <label>Discount Amount (TZS)</label>
+                            <input type="number" id="posDiscount" min="0" placeholder="0" />
+                            <small id="posDiscountPct" style="color:var(--muted);font-weight:700;"></small>
+                        </div>
+
+                        <!-- Tax Type Selection -->
+                        <div class="pos-input pos-tax-box">
+                            <label>Tax Type</label>
+                            <div class="pos-tax-options">
+                                <label class="pos-tax-option">
+                                    <input type="radio" name="posTax" value="vat" checked>
+                                    <span>
+                                        <strong>VAT 18%</strong>
+                                        <small>Standard Tax</small>
+                                    </span>
+                                </label>
+                                <label class="pos-tax-option zero">
+                                    <input type="radio" name="posTax" value="zero">
+                                    <span>
+                                        <strong>Zero Rated</strong>
+                                        <small>No Tax Applied</small>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Payment Method -->
+                        <div class="pos-input">
+                            <label>Payment Method</label>
+                            <div class="payment-methods">
+                                <div class="payment-method" data-method="cash">
+                                    <i class="fa-solid fa-money-bill-wave"></i>
+                                    <span>Cash</span>
+                                </div>
+                                <div class="payment-method" data-method="card">
+                                    <i class="fa-solid fa-credit-card"></i>
+                                    <span>Card</span>
+                                </div>
+                                <div class="payment-method" data-method="mobile">
+                                    <i class="fa-solid fa-mobile-screen"></i>
+                                    <span>Mobile</span>
+                                </div>
+                                <div class="payment-method" data-method="credit">
+                                    <i class="fa-solid fa-file-invoice"></i>
+                                    <span>Credit</span>
+                                </div>
+                            </div>
+                            <input type="hidden" id="posPaymentMethod" value="cash">
+                        </div>
+
+                        <!-- Notes -->
+                        <div class="pos-input pos-notes">
+                            <label>Notes (Optional)</label>
+                            <textarea id="posNotes" placeholder="Add any notes about this sale..."></textarea>
+                        </div>
+
+                        <!-- Summary -->
+                        <div class="pos-summary">
+                            <div><span>Subtotal</span><span id="posSub">0</span></div>
+                            <div><span>Tax (18%)</span><span id="posTax">0</span></div>
+                            <div><span>Discount</span><span id="posDisc">0</span></div>
+                            <div class="total"><span>Grand Total</span><span id="posTotal">0</span></div>
+                        </div>
+
+                        <!-- Message Display -->
+                        <div class="pos-message" id="posMessage" hidden></div>
+
+                        <!-- Actions -->
+                        <div class="pos-actions">
+                            <button class="pos-btn pos-cancel" id="posCancel">
+                                <i class="fa-solid fa-xmark"></i> Cancel
+                            </button>
+                            <button class="pos-btn pos-sell" id="posSell">
+                                <i class="fa-solid fa-check"></i> Complete Sale
+                            </button>
+                        </div>
+
+                        <p class="pos-hint">
+                            You can adjust quantities or remove items before submitting.
+                        </p>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- =========================
+       FOOTER COMPONENT
+    ========================== -->
+    <footer class="footer">
+        <div>© <span id="year"></span> Naliway</div>
+        <div>Powered by <b>Naleng</b></div>
+    </footer>
+
+    <!-- =========================
+       MODALS COMPONENT
+    ========================== -->
+    <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+
+    <!-- User Profile Modal -->
+    <section class="modal" id="profileModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-title"><i class="fa-regular fa-id-badge"></i> User Profile</div>
+                <button class="icon-btn" data-close aria-label="Close profile modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-grid">
+                    <div class="profile-row"><span>Full Name</span><b id="pName">-</b></div>
+                    <div class="profile-row"><span>Email</span><b id="pEmail">-</b></div>
+                    <div class="profile-row"><span>Role</span><b id="pRole">-</b></div>
+                    <div class="profile-row"><span>Branch</span><b id="pBranch">-</b></div>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn ghost" data-close>Close</button>
+                <a class="btn" href="settings.html">Manage Account</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logout Confirmation Modal -->
+    <section class="modal" id="logoutModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-title danger"><i class="fa-solid fa-triangle-exclamation"></i> Confirm Logout</div>
+                <button class="icon-btn" data-close aria-label="Close logout modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="logout-msg">
+                    You are about to logout from <b>Naleng AutoPOS</b>. Any unsaved changes may be lost.
+                    Are you sure you want to continue?
+                </p>
+                <div class="error-box" id="logoutError" hidden>
+                    <i class="fa-solid fa-circle-xmark"></i>
+                    <span>Logout cancelled. You are still signed in.</span>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn ghost" id="logoutCancel">Cancel</button>
+                <button class="btn danger" id="logoutConfirm">Yes, Logout</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CREDIT CUSTOMER MODAL -->
+    <div class="credit-modal-overlay" id="creditModal">
+        <div class="credit-modal">
+            <div class="credit-modal-header">
+                <h3 id="creditModalTitle">Register Credit Customer</h3>
+                <button class="close-credit-modal" id="closeCreditModalBtn">&times;</button>
+            </div>
+
+            <div class="credit-modal-body">
+                <!-- Customer info for existing customer -->
+                <div id="existingCustomerInfo" style="display:none; background:#e0f2fe; padding:12px; border-radius:8px; margin-bottom:16px;">
+                    <p style="margin:0; font-weight:600; color:#0369a1;">
+                        <i class="fa-solid fa-user-check"></i> Existing Customer
+                    </p>
+                    <p style="margin:4px 0 0 0; color:#075985;" id="existingCustomerDisplay">-</p>
+                </div>
+
+                <!-- Sale Summary Preview -->
+                <div class="credit-sale-summary">
+                    <div>
+                        <small>Grand Total</small>
+                        <h2 id="creditGrandTotal">TZS 0</h2>
+                    </div>
+                    <span class="credit-badge">Credit Sale</span>
+                </div>
+
+                <!-- FORM -->
+                <form id="creditCustomerForm">
+                    <div class="form-group">
+                        <label>Customer Name *</label>
+                        <input type="text" id="creditName" required placeholder="Enter full name" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" id="creditPhone" required placeholder="07XXXXXXXX" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Address (Optional)</label>
+                        <input type="text" id="creditAddress" placeholder="Street / Area" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email (Optional)</label>
+                        <input type="email" id="creditEmail" placeholder="example@email.com" />
+                    </div>
+
+                    <div class="credit-actions">
+                        <button type="button" class="btn-cancel" id="cancelCreditBtn">Cancel</button>
+                        <button type="submit" class="btn-confirm" id="saveCreditBtn">
+                            <i class="fa-solid fa-save"></i> Save Credit Sale
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- MAIN JAVASCRIPT -->
+    <script>
+        // ============================================================
+        // CONFIGURATION
+        // ============================================================
+        const API_BASE_URL = 'https://posapi.naleng.co.tz/public/api';
+
+        // ============================================================
+        // DOM ELEMENTS
+        // ============================================================
+        const toast = document.getElementById('toast');
+        const stockList = document.getElementById('posStockList');
+        const stockSearch = document.getElementById('posStockSearch');
+        const cartItems = document.getElementById('posCartItems');
+        const discountInput = document.getElementById('posDiscount');
+        const discountPct = document.getElementById('posDiscountPct');
+        const taxRadios = document.querySelectorAll('input[name="posTax"]');
+        const paymentMethods = document.querySelectorAll('.payment-method');
+        const paymentMethodInput = document.getElementById('posPaymentMethod');
+        const customerSelect = document.getElementById('posCustomer');
+        const selectedCustomerInfo = document.getElementById('selectedCustomerInfo');
+        const selectedCustomerName = document.getElementById('selectedCustomerName');
+        const notesTextarea = document.getElementById('posNotes');
+        const cancelBtn = document.getElementById('posCancel');
+        const sellBtn = document.getElementById('posSell');
+        const messageBox = document.getElementById('posMessage');
+
+        // Credit Modal Elements
+        const creditModal = document.getElementById('creditModal');
+        const creditModalTitle = document.getElementById('creditModalTitle');
+        const existingCustomerInfo = document.getElementById('existingCustomerInfo');
+        const existingCustomerDisplay = document.getElementById('existingCustomerDisplay');
+        const creditModalCloseBtn = document.getElementById('closeCreditModalBtn');
+        const creditModalCancelBtn = document.getElementById('cancelCreditBtn');
+        const creditForm = document.getElementById('creditCustomerForm');
+        const creditName = document.getElementById('creditName');
+        const creditPhone = document.getElementById('creditPhone');
+        const creditAddress = document.getElementById('creditAddress');
+        const creditEmail = document.getElementById('creditEmail');
+        const creditGrandTotal = document.getElementById('creditGrandTotal');
+        const saveCreditBtn = document.getElementById('saveCreditBtn');
+
+        // Summary elements
+        const subEl = document.getElementById('posSub');
+        const taxEl = document.getElementById('posTax');
+        const discEl = document.getElementById('posDisc');
+        const totalEl = document.getElementById('posTotal');
+
+        // State
+        let products = [];
+        let filteredProducts = [];
+        let customers = [];
+        let cart = [];
+        let searchTimeout;
+        let selectedCustomerData = null;
+
+        // ============================================================
+        // UTILITY FUNCTIONS
+        // ============================================================
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function showToast(message, type = 'error') {
+            if (!toast) return;
+            toast.hidden = false;
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation'}"></i>
+                <span>${message}</span>
+            `;
+            setTimeout(() => { toast.hidden = true; }, 5000);
+        }
+
+        function playSuccessFeedback() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.frequency.value = 880;
+                gainNode.gain.value = 0.1;
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.1);
+                if (navigator.vibrate) navigator.vibrate(50);
+            } catch (error) {}
+        }
+
+        // ============================================================
+        // AUTHENTICATION FUNCTIONS
+        // ============================================================
+        async function checkAuth() {
+            const token = localStorage.getItem('auth_token');
+            const user = localStorage.getItem('auth_user');
+            if (!token || !user) {
+                window.location.href = 'login.html';
+                return false;
+            }
+            try {
+                const response = await fetch(`${API_BASE_URL}/user`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (!response.ok) {
+                    localStorage.clear();
+                    window.location.href = 'login.html';
+                    return false;
+                }
+                return true;
+            } catch (error) {
+                localStorage.clear();
+                window.location.href = 'login.html';
+                return false;
+            }
+        }
+
+        function updateUserInfo() {
+            const userStr = localStorage.getItem('auth_user');
+            if (userStr) {
+                try {
+                    const user = JSON.parse(userStr);
+                    document.querySelectorAll('.user-name').forEach(el => {
+                        el.textContent = user.full_name || 'User';
+                    });
+                    // Update profile modal
+                    if (document.getElementById('pName')) {
+                        document.getElementById('pName').textContent = user.full_name || '-';
+                        document.getElementById('pEmail').textContent = user.email || '-';
+                        document.getElementById('pRole').textContent = user.role?.name || user.role || '-';
+                        document.getElementById('pBranch').textContent = user.branch || 'Main Branch';
+                    }
+                } catch (error) {
+                    console.error('Error parsing user:', error);
+                }
+            }
+        }
+
+        // ============================================================
+        // CUSTOMER FUNCTIONS
+        // ============================================================
+        async function loadCustomersFromTable() {
+            try {
+                const token = localStorage.getItem('auth_token');
+                if (!token) return;
+
+                const response = await fetch(`${API_BASE_URL}/customers/dropdown?per_page=50`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    customers = data.customers || [];
+
+                    // Update dropdown
+                    customerSelect.innerHTML = '<option value="">Walk-in Customer</option>';
+                    customers.forEach(customer => {
+                        const option = document.createElement('option');
+                        option.value = customer.id;
+                        const typeLabel = customer.type === 'partner' ? ' ⭐' : '';
+                        option.textContent = `${customer.name} (${customer.phone})${typeLabel}`;
+                        customerSelect.appendChild(option);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading customers:', error);
+            }
+        }
+
+        // Handle customer selection change
+        customerSelect.addEventListener('change', function() {
+            const selectedId = this.value;
+            if (selectedId) {
+                const customer = customers.find(c => c.id == selectedId);
+                if (customer) {
+                    selectedCustomerData = customer;
+                    selectedCustomerName.textContent = customer.name;
+                    selectedCustomerInfo.style.display = 'block';
+                }
+            } else {
+                selectedCustomerData = null;
+                selectedCustomerInfo.style.display = 'none';
+            }
+        });
+
+        // ============================================================
+        // CREDIT MODAL FUNCTIONS
+        // ============================================================
+        function openCreditModal() {
+            if (cart.length === 0) {
+                Swal.fire('Info', 'Cart is empty. Add items before processing credit sale.', 'info');
+                return false;
+            }
+
+            updateSummary();
+
+            // Check if customer is selected
+            if (selectedCustomerData) {
+                // Existing customer - fill form with their data
+                creditModalTitle.textContent = 'Credit Sale - Existing Customer';
+                existingCustomerInfo.style.display = 'block';
+                existingCustomerDisplay.textContent = `${selectedCustomerData.name} (${selectedCustomerData.phone})`;
+                
+                // Auto-fill form
+                creditName.value = selectedCustomerData.name;
+                creditPhone.value = selectedCustomerData.phone;
+                creditAddress.value = selectedCustomerData.address || '';
+                creditEmail.value = selectedCustomerData.email || '';
+                
+                // Disable name and phone fields (they can still edit if needed)
+                creditName.readOnly = true;
+                creditPhone.readOnly = true;
+            } else {
+                // Walk-in - new customer registration
+                creditModalTitle.textContent = 'Register Credit Customer';
+                existingCustomerInfo.style.display = 'none';
+                creditName.readOnly = false;
+                creditPhone.readOnly = false;
+                creditForm.reset();
+            }
+
+            creditModal.classList.add('active');
+            return true;
+        }
+
+        function closeCreditModal() {
+            creditModal.classList.remove('active');
+            creditName.readOnly = false;
+            creditPhone.readOnly = false;
+        }
+
+        // ============================================================
+        // CREDIT SALE HANDLER
+        // ============================================================
+        async function handleCreditSale(e) {
+            e.preventDefault();
+
+            let name = creditName.value.trim();
+            let phone = creditPhone.value.trim();
+            const address = creditAddress.value.trim();
+            const email = creditEmail.value.trim();
+
+            // If existing customer, use their data
+            if (selectedCustomerData) {
+                name = selectedCustomerData.name;
+                phone = selectedCustomerData.phone;
+            } else {
+                // Validate new customer fields
+                if (!name) {
+                    Swal.fire('Error', 'Customer name is required', 'error');
+                    creditName.focus();
+                    return;
+                }
+                if (!phone) {
+                    Swal.fire('Error', 'Phone number is required', 'error');
+                    creditPhone.focus();
+                    return;
+                }
+                const phoneRegex = /^(0|255)[67][0-9]{8}$/;
+                if (!phoneRegex.test(phone)) {
+                    Swal.fire('Error', 'Please enter a valid Tanzanian phone number (07XXXXXXXX or 255XXXXXXXXX)', 'error');
+                    creditPhone.focus();
+                    return;
+                }
+            }
+
+            const originalText = saveCreditBtn.innerHTML;
+            saveCreditBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
+            saveCreditBtn.disabled = true;
+
+            try {
+                const token = localStorage.getItem('auth_token');
+                if (!token) throw new Error('No authentication token');
+
+                const saleData = {
+                    items: cart.map(item => ({
+                        product_id: item.productId,
+                        quantity: item.quantity,
+                        unit_price: item.price
+                    })),
+                    customer_id: selectedCustomerData ? selectedCustomerData.id : null,
+                    discount_amount: parseFloat(discountInput.value) || 0,
+                    tax_type: document.querySelector('input[name="posTax"]:checked').value,
+                    tax_rate: document.querySelector('input[name="posTax"]:checked').value === 'vat' ? 18.00 : 0,
+                    payment_method: 'credit',
+                    notes: notesTextarea.value.trim(),
+                    credit_customer_name: name,
+                    credit_customer_phone: phone,
+                    credit_customer_address: address || null,
+                    credit_customer_email: email || null,
+                    credit_due_date: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
+                };
+
+                const response = await fetch(`${API_BASE_URL}/sales/pos`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(saleData)
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    if (data.errors) {
+                        const errors = Object.values(data.errors).flat().join(', ');
+                        Swal.fire('Error', errors, 'error');
+                    } else {
+                        Swal.fire('Error', data.message || 'Failed to process credit sale', 'error');
+                    }
+                    return;
+                }
+
+                await Swal.fire({
+                    icon: 'success',
+                    title: 'Credit Sale Created!',
+                    text: `Invoice: ${data.invoice_number || 'N/A'}`,
+                    timer: 3000,
+                    showConfirmButton: false
+                });
+
+                closeCreditModal();
+                cart = [];
+                discountInput.value = '';
+                notesTextarea.value = '';
+                selectedCustomerData = null;
+                selectedCustomerInfo.style.display = 'none';
+                customerSelect.value = '';
+                renderCart();
+                paymentMethods.forEach(m => m.classList.remove('selected'));
+                document.querySelector('.payment-method[data-method="cash"]').classList.add('selected');
+                paymentMethodInput.value = 'cash';
+                await loadProducts();
+                await loadCustomersFromTable();
+
+            } catch (error) {
+                console.error('Error:', error);
+                Swal.fire('Error', error.message || 'Network error. Please check your connection.', 'error');
+            } finally {
+                saveCreditBtn.innerHTML = originalText;
+                saveCreditBtn.disabled = false;
+            }
+        }
+
+        // ============================================================
+        // PRODUCT FUNCTIONS
+        // ============================================================
+        async function loadProducts() {
+            showStockLoading();
+            try {
+                const token = localStorage.getItem('auth_token');
+                if (!token) throw new Error('No authentication token');
+
+                const response = await fetch(`${API_BASE_URL}/products?in_stock=true&status=active&per_page=10`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (!response.ok) throw new Error(`Failed to load products: ${response.status}`);
+
+                const data = await response.json();
+                products = data.data || data;
+                filteredProducts = [...products];
+                renderProducts();
+            } catch (error) {
+                console.error('Error loading products:', error);
+                showToast('Failed to load products. Please try again.', 'error');
+                showStockError();
+            }
+        }
+
+        function showStockLoading() {
+            if (!stockList) return;
+            stockList.innerHTML = `
+                <div class="pos-loading">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    <span>Loading products...</span>
+                </div>
+            `;
+        }
+
+        function showStockError() {
+            stockList.innerHTML = `
+                <div class="pos-error">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span>Failed to load products. Please refresh.</span>
+                </div>
+            `;
+        }
+
+        async function performSearch(query) {
+            if (query.trim() === '') {
+                loadProducts();
+                return;
+            }
+            showStockLoading();
+            try {
+                const token = localStorage.getItem('auth_token');
+                const response = await fetch(`${API_BASE_URL}/products?in_stock=true&status=active&search=${encodeURIComponent(query)}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                filteredProducts = data.data || data;
+                renderProducts();
+            } catch (error) {
+                showToast('Search failed', 'error');
+            }
+        }
+
+        function renderProducts() {
+            if (!stockList) return;
+
+            if (filteredProducts.length === 0) {
+                stockList.innerHTML = `
+                    <div class="pos-empty">
+                        <i class="fa-solid fa-box-open"></i>
+                        <span>No products found</span>
+                    </div>
+                `;
+                return;
+            }
+
+            stockList.innerHTML = filteredProducts.map(product => {
+                let stockClass = 'stock-good';
+                let stockText = `${product.stock} in stock`;
+                if (product.stock === 0) {
+                    stockClass = 'stock-out';
+                    stockText = 'Out of stock';
+                } else if (product.stock <= (product.min_stock || 5)) {
+                    stockClass = 'stock-low';
+                    stockText = `Low stock (${product.stock})`;
+                }
+
+                return `
+                    <button class="pos-stock-item" 
+                            data-id="${product.id}" 
+                            data-name="${escapeHtml(product.name)}" 
+                            data-price="${product.selling_price}"
+                            ${product.stock === 0 ? 'disabled' : ''}>
+                        <div class="product-info">
+                            <strong>${escapeHtml(product.name)}</strong>
+                            <small>${product.sku ? `SKU: ${product.sku}` : ''}</small>
+                        </div>
+                        <div class="product-price-stock">
+                            <span class="price">TZS ${Number(product.selling_price).toLocaleString()}</span>
+                            <span class="stock ${stockClass}">${stockText}</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            document.querySelectorAll('.pos-stock-item:not([disabled])').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    addToCart(parseInt(btn.dataset.id), btn.dataset.name, parseFloat(btn.dataset.price));
+                });
+            });
+        }
+
+        // ============================================================
+        // CART FUNCTIONS
+        // ============================================================
+        function addToCart(productId, productName, productPrice) {
+            const existingItem = cart.find(item => item.productId === productId);
+            const product = products.find(p => p.id === productId);
+
+            if (existingItem) {
+                if (product && existingItem.quantity >= product.stock) {
+                    Swal.fire('Error', `Cannot add more. Only ${product.stock} available in stock.`, 'error');
+                    return;
+                }
+                existingItem.quantity++;
+            } else {
+                if (product && product.stock === 0) {
+                    Swal.fire('Error', 'Product is out of stock.', 'error');
+                    return;
+                }
+                cart.push({ productId, name: productName, price: productPrice, quantity: 1 });
+            }
+            renderCart();
+            playSuccessFeedback();
+        }
+
+        function renderCart() {
+            cartItems.innerHTML = '';
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="pos-empty">No items added</p>';
+                updateSummary();
+                return;
+            }
+
+            let subtotal = 0;
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+
+                const cartItem = document.createElement('div');
+                cartItem.className = 'pos-cart-row';
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <strong>${item.name}</strong>
+                        <small>TZS ${item.price.toLocaleString()} each</small>
+                    </div>
+                    <div class="cart-item-controls">
+                        <button class="qty-btn" data-index="${index}" data-action="decrease">−</button>
+                        <span class="qty-display">${item.quantity}</span>
+                        <button class="qty-btn" data-index="${index}" data-action="increase">+</button>
+                        <button class="remove-btn" data-index="${index}">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="cart-item-total">
+                        TZS ${itemTotal.toLocaleString()}
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+
+            document.querySelectorAll('.qty-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = parseInt(btn.dataset.index);
+                    const action = btn.dataset.action;
+                    if (action === 'increase') {
+                        const product = products.find(p => p.id === cart[index].productId);
+                        if (product && cart[index].quantity >= product.stock) {
+                            Swal.fire('Error', `Cannot add more. Only ${product.stock} available.`, 'error');
+                            return;
+                        }
+                        cart[index].quantity++;
+                    } else if (action === 'decrease') {
+                        if (cart[index].quantity > 1) cart[index].quantity--;
+                        else cart.splice(index, 1);
+                    }
+                    renderCart();
+                });
+            });
+
+            document.querySelectorAll('.remove-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = parseInt(btn.dataset.index);
+                    cart.splice(index, 1);
+                    renderCart();
+                });
+            });
+
+            updateSummary();
+        }
+
+        function updateSummary() {
+            let subtotal = 0;
+            cart.forEach(item => { subtotal += item.price * item.quantity; });
+
+            const discount = Math.min(parseFloat(discountInput.value) || 0, subtotal);
+            const discountPercent = subtotal > 0 ? (discount / subtotal) * 100 : 0;
+            discountPct.textContent = discountPercent > 0 ? `≈ ${discountPercent.toFixed(1)}% discount` : '';
+
+            const taxable = subtotal - discount;
+            const taxType = document.querySelector('input[name="posTax"]:checked').value;
+            const taxRate = taxType === 'vat' ? 0.18 : 0;
+            const tax = taxable * taxRate;
+            const total = taxable + tax;
+
+            subEl.textContent = subtotal.toLocaleString();
+            discEl.textContent = discount.toLocaleString();
+            taxEl.textContent = tax.toLocaleString();
+            totalEl.textContent = total.toLocaleString();
+
+            if (creditGrandTotal) {
+                creditGrandTotal.textContent = `TZS ${total.toLocaleString()}`;
+            }
+        }
+
+        // ============================================================
+        // COMPLETE SALE (NON-CREDIT)
+        // ============================================================
+        async function completeSale() {
+            if (cart.length === 0) {
+                Swal.fire('Info', 'Cart is empty. Add a product to continue.', 'info');
+                return;
+            }
+
+            const paymentMethod = paymentMethodInput.value;
+            if (paymentMethod === 'credit') {
+                openCreditModal();
+                return;
+            }
+
+            const result = await Swal.fire({
+                title: 'Complete Sale?',
+                text: `Total amount: TZS ${totalEl.textContent}`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, complete!'
+            });
+
+            if (!result.isConfirmed) return;
+
+            const originalText = sellBtn.innerHTML;
+            sellBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
+            sellBtn.disabled = true;
+
+            try {
+                const token = localStorage.getItem('auth_token');
+                if (!token) throw new Error('No authentication token');
+
+                const saleData = {
+                    items: cart.map(item => ({
+                        product_id: item.productId,
+                        quantity: item.quantity,
+                        unit_price: item.price
+                    })),
+                    customer_id: customerSelect.value || null,
+                    discount_amount: parseFloat(discountInput.value) || 0,
+                    tax_type: document.querySelector('input[name="posTax"]:checked').value,
+                    tax_rate: document.querySelector('input[name="posTax"]:checked').value === 'vat' ? 18.00 : 0,
+                    payment_method: paymentMethod,
+                    notes: notesTextarea.value.trim(),
+                    status: 'completed'
+                };
+
+                const response = await fetch(`${API_BASE_URL}/sales/pos`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(saleData)
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    if (data.errors) {
+                        const errors = Object.values(data.errors).flat().join(', ');
+                        Swal.fire('Error', errors, 'error');
+                    } else {
+                        Swal.fire('Error', data.message || 'Failed to complete sale', 'error');
+                    }
+                    return;
+                }
+
+                await Swal.fire({
+                    icon: 'success',
+                    title: 'Sale Completed!',
+                    text: `Invoice: ${data.invoice_number || 'N/A'}`,
+                    timer: 3000,
+                    showConfirmButton: false
+                });
+
+                cart = [];
+                discountInput.value = '';
+                notesTextarea.value = '';
+                selectedCustomerData = null;
+                selectedCustomerInfo.style.display = 'none';
+                customerSelect.value = '';
+                renderCart();
+                await loadProducts();
+
+            } catch (error) {
+                console.error('Error:', error);
+                Swal.fire('Error', error.message || 'Network error. Please check your connection.', 'error');
+            } finally {
+                sellBtn.innerHTML = originalText;
+                sellBtn.disabled = false;
+            }
+        }
+
+        // ============================================================
+        // CANCEL SALE
+        // ============================================================
+        function cancelSale() {
+            if (!cart.length) {
+                Swal.fire('Info', 'Nothing to cancel.', 'info');
+                return;
+            }
+            Swal.fire({
+                title: 'Are you sure?',
+                text: 'You are about to cancel this sale.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, cancel it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                    cart = [];
+                    discountInput.value = '';
+                    notesTextarea.value = '';
+                    selectedCustomerData = null;
+                    selectedCustomerInfo.style.display = 'none';
+                    customerSelect.value = '';
+                    renderCart();
+                    Swal.fire('Cancelled!', `Sale cancelled. ${totalItems} item(s) removed.`, 'success');
+                }
+            });
+        }
+
+        // ============================================================
+        // MODAL HELPERS
+        // ============================================================
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.setAttribute('aria-hidden', 'false');
+                modal.style.display = 'block';
+                document.getElementById('modalBackdrop').hidden = false;
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.setAttribute('aria-hidden', 'true');
+                modal.style.display = 'none';
+                document.getElementById('modalBackdrop').hidden = true;
+            }
+        }
+
+        // ============================================================
+        // UI INITIALIZATION
+        // ============================================================
+        async function initializePage() {
+            console.log('Initializing POS page...');
+            const isAuthenticated = await checkAuth();
+            if (!isAuthenticated) return;
+
+            updateUserInfo();
+            await Promise.all([loadProducts(), loadCustomersFromTable()]);
+
+            // Search listener (debounced)
+            stockSearch.addEventListener('input', () => {
+                clearTimeout(searchTimeout);
+                const query = stockSearch.value.trim();
+                if (query.length === 0) {
+                    searchTimeout = setTimeout(() => loadProducts(), 300);
+                } else if (query.length >= 2) {
+                    searchTimeout = setTimeout(() => performSearch(query), 400);
+                }
+            });
+
+            discountInput.addEventListener('input', updateSummary);
+            taxRadios.forEach(radio => radio.addEventListener('change', updateSummary));
+
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', () => {
+                    paymentMethods.forEach(m => m.classList.remove('selected'));
+                    method.classList.add('selected');
+                    paymentMethodInput.value = method.dataset.method;
+                });
+            });
+            document.querySelector('.payment-method[data-method="cash"]').classList.add('selected');
+
+            cancelBtn.addEventListener('click', cancelSale);
+            sellBtn.addEventListener('click', completeSale);
+
+            // Credit Modal events
+            creditModalCloseBtn?.addEventListener('click', closeCreditModal);
+            creditModalCancelBtn?.addEventListener('click', closeCreditModal);
+            creditForm?.addEventListener('submit', handleCreditSale);
+            creditModal?.addEventListener('click', (e) => {
+                if (e.target === creditModal) closeCreditModal();
+            });
+
+            // Sidebar Toggle
+            document.getElementById('sidebarToggle')?.addEventListener('click', () => {
+                document.getElementById('sidebar')?.classList.toggle('open');
+            });
+
+            // Theme Toggle
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', () => {
+                    document.body.classList.toggle('dark');
+                    localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+                });
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.body.classList.add('dark');
+                }
+            }
+
+            // User Menu
+            const userMenuBtn = document.getElementById('userMenuBtn');
+            const userDropdown = document.getElementById('userDropdown');
+            if (userMenuBtn && userDropdown) {
+                userMenuBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    userDropdown.classList.toggle('open');
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!userDropdown.contains(e.target) && !userMenuBtn.contains(e.target)) {
+                        userDropdown.classList.remove('open');
+                    }
+                });
+            }
+
+            // Profile action
+            document.querySelector('[data-action="profile"]')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                updateUserInfo();
+                openModal('profileModal');
+            });
+
+            // Logout action
+            document.querySelector('[data-action="logout"]')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal('logoutModal');
+            });
+
+            // Logout confirm
+            document.getElementById('logoutConfirm')?.addEventListener('click', () => {
+                localStorage.clear();
+                window.location.href = 'login.html';
+            });
+
+            document.getElementById('logoutCancel')?.addEventListener('click', () => {
+                closeModal('logoutModal');
+            });
+
+            // Close modals with backdrop
+            document.getElementById('modalBackdrop')?.addEventListener('click', function() {
+                document.querySelectorAll('.modal[aria-hidden="false"]').forEach(modal => {
+                    modal.setAttribute('aria-hidden', 'true');
+                    modal.style.display = 'none';
+                });
+                this.hidden = true;
+            });
+
+            document.querySelectorAll('[data-close]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const modal = this.closest('.modal');
+                    if (modal) {
+                        modal.setAttribute('aria-hidden', 'true');
+                        modal.style.display = 'none';
+                        document.getElementById('modalBackdrop').hidden = true;
+                    }
+                });
+            });
+
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            console.log('POS page initialized');
+        }
+
+        // DOM ready
+        document.addEventListener('DOMContentLoaded', initializePage);
+    </script>
+</body>
+</html>

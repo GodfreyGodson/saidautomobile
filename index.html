@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Naliway — Dashboard</title>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./css/main.css" />
+    
+    <style>
+        /*Navbar Control in Mobile*/
+/* =========================================================
+   MOBILE NAVBAR (TOPBAR) — Refined + Engaging (COMPILED)
+   ✅ Styling only (no logic changes)
+   ✅ Layout:
+      Row 1: Brand (LEFT) | Burger (RIGHT)
+      Row 2: Theme (LEFT) | User (RIGHT)
+   Put this at the VERY BOTTOM of main.css
+========================================================= */
+
+/* =========================================================
+   NALIWAY AUTOPOS NAVBAR SYSTEM
+   Fixed Header + Mobile Responsive Layout
+========================================================= */
+
+/* ===============================
+   FIXED NAVBAR (ALWAYS VISIBLE)
+================================ */
+
+.topbar{
+  position: fixed;
+  top:0;
+  left:0;
+  right:0;
+
+  width:100%;
+  z-index:9999;
+
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border-bottom:1px solid rgba(12,28,55,.10);
+
+  transition: box-shadow .25s ease, background .25s ease;
+}
+
+/* shadow when scrolling */
+
+.topbar.scrolled{
+  box-shadow:0 10px 35px rgba(2,10,28,.12);
+}
+
+/* ===============================
+   PUSH CONTENT BELOW NAVBAR
+================================ */
+
+.app{
+  margin-top:70px;
+}
+
+/* ===============================
+   SIDEBAR OFFSET
+================================ */
+
+.sidebar{
+  top:70px;
+  height:calc(100vh - 70px);
+}
+
+/* =========================================================
+   MOBILE NAVBAR (TOPBAR)
+   Layout:
+   Row1 : Brand | Burger
+   Row2 : Theme | Profile
+========================================================= */
+
+@media (max-width:600px){
+
+  .topbar{
+    height:auto;
+    min-height:var(--topH);
+
+    padding:10px 10px 12px;
+    gap:10px;
+
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+
+    background: rgba(255,255,255,.85);
+  }
+
+  /* ---------------------------
+     ROW 1 : Brand + Burger
+  --------------------------- */
+
+  .topbar-left{
+    width:100%;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    order:1;
+    min-width:0;
+  }
+
+  .topbar-left .brand{
+    order:1;
+  }
+
+  #sidebarToggle{
+    order:2;
+    margin-left:auto;
+  }
+
+  /* ---------------------------
+     ROW 2 : Theme + Profile
+  --------------------------- */
+
+  .topbar-right{
+    width:100%;
+
+    display:flex;
+    align-items:center;
+
+    justify-content:space-between;
+    order:2;
+
+    margin-top:6px;
+  }
+
+  .theme-btn{
+    order:1;
+  }
+
+  .user-area{
+    order:2;
+    margin-left:auto;
+
+    display:flex;
+    justify-content:flex-end;
+  }
+
+  .user-btn{
+    max-width:190px;
+  }
+
+  /* ===============================
+     CONTROLS
+  =============================== */
+
+  .icon-btn{
+    width:42px;
+    height:42px;
+
+    border-radius:14px;
+
+    box-shadow:0 10px 24px rgba(2,10,28,.08);
+
+    transition:transform .12s ease, filter .2s ease;
+  }
+
+  .icon-btn:active{
+    transform:scale(.98);
+  }
+
+  /* ===============================
+     BRAND
+  =============================== */
+
+  .brand{
+    padding:8px 10px;
+
+    border-radius:16px;
+    gap:10px;
+
+    background: rgba(255,255,255,.95);
+
+    border:1px solid rgba(12,28,55,.10);
+
+    box-shadow:0 10px 24px rgba(2,10,28,.08);
+  }
+
+  .brand-mark{
+    width:34px;
+    height:34px;
+
+    border-radius:12px;
+  }
+
+  .brand-text{
+    font-size:14px;
+
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+
+    max-width:62vw;
+  }
+
+  /* ===============================
+     THEME BUTTON
+  =============================== */
+
+  .theme-btn{
+    height:42px;
+
+    padding:8px 10px;
+
+    border-radius:14px;
+
+    background: rgba(255,255,255,.92);
+
+    border:1px solid rgba(12,28,55,.10);
+
+    box-shadow:0 10px 24px rgba(2,10,28,.08);
+  }
+
+  .theme-label{
+    display:none;
+  }
+
+  /* ===============================
+     USER AREA
+  =============================== */
+
+  .user-area{
+    flex:1;
+    min-width:0;
+  }
+
+  .user-btn{
+    width:100%;
+
+    height:42px;
+
+    padding:7px 10px;
+
+    border-radius:14px;
+
+    background: rgba(255,255,255,.92);
+
+    border:1px solid rgba(12,28,55,.10);
+
+    box-shadow:0 10px 24px rgba(2,10,28,.08);
+  }
+
+  .user-avatar{
+    width:32px;
+    height:32px;
+
+    border-radius:12px;
+  }
+
+  .user-name{
+    font-size:12px;
+    font-weight:900;
+
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+
+    max-width:52vw;
+  }
+
+  /* ===============================
+     DROPDOWN
+  =============================== */
+
+  .dropdown{
+    top:52px;
+    right:0;
+
+    width:min(90vw,280px);
+
+    border-radius:18px;
+
+    box-shadow:0 18px 55px rgba(2,10,28,.18);
+
+    border:1px solid rgba(12,28,55,.10);
+  }
+
+  .dropdown-item{
+    padding:14px;
+
+    font-size:14px;
+
+    border-bottom:1px solid rgba(12,28,55,.08);
+  }
+
+}
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+body.dark .topbar{
+  background:rgba(8,10,16,.75);
+
+  border-bottom:1px solid rgba(241,245,255,.10);
+
+  box-shadow:0 14px 40px rgba(0,0,0,.35);
+}
+
+body.dark .brand,
+body.dark .theme-btn,
+body.dark .user-btn,
+body.dark .icon-btn{
+  background:rgba(10,14,26,.72);
+
+  border-color:rgba(241,245,255,.12);
+
+  box-shadow:0 14px 38px rgba(0,0,0,.35);
+}
+    </style>
+</head>
+
+<body>
+  <!-- =========================
+       NAVBAR COMPONENT
+  ========================== -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" id="sidebarToggle" aria-label="Toggle sidebar">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="brand">
+        <span class="brand-mark"><i class="fa-solid fa-gauge-high"></i></span>
+        <span class="brand-text">Nali<b>way</b></span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+        <span class="theme-dot"></span>
+        <span class="theme-label">Theme</span>
+      </button>
+
+      <div class="user-area">
+        <button class="user-btn" id="userMenuBtn" aria-label="User menu" aria-expanded="false">
+          <span class="user-avatar"><i class="fa-solid fa-user"></i></span>
+          <span class="user-name">Loading...</span>
+          <i class="fa-solid fa-chevron-down chevron"></i>
+        </button>
+
+        <div class="dropdown" id="userDropdown" role="menu" aria-hidden="true">
+          <a class="dropdown-item" href="#" data-action="profile">
+            <i class="fa-regular fa-id-badge"></i> User Profile
+          </a>
+          <a class="dropdown-item danger" href="#" data-action="logout">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================
+       APP LAYOUT WRAPPER
+  ========================== -->
+  <div class="app">
+
+    <!-- =========================
+         SIDEBAR COMPONENT
+    ========================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+      <div class="sidebar-head">
+        <div class="sidebar-title">
+          <div class="chip"><i class="fa-solid fa-car"></i></div>
+          <div>
+            <div class="sidebar-name">Naliway Menu</div>
+            <div class="sidebar-sub">Parts • Lubricants • Services</div>
+          </div>
+        </div>
+
+        <div class="sidebar-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="navSearch" type="search" placeholder="Search menu..." aria-label="Search menu">
+        </div>
+      </div>
+
+      <nav class="nav" id="navLinks">
+        <div class="nav-group">Core</div>
+        <a class="nav-link active" href="index.html">
+          <i class="fa-solid fa-chart-line"></i><span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="pos.html">
+          <i class="fa-solid fa-cash-register"></i><span>POS Sales</span>
+        </a>
+          <a class="nav-link" href="sales-all.html">
+          <i class="fa-solid fa-eye"></i><span>All Sales</span>
+        </a>
+           <a class="nav-link" href="customers.html">
+          <i class="fa-solid fa-id-card"></i><span>Add Customer</span>
+        </a>
+        <a class="nav-link" href="customers-all.html">
+          <i class="fa-solid fa-users"></i><span>All Customers</span>
+        </a>
+       <a class="nav-link" href="debtors.html">
+          <i class="fa-solid fa-hand-holding-dollar"></i><span>All Debtors</span>
+        </a>
+        <div class="nav-group">Inventory</div>
+        <a class="nav-link" href="products.html">
+          <i class="fa-solid fa-boxes-stacked"></i><span>Add Products / Parts</span>
+        </a>
+        <a class="nav-link" href="products-all.html">
+          <i class="fa-solid fa-eye"></i><span>View Products / Parts</span>
+        </a>   
+        <a class="nav-link" href="stock.html">
+          <i class="fa-solid fa-warehouse"></i><span>Stock Levels</span>
+        </a>
+        <a class="nav-link" href="purchase.html">
+          <i class="fa-solid fa-cart-shopping"></i><span>Purchase Orders</span>
+        </a>
+        <a class="nav-link" href="suppliers-add.html">
+          <i class="fa-solid fa-warehouse"></i>
+          <span>Add Supplier</span>
+        </a>
+          <a class="nav-link" href="suppliers.html">
+          <i class="fa-solid fa-truck-field"></i><span>Suppliers</span>
+        </a>
+        <div class="nav-group">Operations</div>
+        <a class="nav-link" href="returns.html">
+          <i class="fa-solid fa-rotate-left"></i><span>Returns & Refunds</span>
+        </a>
+        <a class="nav-link" href="expenses.html">
+          <i class="fa-solid fa-receipt"></i><span>Expenses</span>
+        </a>
+
+        <div class="nav-group">Insights</div>
+        <a class="nav-link" href="reports.html">
+          <i class="fa-solid fa-chart-pie"></i><span>Reports</span>
+        </a>
+        <a class="nav-link" href="analytics.html">
+          <i class="fa-solid fa-wave-square"></i><span>Analytics</span>
+        </a>
+
+        <div class="nav-group">System</div>
+        <a class="nav-link" href="settings.html">
+          <i class="fa-solid fa-gear"></i><span>Settings</span>
+        </a>
+        <a class="nav-link" href="users.html">
+          <i class="fa-solid fa-user-shield"></i><span>Users & Roles</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="status-pill">
+          <span class="dot"></span>
+          <span>System Online</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- =========================
+         MAIN CONTENT COMPONENT
+    ========================== -->
+    <main class="content" id="content">
+
+      <section class="welcome">
+        <div class="welcome-left">
+          <h1>Welcome, <span class="accent" id="welcomeUserName">Loading...</span> 👋</h1>
+          <p>
+            Naliway AutoPOS helps you sell spare parts, accessories, lubricants, and services faster —
+            with smart stock control, quick invoicing, and clear profit insights for your business growth.
+          </p>
+          <div class="rule"></div>
+
+          <div class="quick-actions">
+            <a class="qa-btn" href="pos.html"><i class="fa-solid fa-bolt"></i> New Sale</a>
+            <a class="qa-btn" href="products.html"><i class="fa-solid fa-plus"></i> Add Product</a>
+            <a class="qa-btn ghost" href="reports.html"><i class="fa-solid fa-file-lines"></i> View Reports</a>
+          </div>
+        </div>
+
+        <div class="welcome-right">
+          <div class="hero-card">
+            <div class="hero-title">Today's Snapshot</div>
+            <div class="hero-metrics">
+              <div class="hero-metric">
+                <div class="k">Orders</div>
+                <div class="v" id="kpiOrders">0</div>
+              </div>
+              <div class="hero-metric">
+                <div class="k">Revenue</div>
+                <div class="v" id="kpiRevenue">TZS 0</div>
+              </div>
+              <div class="hero-metric">
+                <div class="k">Low Stock</div>
+                <div class="v warn" id="kpiLow">0</div>
+              </div>
+            </div>
+            <div class="hero-note">
+              <i class="fa-solid fa-circle-info"></i>
+              Data refreshes automatically from your sales.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Summary Cards -->
+      <section class="grid cards">
+        <article class="card">
+          <div class="card-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+          <div>
+            <div class="card-k">Daily Revenue</div>
+            <div class="card-v" id="dailyRevenue">TZS 0</div>
+            <div class="card-sub"><span class="up" id="dailyChange">+0%</span> vs yesterday</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-icon"><i class="fa-solid fa-calendar-week"></i></div>
+          <div>
+            <div class="card-k">Weekly Revenue</div>
+            <div class="card-v" id="weeklyRevenue">TZS 0</div>
+            <div class="card-sub"><span class="up" id="weeklyChange">+0%</span> vs last week</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-icon"><i class="fa-solid fa-calendar-days"></i></div>
+          <div>
+            <div class="card-k">Monthly Revenue</div>
+            <div class="card-v" id="monthlyRevenue">TZS 0</div>
+            <div class="card-sub"><span class="down" id="monthlyChange">0%</span> vs last month</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-icon"><i class="fa-solid fa-box-open"></i></div>
+          <div>
+            <div class="card-k">Top Product</div>
+            <div class="card-v" id="topProduct">-</div>
+            <div class="card-sub" id="topProductSold">0 sold this month</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Charts -->
+      <section class="grid charts">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Daily Revenue Trend</div>
+              <div class="panel-sub">Last 14 days</div>
+            </div>
+            <div class="pill"><i class="fa-solid fa-bolt"></i> AutoPOS</div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="dailyChart" height="110"></canvas>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Weekly Revenue Trend</div>
+              <div class="panel-sub">Last 8 weeks</div>
+            </div>
+            <div class="pill"><i class="fa-solid fa-chart-line"></i> Growth</div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="weeklyChart" height="110"></canvas>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Monthly Revenue Trend</div>
+              <div class="panel-sub">Last 12 months</div>
+            </div>
+            <div class="pill"><i class="fa-solid fa-calendar-days"></i> Year</div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="monthlyChart" height="110"></canvas>
+          </div>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =========================
+       FOOTER COMPONENT
+  ========================== -->
+  <footer class="footer">
+    <div>© <span id="year"></span> Naliway</div>
+    <div>Powered by <b>Naleng</b></div>
+  </footer>
+
+  <!-- =========================
+       MODALS COMPONENT
+  ========================== -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+
+  <!-- User Profile Modal -->
+  <section class="modal" id="profileModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title"><i class="fa-regular fa-id-badge"></i> User Profile</div>
+        <button class="icon-btn" data-close aria-label="Close profile modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="profile-grid">
+          <div class="profile-row"><span>Full Name</span><b id="pName">Loading...</b></div>
+          <div class="profile-row"><span>Email</span><b id="pEmail">Loading...</b></div>
+          <div class="profile-row"><span>Role</span><b id="pRole">Loading...</b></div>
+          <div class="profile-row"><span>Branch</span><b id="pBranch">Dar es Salaam</b></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn ghost" data-close>Close</button>
+        <a class="btn" href="settings.html">Manage Account</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Logout Confirmation Modal -->
+  <section class="modal" id="logoutModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title danger"><i class="fa-solid fa-triangle-exclamation"></i> Confirm Logout</div>
+        <button class="icon-btn" data-close aria-label="Close logout modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="logout-msg">
+          You are about to logout from <b>Naliway</b>. Any unsaved changes may be lost.
+          Are you sure you want to continue?
+        </p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn ghost" id="logoutCancel">Cancel</button>
+        <button class="btn danger" id="logoutConfirm">Yes, Logout</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Dashboard Script -->
+  <script>
+    // API Configuration
+    const API_BASE_URL = 'https://posapi.naleng.co.tz/public/api';
+
+    // Chart instances
+    let dailyChart, weeklyChart, monthlyChart;
+
+    // ======================== AUTH FUNCTIONS ========================
+    async function checkAuth() {
+      const token = localStorage.getItem('auth_token');
+      const user = localStorage.getItem('auth_user');
+      
+      if (!token || !user) {
+        window.location.href = 'login.html';
+        return false;
+      }
+      
+      try {
+        const response = await fetch(`${API_BASE_URL}/user`, {
+          method: 'GET',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/json'
+          }
+        });
+        
+        if (!response.ok) {
+          localStorage.clear();
+          window.location.href = 'login.html';
+          return false;
+        }
+        
+        return true;
+      } catch (error) {
+        localStorage.clear();
+        window.location.href = 'login.html';
+        return false;
+      }
+    }
+
+    function updateUserUI() {
+      const userStr = localStorage.getItem('auth_user');
+      if (!userStr) return;
+      
+      try {
+        const user = JSON.parse(userStr);
+        
+        // Update welcome name
+        const welcomeName = document.getElementById('welcomeUserName');
+        if (welcomeName) welcomeName.textContent = user.full_name || 'User';
+        
+        // Update user name in navbar
+        const userNameElements = document.querySelectorAll('.user-name');
+        userNameElements.forEach(el => {
+          if (el) el.textContent = user.full_name || 'User';
+        });
+        
+        // Update profile modal
+        const pName = document.getElementById('pName');
+        const pEmail = document.getElementById('pEmail');
+        const pRole = document.getElementById('pRole');
+        
+        if (pName) pName.textContent = user.full_name || 'N/A';
+        if (pEmail) pEmail.textContent = user.email || 'N/A';
+        if (pRole) pRole.textContent = user.role?.name || 'N/A';
+        
+      } catch (error) {
+        console.error('Error parsing user data:', error);
+      }
+    }
+
+    async function logoutUser() {
+      const token = localStorage.getItem('auth_token');
+      
+      if (token) {
+        try {
+          await fetch(`${API_BASE_URL}/logout`, {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+        } catch (error) {
+          console.error('Logout error:', error);
+        }
+      }
+      
+      localStorage.clear();
+      window.location.href = 'login.html';
+    }
+
+    // ======================== DASHBOARD DATA FUNCTIONS ========================
+    function formatCurrency(amount) {
+      return 'TZS ' + Number(amount).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+    }
+
+    function calculateChange(current, previous) {
+      if (previous === 0) return { percent: 0, direction: 'up' };
+      const change = ((current - previous) / previous) * 100;
+      return {
+        percent: Math.abs(change).toFixed(1),
+        direction: change >= 0 ? 'up' : 'down'
+      };
+    }
+
+    async function loadDashboardStats() {
+      try {
+        const token = localStorage.getItem('auth_token');
+        if (!token) return;
+
+        const response = await fetch(`${API_BASE_URL}/dashboard/stats`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to load dashboard stats');
+        }
+
+        const data = await response.json();
+        updateDashboardUI(data);
+        return data;
+      } catch (error) {
+        console.error('Error loading dashboard stats:', error);
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: 'Failed to load dashboard data. Please refresh the page.',
+          timer: 3000
+        });
+      }
+    }
+
+    function updateDashboardUI(data) {
+      const stats = data.stats || {};
+      const recentSales = data.recent_sales || [];
+      const lowStockProducts = data.low_stock_products || [];
+
+      // Update KPIs
+      const kpiOrders = document.getElementById('kpiOrders');
+      if (kpiOrders) kpiOrders.textContent = stats.today_count || 0;
+
+      const kpiRevenue = document.getElementById('kpiRevenue');
+      if (kpiRevenue) kpiRevenue.textContent = formatCurrency(stats.today_sales || 0);
+
+      const kpiLow = document.getElementById('kpiLow');
+      if (kpiLow) kpiLow.textContent = stats.low_stock || 0;
+
+      // Update summary cards
+      const dailyRevenue = document.getElementById('dailyRevenue');
+      if (dailyRevenue) dailyRevenue.textContent = formatCurrency(stats.today_sales || 0);
+
+      const weeklyRevenue = document.getElementById('weeklyRevenue');
+      if (weeklyRevenue) weeklyRevenue.textContent = formatCurrency(stats.week_sales || 0);
+
+      const monthlyRevenue = document.getElementById('monthlyRevenue');
+      if (monthlyRevenue) monthlyRevenue.textContent = formatCurrency(stats.month_sales || 0);
+
+      // Calculate and update changes (using previous period data if available)
+      if (stats.previous_day) {
+        const change = calculateChange(stats.today_sales || 0, stats.previous_day);
+        const dailyChange = document.getElementById('dailyChange');
+        if (dailyChange) {
+          dailyChange.textContent = `${change.direction === 'up' ? '+' : '-'}${change.percent}%`;
+          dailyChange.className = change.direction === 'up' ? 'up' : 'down';
+        }
+      }
+
+      if (stats.previous_week) {
+        const change = calculateChange(stats.week_sales || 0, stats.previous_week);
+        const weeklyChange = document.getElementById('weeklyChange');
+        if (weeklyChange) {
+          weeklyChange.textContent = `${change.direction === 'up' ? '+' : '-'}${change.percent}%`;
+          weeklyChange.className = change.direction === 'up' ? 'up' : 'down';
+        }
+      }
+
+      if (stats.previous_month) {
+        const change = calculateChange(stats.month_sales || 0, stats.previous_month);
+        const monthlyChange = document.getElementById('monthlyChange');
+        if (monthlyChange) {
+          monthlyChange.textContent = `${change.direction === 'up' ? '+' : '-'}${change.percent}%`;
+          monthlyChange.className = change.direction === 'up' ? 'up' : 'down';
+        }
+      }
+
+      // Update top product
+      const topProduct = document.getElementById('topProduct');
+      const topProductSold = document.getElementById('topProductSold');
+      
+      if (recentSales.length > 0) {
+        // Simple logic: get most sold product from recent sales
+        const productCounts = {};
+        recentSales.forEach(sale => {
+          if (sale.items) {
+            sale.items.forEach(item => {
+              const productName = item.product?.name || 'Unknown';
+              productCounts[productName] = (productCounts[productName] || 0) + item.quantity;
+            });
+          }
+        });
+        
+        let topName = '-';
+        let topQty = 0;
+        for (const [name, qty] of Object.entries(productCounts)) {
+          if (qty > topQty) {
+            topQty = qty;
+            topName = name;
+          }
+        }
+        
+        if (topProduct) topProduct.textContent = topName;
+        if (topProductSold) topProductSold.textContent = `${topQty} sold this month`;
+      } else {
+        if (topProduct) topProduct.textContent = '-';
+        if (topProductSold) topProductSold.textContent = '0 sold this month';
+      }
+    }
+
+    // ======================== CHART FUNCTIONS ========================
+    async function loadChartData() {
+      try {
+        const token = localStorage.getItem('auth_token');
+        if (!token) return;
+
+        // Load daily data (last 14 days)
+        const dailyResponse = await fetch(`${API_BASE_URL}/sales?per_page=14&sort=date_asc`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const dailyData = await dailyResponse.json();
+        
+        // Load weekly data (last 8 weeks) - you'd need a dedicated endpoint
+        // For now, we'll create sample data
+        
+        updateCharts(dailyData.data || []);
+      } catch (error) {
+        console.error('Error loading chart data:', error);
+      }
+    }
+
+    function updateCharts(salesData) {
+      // Prepare daily chart data
+      const last14Days = [];
+      const dailyTotals = [];
+      
+      for (let i = 13; i >= 0; i--) {
+        const date = new Date();
+        date.setDate(date.getDate() - i);
+        const dateStr = date.toISOString().split('T')[0];
+        last14Days.push(dateStr.slice(5)); // MM-DD
+        
+        // Find sales for this date
+        const daySales = salesData.filter(sale => 
+          sale.created_at && sale.created_at.startsWith(dateStr)
+        );
+        const total = daySales.reduce((sum, sale) => sum + (sale.total_amount || 0), 0);
+        dailyTotals.push(total / 1000); // Convert to thousands for display
+      }
+
+      // Daily Chart
+      const dailyCtx = document.getElementById('dailyChart')?.getContext('2d');
+      if (dailyCtx) {
+        if (dailyChart) dailyChart.destroy();
+        dailyChart = new Chart(dailyCtx, {
+          type: 'line',
+          data: {
+            labels: last14Days,
+            datasets: [{
+              label: 'Revenue (TZS 000)',
+              data: dailyTotals,
+              borderColor: '#0a2c4e',
+              backgroundColor: 'rgba(10, 44, 78, 0.1)',
+              tension: 0.3,
+              fill: true
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false }
+            }
+          }
+        });
+      }
+
+      // Weekly Chart (sample data)
+      const weeklyCtx = document.getElementById('weeklyChart')?.getContext('2d');
+      if (weeklyCtx) {
+        const weeks = [];
+        const weeklyData = [];
+        for (let i = 7; i >= 0; i--) {
+          const d = new Date();
+          d.setDate(d.getDate() - (i * 7));
+          weeks.push(`W${i+1}`);
+          weeklyData.push(Math.floor(Math.random() * 5000) + 1000); // Sample
+        }
+        
+        if (weeklyChart) weeklyChart.destroy();
+        weeklyChart = new Chart(weeklyCtx, {
+          type: 'bar',
+          data: {
+            labels: weeks,
+            datasets: [{
+              data: weeklyData,
+              backgroundColor: '#0a2c4e',
+              borderRadius: 4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } }
+          }
+        });
+      }
+
+      // Monthly Chart (sample data)
+      const monthlyCtx = document.getElementById('monthlyChart')?.getContext('2d');
+      if (monthlyCtx) {
+        const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        const monthlyData = months.map(() => Math.floor(Math.random() * 20000) + 5000); // Sample
+        
+        if (monthlyChart) monthlyChart.destroy();
+        monthlyChart = new Chart(monthlyCtx, {
+          type: 'line',
+          data: {
+            labels: months,
+            datasets: [{
+              data: monthlyData,
+              borderColor: '#0a2c4e',
+              backgroundColor: 'rgba(10, 44, 78, 0.1)',
+              tension: 0.3,
+              fill: true
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } }
+          }
+        });
+      }
+    }
+
+    // ======================== UI SETUP FUNCTIONS ========================
+    function setupFooterYear() {
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    }
+
+    function setupTheme() {
+      const themeToggle = document.getElementById('themeToggle');
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          document.body.classList.toggle('dark');
+          localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+        });
+        
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') document.body.classList.add('dark');
+      }
+    }
+
+    function setupSidebar() {
+      const sidebarToggle = document.getElementById('sidebarToggle');
+      const sidebar = document.getElementById('sidebar');
+      
+      if (sidebarToggle && sidebar) {
+        sidebarToggle.addEventListener('click', () => {
+          sidebar.classList.toggle('open');
+        });
+      }
+    }
+
+    function setupUserDropdown() {
+      const userMenuBtn = document.getElementById('userMenuBtn');
+      const userDropdown = document.getElementById('userDropdown');
+      
+      if (userMenuBtn && userDropdown) {
+        userMenuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          userDropdown.classList.toggle('open');
+        });
+        
+        document.addEventListener('click', (e) => {
+          if (!userDropdown.contains(e.target) && !userMenuBtn.contains(e.target)) {
+            userDropdown.classList.remove('open');
+          }
+        });
+      }
+    }
+
+    function setupSidebarSearch() {
+      const navSearch = document.getElementById('navSearch');
+      const navLinks = document.getElementById('navLinks');
+      
+      if (navSearch && navLinks) {
+        navSearch.addEventListener('input', function() {
+          const query = this.value.toLowerCase();
+          navLinks.querySelectorAll('.nav-link').forEach(link => {
+            link.style.display = link.textContent.toLowerCase().includes(query) ? 'flex' : 'none';
+          });
+        });
+      }
+    }
+
+    function setupModals() {
+      const backdrop = document.getElementById('modalBackdrop');
+      const profileModal = document.getElementById('profileModal');
+      const closeButtons = document.querySelectorAll('[data-close]');
+      
+      // Open profile modal from dropdown
+      const profileLinks = document.querySelectorAll('[data-action="profile"]');
+      profileLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (profileModal && backdrop) {
+            profileModal.setAttribute('aria-hidden', 'false');
+            backdrop.hidden = false;
+            profileModal.style.display = 'grid';
+          }
+        });
+      });
+      
+      // Close modals
+      closeButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const modals = document.querySelectorAll('.modal');
+          modals.forEach(modal => {
+            modal.setAttribute('aria-hidden', 'true');
+            modal.style.display = 'none';
+          });
+          if (backdrop) backdrop.hidden = true;
+        });
+      });
+      
+      // Close on backdrop click
+      if (backdrop) {
+        backdrop.addEventListener('click', () => {
+          const modals = document.querySelectorAll('.modal');
+          modals.forEach(modal => {
+            modal.setAttribute('aria-hidden', 'true');
+            modal.style.display = 'none';
+          });
+          backdrop.hidden = true;
+        });
+      }
+    }
+
+    // ======================== INITIALIZATION ========================
+    async function initializeDashboard() {
+      console.log('Initializing Dashboard...');
+      
+      try {
+        // Check authentication
+        const isAuthValid = await checkAuth();
+        if (!isAuthValid) return;
+        
+        // Update user info
+        updateUserUI();
+        
+        // Setup UI components
+        setupFooterYear();
+        setupTheme();
+        setupSidebar();
+        setupUserDropdown();
+        setupSidebarSearch();
+        setupModals();
+        
+        // Load dashboard data
+        await loadDashboardStats();
+        await loadChartData();
+        
+        // Setup logout
+        const logoutBtn = document.getElementById('logoutConfirm');
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            const result = await Swal.fire({
+              title: 'Confirm Logout',
+              text: 'Are you sure you want to logout?',
+              icon: 'question',
+              showCancelButton: true,
+              confirmButtonColor: '#d33',
+              cancelButtonColor: '#3085d6'
+            });
+            if (result.isConfirmed) {
+              await logoutUser();
+            }
+          });
+        }
+        
+        // Handle logout from dropdown
+        const logoutLinks = document.querySelectorAll('[data-action="logout"]');
+        logoutLinks.forEach(link => {
+          link.addEventListener('click', async (e) => {
+            e.preventDefault();
+            const result = await Swal.fire({
+              title: 'Confirm Logout',
+              text: 'Are you sure you want to logout?',
+              icon: 'question',
+              showCancelButton: true
+            });
+            if (result.isConfirmed) {
+              await logoutUser();
+            }
+          });
+        });
+        
+        console.log('Dashboard initialized successfully');
+        
+      } catch (error) {
+        console.error('Dashboard initialization error:', error);
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: 'Failed to initialize dashboard. Please refresh the page.'
+        });
+      }
+    }
+
+    // Start everything when DOM is ready
+    document.addEventListener('DOMContentLoaded', initializeDashboard);
+  </script>
+</body>
+</html>

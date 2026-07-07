@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Naliway — All Products</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- SweetAlert2 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="products.css">
+    <link rel="stylesheet" href="products-all.css">
+
+    <!-- Auth Script (external) -->
+    <script src="./js/auth.js" defer></script>
+    
+    
+    <style>
+        html, body { overflow-x: hidden; }
+.app { overflow-x: clip; }
+        /* Additional optimizations & skeletons */
+        .swal2-popup { font-family: inherit; border-radius: var(--radius-lg); }
+        .swal2-container { z-index: 9999 !important; }
+
+        /* Skeleton loading */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: var(--radius-sm);
+        }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        .skeleton-row td { height: 60px; background: none; }
+        .skeleton-card { height: 200px; margin-bottom: 1rem; }
+
+        /* Focus outline for accessibility */
+        :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+        /* Bulk bar animation */
+        .pos-bulk-bar { transition: transform 0.2s ease, opacity 0.2s ease; }
+        .pos-bulk-bar[hidden] { display: none !important; }
+ 
+        /* CARD ACTIONS */
+.product-card-actions{
+  margin-top:10px;
+  display:flex;
+  gap:10px;
+  justify-content:center;
+}
+
+.product-card-actions .btn-action{
+  min-width:52px;
+  height:44px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  box-shadow:var(--shadow2);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  color:var(--deep2);
+}
+
+.product-card-actions .btn-action.danger{
+  color:#b91c1c;
+}
+    /* =========================================================
+   Naliway — Products Table UI Refinement
+   (UI-consistent, overrides only — keep all features)
+   Put at END of products-all.css
+========================================================= */
+
+/* Table container matches your card/panel style */
+.pos-products-table .pos-table-wrap{
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius2);
+  box-shadow: var(--shadow2);
+  overflow: hidden;             /* keeps rounded corners */
+}
+
+/* Smooth horizontal scroll only when needed */
+.pos-products-table .pos-table-wrap{
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable both-edges;
+}
+
+/* Table baseline */
+.pos-products-table .pos-table{
+  width: 100%;
+  min-width: 980px;             /* prevents cramped columns; scrolls nicely if needed */
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Header: clean, sticky feel, consistent with top UI */
+.pos-products-table .pos-table thead th{
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--muted);
+  font-weight: 900;
+  letter-spacing: .2px;
+  text-transform: none;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+/* Body cells */
+.pos-products-table .pos-table tbody td{
+  padding: 14px 12px;
+  border-bottom: 1px solid rgba(12, 28, 55, .08);
+  vertical-align: middle;
+  color: var(--text);
+  background: transparent;
+}
+
+/* Zebra + hover (subtle) */
+.pos-products-table .pos-table tbody tr:nth-child(even) td{
+  background: rgba(255,255,255,.45);
+}
+.pos-products-table .pos-table tbody tr:hover td{
+  background: rgba(255,255,255,.78);
+}
+
+/* Remove last divider */
+.pos-products-table .pos-table tbody tr:last-child td{
+  border-bottom: none;
+}
+
+/* Column alignment helpers */
+.pos-products-table .pos-table th.num,
+.pos-products-table .pos-table td.num{
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Product cell: nice hierarchy */
+.pos-products-table .product-info{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 220px;
+}
+.pos-products-table .product-info strong{
+  color: var(--deep);
+  font-weight: 900;
+  line-height: 1.15;
+}
+.pos-products-table .product-info small{
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+/* Checkbox styling (keeps native but nicer) */
+.pos-products-table input[type="checkbox"]{
+  width: 18px;
+  height: 18px;
+  accent-color: var(--orange);
+  cursor: pointer;
+}
+
+/* Stock badges: consistent pill look */
+.pos-products-table .stock-badge{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-weight: 900;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.75);
+  white-space: nowrap;
+}
+
+/* If you already have these classes, this only polishes them */
+.pos-products-table .stock-badge.in-stock{
+  color: #0f5132;
+}
+.pos-products-table .stock-badge.low-stock{
+  color: #7a4a00;
+}
+.pos-products-table .stock-badge.out-of-stock{
+  color: #8a1f1f;
+}
+
+/* Actions: compact, consistent buttons like your UI chips */
+.pos-products-table .product-actions{
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.pos-products-table .product-actions .btn-icon{
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.85);
+  box-shadow: var(--shadow2);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--deep2);
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+
+.pos-products-table .product-actions .btn-icon:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.95);
+}
+
+.pos-products-table .product-actions .btn-icon:active{
+  transform: translateY(0);
+}
+
+.pos-products-table .product-actions .btn-icon.delete{
+  color: #b91c1c;
+}
+
+/* Make the first two columns tighter + centered */
+.pos-products-table .pos-table thead th:first-child,
+.pos-products-table .pos-table tbody td:first-child{
+  text-align: center;
+  width: 44px;
+}
+.pos-products-table .pos-table thead th:nth-child(2),
+.pos-products-table .pos-table tbody td:nth-child(2){
+  text-align: center;
+  width: 56px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+/* Better table empty state spacing (if it appears under table) */
+.pos-products-table .pos-empty{
+  margin-top: 16px;
+}
+
+/* Mobile safety: allow scroll but avoid page overflow */
+@media (max-width: 900px){
+  .pos-products-table .pos-table{ min-width: 860px; }
+}
+@media (max-width: 560px){
+  .pos-products-table .pos-table-wrap{
+    border-radius: 16px;
+  }
+}
+
+/* Optional: dark theme polish if your main.css uses [data-theme="dark"] or .dark */
+:root[data-theme="dark"] .pos-products-table .pos-table-wrap,
+.dark .pos-products-table .pos-table-wrap{
+  background: rgba(15, 23, 42, .55);
+}
+:root[data-theme="dark"] .pos-products-table .pos-table thead th,
+.dark .pos-products-table .pos-table thead th{
+  background: rgba(15, 23, 42, .72);
+}
+:root[data-theme="dark"] .pos-products-table .pos-table tbody tr:nth-child(even) td,
+.dark .pos-products-table .pos-table tbody tr:nth-child(even) td{
+  background: rgba(255,255,255,.04);
+}
+:root[data-theme="dark"] .pos-products-table .product-actions .btn-icon,
+.dark .pos-products-table .product-actions .btn-icon{
+  background: rgba(255,255,255,.06);
+}
+    /* =========================================================
+   Reduce Column Gaps — Prevent Horizontal Scroll
+   (No layout changes)
+========================================================= */
+
+/* Reduce table padding */
+.pos-products-table .pos-table thead th,
+.pos-products-table .pos-table tbody td{
+  padding: 10px 8px;      /* reduced from larger spacing */
+  font-size: 13.5px;
+}
+
+/* Tighten first columns */
+.pos-products-table .pos-table th:nth-child(1),
+.pos-products-table .pos-table td:nth-child(1){
+  width: 34px;
+}
+
+.pos-products-table .pos-table th:nth-child(2),
+.pos-products-table .pos-table td:nth-child(2){
+  width: 44px;
+}
+
+/* Category column tighter */
+.pos-products-table .pos-table th:nth-child(4),
+.pos-products-table .pos-table td:nth-child(4){
+  width: 110px;
+}
+
+/* SKU column tighter */
+.pos-products-table .pos-table th:nth-child(5),
+.pos-products-table .pos-table td:nth-child(5){
+  width: 130px;
+}
+
+/* Buy / Sell columns tighter */
+.pos-products-table .pos-table th:nth-child(6),
+.pos-products-table .pos-table td:nth-child(6),
+.pos-products-table .pos-table th:nth-child(7),
+.pos-products-table .pos-table td:nth-child(7){
+  width: 105px;
+}
+
+/* Stock column */
+.pos-products-table .pos-table th:nth-child(8),
+.pos-products-table .pos-table td:nth-child(8){
+  width: 70px;
+  text-align: center;
+}
+
+/* Product column wraps instead of stretching table */
+.pos-products-table .pos-table th:nth-child(3),
+.pos-products-table .pos-table td:nth-child(3){
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* Reduce actions width */
+.pos-products-table .pos-table th:last-child,
+.pos-products-table .pos-table td:last-child{
+  width: 110px;
+}
+
+/* Compact action buttons */
+.pos-products-table .product-actions{
+  gap: 5px;
+}
+
+.pos-products-table .product-actions .btn-icon{
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+
+/* Product name slightly tighter */
+.pos-products-table .product-info strong{
+  font-size: 13.5px;
+}
+
+.pos-products-table .product-info small{
+  font-size: 12px;
+}    
+        /* =========================================================
+   Reduce Column Gaps — Prevent Horizontal Scroll
+   (No layout changes)
+========================================================= */
+
+/* Reduce table padding */
+.pos-products-table .pos-table thead th,
+.pos-products-table .pos-table tbody td{
+  padding: 10px 8px;      /* reduced from larger spacing */
+  font-size: 13.5px;
+}
+
+/* Tighten first columns */
+.pos-products-table .pos-table th:nth-child(1),
+.pos-products-table .pos-table td:nth-child(1){
+  width: 34px;
+}
+
+.pos-products-table .pos-table th:nth-child(2),
+.pos-products-table .pos-table td:nth-child(2){
+  width: 44px;
+}
+
+/* Category column tighter */
+.pos-products-table .pos-table th:nth-child(4),
+.pos-products-table .pos-table td:nth-child(4){
+  width: 110px;
+}
+
+/* SKU column tighter */
+.pos-products-table .pos-table th:nth-child(5),
+.pos-products-table .pos-table td:nth-child(5){
+  width: 130px;
+}
+
+/* Buy / Sell columns tighter */
+.pos-products-table .pos-table th:nth-child(6),
+.pos-products-table .pos-table td:nth-child(6),
+.pos-products-table .pos-table th:nth-child(7),
+.pos-products-table .pos-table td:nth-child(7){
+  width: 105px;
+}
+
+/* Stock column */
+.pos-products-table .pos-table th:nth-child(8),
+.pos-products-table .pos-table td:nth-child(8){
+  width: 70px;
+  text-align: center;
+}
+
+/* Product column wraps instead of stretching table */
+.pos-products-table .pos-table th:nth-child(3),
+.pos-products-table .pos-table td:nth-child(3){
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* Reduce actions width */
+.pos-products-table .pos-table th:last-child,
+.pos-products-table .pos-table td:last-child{
+  width: 110px;
+}
+
+/* Compact action buttons */
+.pos-products-table .product-actions{
+  gap: 5px;
+}
+
+.pos-products-table .product-actions .btn-icon{
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+
+/* Product name slightly tighter */
+.pos-products-table .product-info strong{
+  font-size: 13.5px;
+}
+
+.pos-products-table .product-info small{
+  font-size: 12px;
+}
+        /*PAGINATION*
+        /* =========================================================
+   Pagination — Horizontal, Clean, UI-consistent
+   Add at END of products-all.css
+========================================================= */
+
+.pos-pagination{
+  margin-top: 14px;
+  padding: 12px 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: var(--radius2);
+  box-shadow: var(--shadow2);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;               /* stays horizontal, wraps nicely if needed */
+}
+
+/* Left side: buttons + page text */
+.pos-pagination .pagination-controls{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;             /* keep the buttons in one line */
+}
+
+/* Page info pill */
+.pos-pagination .page-info{
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.75);
+  color: var(--muted);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Right side: showing info */
+.pos-pagination .pagination-stats{
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Buttons */
+.pos-pagination .page-btn{
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.85);
+  box-shadow: var(--shadow2);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--deep2);
+  transition: transform .12s ease, background .12s ease, opacity .12s ease;
+}
+
+.pos-pagination .page-btn:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.95);
+}
+
+.pos-pagination .page-btn:active{
+  transform: translateY(0);
+}
+
+.pos-pagination .page-btn:disabled{
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Slightly tighter for very small widths without breaking layout */
+@media (max-width: 560px){
+  .pos-pagination{
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .pos-pagination .pagination-controls{
+    justify-content: center;
+    width: 100%;
+  }
+
+  .pos-pagination .pagination-stats{
+    justify-content: center;
+    width: 100%;
+  }
+
+  .pos-pagination .page-btn{
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+
+  .pos-pagination .page-info{
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+}
+
+/* Dark mode polish (if you use .dark or data-theme="dark") */
+:root[data-theme="dark"] .pos-pagination,
+.dark .pos-pagination{
+  background: rgba(15, 23, 42, .55);
+}
+:root[data-theme="dark"] .pos-pagination .page-info,
+.dark .pos-pagination .page-info{
+  background: rgba(255,255,255,.06);
+}
+:root[data-theme="dark"] .pos-pagination .page-btn,
+.dark .pos-pagination .page-btn{
+  background: rgba(255,255,255,.06);
+}
+        
+        /*END PAGINATION */
+        
+        
+        /*MOBILE*/
+        /* =========================================================
+   Mobile Product Card Actions — UI Consistent
+========================================================= */
+
+@media (max-width: 768px){
+
+  .product-card-actions{
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+  }
+
+  .product-card-actions button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    height: 46px;
+    border-radius: 14px;
+
+    border: 1px solid var(--line);
+    background: var(--panel);
+    box-shadow: var(--shadow2);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: transform .12s ease, background .12s ease;
+  }
+
+  /* Icon styling */
+  .product-card-actions button i{
+    font-size: 14px;
+  }
+
+  /* View */
+  .product-card-actions .view{
+    color: var(--deep2);
+  }
+
+  /* Edit */
+  .product-card-actions .edit{
+    color: var(--orange);
+  }
+
+  /* Delete */
+  .product-card-actions .delete{
+    color: #b91c1c;
+  }
+
+  /* Hover / tap feedback */
+  .product-card-actions button:active{
+    transform: scale(.97);
+  }
+
+  .product-card-actions button:hover{
+    background: rgba(255,255,255,.95);
+  }
+
+}   
+        /*END MOBILE*/
+        
+        /*PER PAGE SELECTOR*/
+        /* =========================================================
+   Per Page Selector Styling
+========================================================= */
+
+.per-page-select{
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  height: 40px;
+  padding: 0 34px 0 14px;
+
+  border-radius: 14px;
+  border: 1px solid var(--line);
+
+  background: var(--panel);
+  color: var(--text);
+
+  font-size: 13.5px;
+  font-weight: 700;
+
+  box-shadow: var(--shadow2);
+  cursor: pointer;
+
+  transition: background .12s ease, border-color .12s ease;
+
+  /* custom dropdown arrow */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 20 20' fill='none' stroke='%230b3d7a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 8 10 12 14 8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+/* Hover */
+.per-page-select:hover{
+  background: rgba(255,255,255,.95);
+}
+
+/* Focus state */
+.per-page-select:focus{
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(255,122,24,.15);
+}
+
+/* Mobile */
+@media (max-width: 600px){
+
+  .per-page-select{
+    height: 38px;
+    font-size: 13px;
+    padding: 0 30px 0 12px;
+  }
+
+}
+        /*END PER PAGE SELECTOR*/
+    </style>
+    
+</head>
+<body>
+    <!-- Toast container (backup – but we use Swal toasts) – kept for custom fallback -->
+    <div class="toast-container" id="toastContainer" style="display: none;"></div>
+
+    <!-- ========================= NAVBAR ========================= -->
+    <header class="topbar" id="topbar">
+        <!-- (same as original, no changes) -->
+       
+            <div class="brand">
+                <span class="brand-mark"><i class="fa-solid fa-gauge-high"></i></span>
+                <span class="brand-text">Nali<b>way</b></span>
+            </div>
+        </div>
+        <div class="topbar-right">
+ <button class="icon-btn" id="sidebarToggle" aria-label="Toggle sidebar">
+                <i class="fa-solid fa-bars"></i>
+</div>
+           
+    </header>
+
+    <!-- ========================= APP LAYOUT ========================= -->
+    <div class="app">
+        <!-- ========================= SIDEBAR ========================= -->
+         <!-- =========================
+         SIDEBAR COMPONENT
+    ========================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+      <div class="sidebar-head">
+        <div class="sidebar-title">
+          <div class="chip"><i class="fa-solid fa-car"></i></div>
+          <div>
+            <div class="sidebar-name">Naliway Menu</div>
+            <div class="sidebar-sub">Parts • Lubricants • Services</div>
+          </div>
+        </div>
+
+        <div class="sidebar-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="navSearch" type="search" placeholder="Search menu..." aria-label="Search menu">
+        </div>
+      </div>
+
+      <nav class="nav" id="navLinks">
+        <div class="nav-group">Core</div>
+        <a class="nav-link active" href="index.html">
+          <i class="fa-solid fa-chart-line"></i><span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="pos.html">
+          <i class="fa-solid fa-cash-register"></i><span>POS Sales</span>
+        </a>
+          <a class="nav-link" href="sales-all.html">
+          <i class="fa-solid fa-eye"></i><span>All Sales</span>
+        </a>
+           <a class="nav-link" href="customers.html">
+          <i class="fa-solid fa-id-card"></i><span>Add Customer</span>
+        </a>
+        <a class="nav-link" href="customers-all.html">
+          <i class="fa-solid fa-users"></i><span>All Customers</span>
+        </a>
+       <a class="nav-link" href="debtors.html">
+          <i class="fa-solid fa-hand-holding-dollar"></i><span>All Debtors</span>
+        </a>
+        <div class="nav-group">Inventory</div>
+        <a class="nav-link" href="products.html">
+          <i class="fa-solid fa-boxes-stacked"></i><span>Add Products / Parts</span>
+        </a>
+        <a class="nav-link" href="products-all.html">
+          <i class="fa-solid fa-eye"></i><span>View Products / Parts</span>
+        </a>   
+        <a class="nav-link" href="stock.html">
+          <i class="fa-solid fa-warehouse"></i><span>Stock Levels</span>
+        </a>
+        <a class="nav-link" href="purchase.html">
+          <i class="fa-solid fa-cart-shopping"></i><span>Purchase Orders</span>
+        </a>
+        <a class="nav-link" href="suppliers-add.html">
+          <i class="fa-solid fa-warehouse"></i>
+          <span>Add Supplier</span>
+        </a>
+          <a class="nav-link" href="suppliers.html">
+          <i class="fa-solid fa-truck-field"></i><span>Suppliers</span>
+        </a>
+        <div class="nav-group">Operations</div>
+        <a class="nav-link" href="returns.html">
+          <i class="fa-solid fa-rotate-left"></i><span>Returns & Refunds</span>
+        </a>
+        <a class="nav-link" href="expenses.html">
+          <i class="fa-solid fa-receipt"></i><span>Expenses</span>
+        </a>
+
+        <div class="nav-group">Insights</div>
+        <a class="nav-link" href="reports.html">
+          <i class="fa-solid fa-chart-pie"></i><span>Reports</span>
+        </a>
+        <a class="nav-link" href="analytics.html">
+          <i class="fa-solid fa-wave-square"></i><span>Analytics</span>
+        </a>
+
+        <div class="nav-group">System</div>
+        <a class="nav-link" href="settings.html">
+          <i class="fa-solid fa-gear"></i><span>Settings</span>
+        </a>
+        <a class="nav-link" href="users.html">
+          <i class="fa-solid fa-user-shield"></i><span>Users & Roles</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="status-pill">
+          <span class="dot"></span>
+          <span>System Online</span>
+        </div>
+      </div>
+    </aside>
+        
+        
+        <!-- ========================= MAIN CONTENT ========================= -->
+        
+     
+        <section class="pos-add-product products-list">
+            <header class="pos-add-header products-header">
+                <div>
+                    <h1>All Products</h1>
+                    <p>Browse, search, and manage products for POS sales, inventory, and purchasing.</p>
+                </div>
+                <button class="pos-btn pos-sell" id="openAddProduct">
+                    <i class="fa-solid fa-plus"></i> Add Product
+                </button>
+            </header>
+
+            <!-- TOOLBAR -->
+            <div class="pos-products-toolbar">
+                <div class="pos-customer-search pos-products-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input id="productSearch" type="search" placeholder="Search by name, SKU, category…" autocomplete="off" />
+                    <button id="clearSearchBtn" class="icon-btn" title="Clear search" style="margin-left: -2.5rem; z-index: 2;" hidden><i class="fa-solid fa-times"></i></button>
+                </div>
+                <div class="pos-products-meta">
+                    <span class="meta-pill"><i class="fa-solid fa-boxes-stacked"></i><b id="productsCount">0</b> items</span>
+                    <select id="perPageSelect" class="per-page-select">
+                        <option value="15">15 per page</option>
+                        <option value="30">30 per page</option>
+                        <option value="50">50 per page</option>
+                        <option value="100">100 per page</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- BULK BAR -->
+            <div class="pos-bulk-bar" id="bulkBar" hidden>
+                <span><b id="bulkSelectedCount">0</b> products selected</span>
+                <button class="btn danger" id="bulkDeleteBtn"><i class="fa-solid fa-trash"></i> Delete Selected</button>
+            </div>
+
+            <!-- TABLE (desktop) -->
+            <div class="pos-form pos-products-table">
+                <div class="pos-table-wrap">
+                    <table class="pos-table" id="productsTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 30px;"><input type="checkbox" id="selectAllProducts"/></th>
+                                <th style="width: 50px;">#</th>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>SKU</th>
+                                <th class="num">Buy</th>
+                                <th class="num">Sell</th>
+                                <th class="num">Stock</th>
+                                <th style="width: 120px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsBody"></tbody>
+                    </table>
+                </div>
+                <div class="pos-empty" id="productsEmpty" hidden><i class="fa-solid fa-box-open"></i><p>No products found</p></div>
+            </div>
+
+            <!-- CARDS (mobile) -->
+            <div class="pos-products-cards" id="productsCards" aria-live="polite"></div>
+
+            <!-- PAGINATION -->
+            <div class="pos-pagination" id="productsPagination">
+                <div class="pagination-controls">
+                    <button class="page-btn" id="firstPage" disabled title="First page"><i class="fa-solid fa-angles-left"></i></button>
+                    <button class="page-btn" id="prevPage" disabled><i class="fa-solid fa-chevron-left"></i></button>
+                    <span class="page-info" id="pageInfo">Page 1 of 1</span>
+                    <button class="page-btn" id="nextPage" disabled><i class="fa-solid fa-chevron-right"></i></button>
+                    <button class="page-btn" id="lastPage" disabled title="Last page"><i class="fa-solid fa-angles-right"></i></button>
+                </div>
+                <div class="pagination-stats"><span id="showingInfo">Showing 0-0 of 0</span></div>
+            </div>
+        </section>
+
+        <!-- MODALS + BACKDROP (unchanged structure) -->
+        <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+
+        <!-- ADD/EDIT MODAL -->
+        <section class="modal" id="productFormModal" aria-hidden="true" role="dialog" aria-modal="true">
+            <div class="modal-card">
+                <div class="modal-head">
+                    <div class="modal-title" id="productFormTitle"><i class="fa-solid fa-circle-plus"></i> Add Product</div>
+                    <button class="icon-btn" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-body">
+                    <form class="pos-form-grid" id="productForm" novalidate>
+                        <input type="hidden" id="pfIndex" value="-1" />
+                        <div class="pos-field full">
+                            <label for="pfName">Product Name <span class="req">*</span></label>
+                            <input id="pfName" type="text" placeholder="e.g., Oil Filter – Toyota Hilux" />
+                            <small class="pos-error" id="errPfName" hidden></small>
+                        </div>
+                        <div class="pos-field">
+                            <label for="pfBuy">Buying Price (TZS) <span class="req">*</span></label>
+                            <input id="pfBuy" type="number" min="0" step="1" placeholder="e.g., 32000" />
+                            <small class="pos-error" id="errPfBuy" hidden></small>
+                        </div>
+                        <div class="pos-field">
+                            <label for="pfSell">Selling Price (TZS) <span class="req">*</span></label>
+                            <input id="pfSell" type="number" min="0" step="1" placeholder="e.g., 45000" />
+                            <small class="pos-error" id="errPfSell" hidden></small>
+                        </div>
+                        <div class="pos-field">
+                            <label for="pfCategory">Category <span class="req">*</span></label>
+                            <select id="pfCategory"><option value="">Select category…</option></select>
+                            <small class="pos-error" id="errPfCategory" hidden></small>
+                        </div>
+                        <div class="pos-field">
+                            <label for="pfStock">Stock (Qty) <span class="req">*</span></label>
+                            <input id="pfStock" type="number" min="0" step="1" placeholder="e.g., 12" />
+                            <small class="pos-error" id="errPfStock" hidden></small>
+                        </div>
+                        <div class="pos-field">
+                            <label for="pfSKU">SKU / Barcode (Optional)</label>
+                            <input id="pfSKU" type="text" placeholder="e.g., SKU-001 / Barcode" />
+                        </div>
+                        <div class="pos-field">
+                            <label for="pfMinStock">Reorder Level (Optional)</label>
+                            <input id="pfMinStock" type="number" min="0" step="1" placeholder="e.g., 5" />
+                        </div>
+                        <div class="pos-field full">
+                            <label for="pfDesc">Description (Optional)</label>
+                            <textarea id="pfDesc" placeholder="Compatibility, brand, notes…"></textarea>
+                        </div>
+                        <div class="pos-error" id="pfDuplicateError" hidden>Duplicate SKU detected. Use a unique SKU or leave blank to auto-generate.</div>
+                    </form>
+                </div>
+                <div class="modal-foot">
+                    <button class="btn ghost" id="pfClear"><i class="fa-solid fa-eraser"></i> Clear</button>
+                    <button class="btn" id="pfSave"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW MODAL -->
+        <section class="modal modal-view" id="viewProductModal" aria-hidden="true" role="dialog" aria-modal="true">
+            <div class="modal-card">
+                <div class="modal-head">
+                    <div class="modal-title"><i class="fa-solid fa-eye"></i> Product Details</div>
+                    <button class="icon-btn" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="customer-view-card product-view-card">
+                        <div class="customer-avatar product-avatar"><i class="fa-solid fa-box"></i></div>
+                        <h3 id="vpName">Product Name</h3>
+                        <div class="vp-badges"><span class="badge-chip" id="vpCategory"></span><span class="badge-chip" id="vpSKU"></span></div>
+                        <div class="customer-view-grid">
+                            <div class="view-row"><i class="fa-solid fa-money-bill"></i><span><b>Buy:</b> <span id="vpBuy"></span></span></div>
+                            <div class="view-row"><i class="fa-solid fa-tag"></i><span><b>Sell:</b> <span id="vpSell"></span></span></div>
+                            <div class="view-row"><i class="fa-solid fa-cubes-stacked"></i><span><b>Stock:</b> <span id="vpStock"></span></span></div>
+                            <div class="view-row"><i class="fa-solid fa-bell"></i><span><b>Reorder:</b> <span id="vpMinStock"></span></span></div>
+                        </div>
+                        <div class="view-hint"><i class="fa-solid fa-circle-info"></i><span id="vpDesc">Description</span></div>
+                    </div>
+                </div>
+                <div class="modal-foot">
+                    <button class="btn ghost" data-close>Close</button>
+                    <button class="btn" id="editFromViewBtn"><i class="fa-solid fa-pen"></i> Edit</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- DELETE CONFIRM MODAL -->
+        <section class="modal" id="deleteProductModal" aria-hidden="true" role="dialog" aria-modal="true">
+            <div class="modal-card">
+                <div class="modal-head">
+                    <div class="modal-title danger"><i class="fa-solid fa-triangle-exclamation"></i> Delete Product</div>
+                    <button class="icon-btn" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-body">
+                    <p class="del-lead">You are about to delete:</p>
+                    <div class="view-hint del-box"><i class="fa-solid fa-box"></i><div><div id="dpName" class="del-name"></div><small id="dpSKU" class="del-sub"></small></div></div>
+                    <p class="del-warn">This action cannot be undone.</p>
+                </div>
+                <div class="modal-foot">
+                    <button class="btn ghost" data-close>Cancel</button>
+                    <button class="btn danger" id="confirmDeleteProduct"><i class="fa-solid fa-trash"></i> Yes, Delete</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BULK DELETE MODAL -->
+        <section class="modal" id="bulkDeleteModal" aria-hidden="true">
+            <div class="modal-card">
+                <div class="modal-head">
+                    <div class="modal-title danger"><i class="fa-solid fa-triangle-exclamation"></i> Delete Products</div>
+                    <button class="icon-btn" data-close><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-body">
+                    <p id="bulkDeleteMessage"></p>
+                    <p style="color:#b91c1c;font-weight:900;">This action cannot be undone.</p>
+                </div>
+                <div class="modal-foot">
+                    <button class="btn ghost" data-close>Cancel</button>
+                    <button class="btn danger" id="confirmBulkDelete"><i class="fa-solid fa-trash"></i> Delete</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROFILE MODAL -->
+        <section class="modal" id="profileModal" role="dialog" aria-modal="true" aria-hidden="true">
+            <div class="modal-card">
+                <div class="modal-head"><div class="modal-title"><i class="fa-regular fa-id-badge"></i> User Profile</div><button class="icon-btn" data-close aria-label="Close profile modal"><i class="fa-solid fa-xmark"></i></button></div>
+                <div class="modal-body"><div class="profile-grid"><div class="profile-row"><span>Full Name</span><b id="pName">Loading...</b></div><div class="profile-row"><span>Email</span><b id="pEmail">Loading...</b></div><div class="profile-row"><span>Role</span><b id="pRole">Loading...</b></div></div></div>
+                <div class="modal-foot"><button class="btn ghost" data-close>Close</button></div>
+            </div>
+        </section>
+
+        <!-- LOGOUT MODAL -->
+        <section class="modal" id="logoutModal" role="dialog" aria-modal="true" aria-hidden="true">
+            <div class="modal-card">
+                <div class="modal-head"><div class="modal-title danger"><i class="fa-solid fa-triangle-exclamation"></i> Confirm Logout</div><button class="icon-btn" data-close aria-label="Close logout modal"><i class="fa-solid fa-xmark"></i></button></div>
+                <div class="modal-body"><p class="logout-msg">You are about to logout from <b>Naleng AutoPOS</b>. Any unsaved changes may be lost. Are you sure you want to continue?</p></div>
+                <div class="modal-foot"><button class="btn ghost" data-close>Cancel</button><button class="btn danger" id="logoutConfirm">Yes, Logout</button></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer"><div>© <span id="year"></span> Naliway </div><div>Powered by <b>Naleng</b></div></footer>
+
+    <!-- Chart.js (optional) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- Main App JS (external) -->
+    <script src="./js/main.js" defer></script>
+
+    <!-- Optimized Products List JS -->
+    <script>
+        (function() {
+            // ==================== CONFIGURATION ====================
+            const API_BASE_URL = 'https://posapi.naleng.co.tz/public/api';
+            
+            // ==================== STATE ====================
+            const state = {
+                products: [],           // current page products (from API)
+                currentPage: 1,
+                itemsPerPage: 15,
+                total: 0,
+                lastPage: 1,
+                from: 0,
+                to: 0,
+                selected: new Set(),    // Set of product IDs selected on current page (cleared on page change)
+                searchTerm: '',
+                categories: [],
+                loading: false,
+                error: null,
+                controller: null        // AbortController for fetch
+            };
+
+            // DOM elements cache
+            const dom = {
+                productsBody: document.getElementById('productsBody'),
+                productsCards: document.getElementById('productsCards'),
+                productsCount: document.getElementById('productsCount'),
+                productSearch: document.getElementById('productSearch'),
+                clearSearchBtn: document.getElementById('clearSearchBtn'),
+                productsEmpty: document.getElementById('productsEmpty'),
+                prevPageBtn: document.getElementById('prevPage'),
+                nextPageBtn: document.getElementById('nextPage'),
+                firstPageBtn: document.getElementById('firstPage'),
+                lastPageBtn: document.getElementById('lastPage'),
+                pageInfo: document.getElementById('pageInfo'),
+                showingInfo: document.getElementById('showingInfo'),
+                selectAllCheckbox: document.getElementById('selectAllProducts'),
+                bulkBar: document.getElementById('bulkBar'),
+                bulkSelectedCount: document.getElementById('bulkSelectedCount'),
+                bulkDeleteBtn: document.getElementById('bulkDeleteBtn'),
+                perPageSelect: document.getElementById('perPageSelect'),
+                modalBackdrop: document.getElementById('modalBackdrop'),
+                // Modals
+                productFormModal: document.getElementById('productFormModal'),
+                viewProductModal: document.getElementById('viewProductModal'),
+                deleteProductModal: document.getElementById('deleteProductModal'),
+                bulkDeleteModal: document.getElementById('bulkDeleteModal'),
+                profileModal: document.getElementById('profileModal'),
+                logoutModal: document.getElementById('logoutModal'),
+                // Form fields
+                pfIndex: document.getElementById('pfIndex'),
+                pfName: document.getElementById('pfName'),
+                pfBuy: document.getElementById('pfBuy'),
+                pfSell: document.getElementById('pfSell'),
+                pfCategory: document.getElementById('pfCategory'),
+                pfStock: document.getElementById('pfStock'),
+                pfSKU: document.getElementById('pfSKU'),
+                pfMinStock: document.getElementById('pfMinStock'),
+                pfDesc: document.getElementById('pfDesc'),
+                productFormTitle: document.getElementById('productFormTitle'),
+                // View fields
+                vpName: document.getElementById('vpName'),
+                vpCategory: document.getElementById('vpCategory'),
+                vpSKU: document.getElementById('vpSKU'),
+                vpBuy: document.getElementById('vpBuy'),
+                vpSell: document.getElementById('vpSell'),
+                vpStock: document.getElementById('vpStock'),
+                vpMinStock: document.getElementById('vpMinStock'),
+                vpDesc: document.getElementById('vpDesc'),
+                // Delete fields
+                dpName: document.getElementById('dpName'),
+                dpSKU: document.getElementById('dpSKU'),
+                // Other
+                yearSpan: document.getElementById('year'),
+                userMenuBtn: document.getElementById('userMenuBtn'),
+                userDropdown: document.getElementById('userDropdown'),
+                userNameSpans: document.querySelectorAll('.user-name')
+            };
+
+            // ==================== UTILITY FUNCTIONS ====================
+            function escapeHtml(text) {
+                if (!text) return '';
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            function formatCurrency(amount) {
+                return `TZS ${Number(amount || 0).toLocaleString()}`;
+            }
+
+            function getStockStatusClass(stock, minStock = 5) {
+                if (stock === 0) return 'out-of-stock';
+                if (stock <= minStock) return 'low-stock';
+                return 'in-stock';
+            }
+
+            // Notifications – using SweetAlert2 toasts only
+            function showToast(icon, title, message, timer = 3000) {
+                Swal.fire({
+                    icon,
+                    title,
+                    text: message,
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer,
+                    timerProgressBar: true
+                });
+            }
+
+            function showSuccess(message) { showToast('success', 'Success', message, 2000); }
+            function showError(message) { showToast('error', 'Error', message, 4000); }
+            function showWarning(message) { showToast('warning', 'Warning', message, 3000); }
+            function showInfo(message) { showToast('info', 'Info', message, 2000); }
+
+            // Loading indicator (full page SweetAlert) – but we use skeleton instead. Keep for heavy ops.
+            let loadingSwal = null;
+            function showFullLoading(message = 'Loading...') {
+                loadingSwal = Swal.fire({
+                    title: message,
+                    allowOutsideClick: false,
+                    didOpen: () => Swal.showLoading()
+                });
+            }
+            function closeFullLoading() {
+                if (loadingSwal) {
+                    Swal.close();
+                    loadingSwal = null;
+                }
+            }
+
+            // ==================== AUTH ====================
+            async function initAuth() {
+                try {
+                    const token = localStorage.getItem('auth_token');
+                    const user = localStorage.getItem('auth_user');
+                    if (!token || !user) {
+                        window.location.href = 'login.html';
+                        return false;
+                    }
+                    const response = await fetch(`${API_BASE_URL}/user`, {
+                        headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/json' }
+                    });
+                    if (!response.ok) {
+                        localStorage.clear();
+                        window.location.href = 'login.html';
+                        return false;
+                    }
+                    return true;
+                } catch (error) {
+                    console.error('Auth error:', error);
+                    localStorage.clear();
+                    window.location.href = 'login.html';
+                    return false;
+                }
+            }
+
+            async function logoutUser() {
+                try {
+                    const token = localStorage.getItem('auth_token');
+                    if (token) {
+                        await fetch(`${API_BASE_URL}/logout`, {
+                            method: 'POST',
+                            headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/json' }
+                        });
+                    }
+                } catch (error) {
+                    console.error('Logout error:', error);
+                } finally {
+                    localStorage.clear();
+                    showSuccess('Logged out successfully');
+                    setTimeout(() => window.location.href = 'login.html', 1500);
+                }
+            }
+
+            function updateUserUI() {
+                const userStr = localStorage.getItem('auth_user');
+                if (userStr) {
+                    try {
+                        const user = JSON.parse(userStr);
+                        dom.userNameSpans.forEach(el => el.textContent = user.full_name || 'User');
+                        const pName = document.getElementById('pName');
+                        const pEmail = document.getElementById('pEmail');
+                        const pRole = document.getElementById('pRole');
+                        if (pName) pName.textContent = user.full_name || 'N/A';
+                        if (pEmail) pEmail.textContent = user.email || 'N/A';
+                        if (pRole) pRole.textContent = user.role?.name || user.role || 'User';
+                    } catch (e) { console.error(e); }
+                }
+            }
+
+            // ==================== API CALLS ====================
+            async function loadCategories() {
+                const token = localStorage.getItem('auth_token');
+                if (!token) return [];
+                try {
+                    const response = await fetch(`${API_BASE_URL}/categories`, {
+                        headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/json' }
+                    });
+                    if (response.ok) {
+                        const data = await response.json();
+                        state.categories = data.data || data || [];
+                    }
+                } catch (error) {
+                    console.error('Error loading categories:', error);
+                }
+                return state.categories;
+            }
+
+            async function loadProducts(page = state.currentPage, search = state.searchTerm) {
+                // Abort previous request
+                if (state.controller) {
+                    state.controller.abort();
+                }
+                state.controller = new AbortController();
+                const { signal } = state.controller;
+
+                state.loading = true;
+                renderSkeletons(); // Show skeletons immediately
+
+                try {
+                    const token = localStorage.getItem('auth_token');
+                    if (!token) throw new Error('Not authenticated');
+
+                    const url = new URL(`${API_BASE_URL}/products`);
+                    url.searchParams.append('page', page);
+                    url.searchParams.append('per_page', state.itemsPerPage);
+                    if (search) url.searchParams.append('search', search);
+
+                    const response = await fetch(url, {
+                        signal,
+                        headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/json' }
+                    });
+
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+                    const data = await response.json();
+                    const pageProducts = data.data || [];
+                    const meta = data.meta || {};
+
+                    // Update state
+                    state.products = pageProducts;
+                    state.currentPage = meta.current_page || page;
+                    state.lastPage = meta.last_page || 1;
+                    state.total = meta.total || pageProducts.length;
+                    state.from = meta.from || 0;
+                    state.to = meta.to || 0;
+                    state.itemsPerPage = meta.per_page || state.itemsPerPage;
+                    state.error = null;
+
+                    // Clear selections when page changes (to avoid confusion)
+                    clearSelections();
+
+                    renderProducts();
+                } catch (error) {
+                    if (error.name === 'AbortError') {
+                        console.log('Fetch aborted');
+                        return;
+                    }
+                    console.error('Load products error:', error);
+                    state.error = error.message;
+                    showError('Failed to load products: ' + error.message);
+                    // Show empty state with error
+                    dom.productsBody.innerHTML = '';
+                    dom.productsCards.innerHTML = '';
+                    if (dom.productsEmpty) {
+                        dom.productsEmpty.hidden = false;
+                        dom.productsEmpty.innerHTML = `<i class="fa-solid fa-exclamation-triangle"></i><p>Error: ${error.message}</p>`;
+                    }
+                } finally {
+                    state.loading = false;
+                    updatePaginationUI();
+                }
+            }
+
+            // ==================== RENDERING ====================
+            function renderSkeletons() {
+                // Table skeletons (5 rows)
+                let skeletonRows = '';
+                for (let i = 0; i < 5; i++) {
+                    skeletonRows += `<tr class="skeleton-row"><td colspan="9"><div class="skeleton" style="height:60px; width:100%;"></div></td></tr>`;
+                }
+                dom.productsBody.innerHTML = skeletonRows;
+
+                // Card skeletons (3 cards)
+                let skeletonCards = '';
+                for (let i = 0; i < 3; i++) {
+                    skeletonCards += `<div class="product-card skeleton-card"><div class="skeleton" style="height:200px;"></div></div>`;
+                }
+                dom.productsCards.innerHTML = skeletonCards;
+
+                if (dom.productsEmpty) dom.productsEmpty.hidden = true;
+            }
+
+            function renderProducts() {
+                if (!dom.productsBody || !dom.productsCards) return;
+
+                const products = state.products;
+                const from = state.from;
+
+                if (products.length === 0) {
+                    dom.productsBody.innerHTML = '';
+                    dom.productsCards.innerHTML = '';
+                    if (dom.productsEmpty) {
+                        dom.productsEmpty.hidden = false;
+                        dom.productsEmpty.innerHTML = '<i class="fa-solid fa-box-open"></i><p>No products found</p>';
+                    }
+                    return;
+                }
+
+                if (dom.productsEmpty) dom.productsEmpty.hidden = true;
+
+                // Build table rows
+                let tableHtml = '';
+                let cardsHtml = '';
+
+                products.forEach((product, index) => {
+                    const actualIndex = from + index;
+                    const isSelected = state.selected.has(product.id);
+                    const stockClass = getStockStatusClass(product.stock, product.min_stock);
+                    const categoryName = product.category?.name || 'N/A';
+                    const sku = product.sku || 'N/A';
+                    const description = product.description || '';
+
+                    // Table row
+                    tableHtml += `
+                        <tr>
+                            <td><input type="checkbox" class="product-checkbox" data-id="${product.id}" ${isSelected ? 'checked' : ''}></td>
+                            <td>${actualIndex}</td>
+                            <td>
+                                <div class="product-info">
+                                    <strong>${escapeHtml(product.name)}</strong>
+                                    ${description ? `<small>${escapeHtml(description.substring(0,50))}${description.length>50?'...':''}</small>` : ''}
+                                </div>
+                            </td>
+                            <td>${escapeHtml(categoryName)}</td>
+                            <td>${escapeHtml(sku)}</td>
+                            <td class="num">${formatCurrency(product.buying_price)}</td>
+                            <td class="num">${formatCurrency(product.selling_price)}</td>
+                            <td class="num"><span class="stock-badge ${stockClass}">${product.stock}</span></td>
+                            <td>
+                                <div class="product-actions">
+                                    <button class="btn-icon view" data-id="${product.id}" data-action="view" title="View"><i class="fa-solid fa-eye"></i></button>
+                                    <button class="btn-icon edit" data-id="${product.id}" data-action="edit" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="btn-icon delete" data-id="${product.id}" data-action="delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+
+                    // Card
+                    cardsHtml += `
+                        <div class="product-card">
+                            <div class="product-card-header">
+                                <div>
+                                    <strong>${escapeHtml(product.name)}</strong>
+                                    <small>${escapeHtml(categoryName)}</small>
+                                </div>
+                                <input type="checkbox" class="product-checkbox" data-id="${product.id}" ${isSelected ? 'checked' : ''}>
+                            </div>
+                            <div class="product-card-body">
+                                <div class="product-card-row"><span>SKU:</span><span>${escapeHtml(sku)}</span></div>
+                                <div class="product-card-row"><span>Buy:</span><span>${formatCurrency(product.buying_price)}</span></div>
+                                <div class="product-card-row"><span>Sell:</span><span>${formatCurrency(product.selling_price)}</span></div>
+                                <div class="product-card-row"><span>Stock:</span><span class="stock-badge ${stockClass}">${product.stock}</span></div>
+                            </div>
+                            <div class="product-card-actions">
+                                <button class="btn-icon view" data-id="${product.id}" data-action="view"><i class="fa-solid fa-eye"></i> View</button>
+                                <button class="btn-icon edit" data-id="${product.id}" data-action="edit"><i class="fa-solid fa-pen"></i> Edit</button>
+                                <button class="btn-icon delete" data-id="${product.id}" data-action="delete"><i class="fa-solid fa-trash"></i> Delete</button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                dom.productsBody.innerHTML = tableHtml;
+                dom.productsCards.innerHTML = cardsHtml;
+
+                // Re-attach checkbox listeners (via event delegation)
+                attachCheckboxListeners();
+                // Update bulk bar and select all checkbox
+                updateBulkBar();
+                updateSelectAllCheckbox();
+            }
+
+            function attachCheckboxListeners() {
+                // Use event delegation on the table and cards containers
+                // But simpler: remove and re-add listeners? We'll use global click delegation.
+                // Already handled by the document click listener for actions.
+                // For checkboxes, we'll add a change listener via delegation.
+            }
+
+            function updatePaginationUI() {
+                dom.pageInfo.textContent = state.total === 0 ? 'No products' : `Page ${state.currentPage} of ${state.lastPage}`;
+                dom.showingInfo.textContent = state.total === 0 ? 'Showing 0 products' : `Showing ${state.from} - ${state.to} of ${state.total}`;
+                dom.prevPageBtn.disabled = state.currentPage === 1;
+                dom.firstPageBtn.disabled = state.currentPage === 1;
+                dom.nextPageBtn.disabled = state.currentPage === state.lastPage;
+                dom.lastPageBtn.disabled = state.currentPage === state.lastPage;
+                dom.productsCount.textContent = state.total;
+                dom.perPageSelect.value = state.itemsPerPage;
+            }
+
+            // ==================== SELECTION ====================
+            function toggleProductSelection(productId, checked) {
+                if (checked) {
+                    state.selected.add(Number(productId));
+                } else {
+                    state.selected.delete(Number(productId));
+                }
+                updateBulkBar();
+                updateSelectAllCheckbox();
+            }
+
+            function toggleSelectAll() {
+                const checked = dom.selectAllCheckbox.checked;
+                state.selected.clear();
+                if (checked) {
+                    state.products.forEach(p => state.selected.add(p.id));
+                }
+                // Update all checkboxes
+                document.querySelectorAll('.product-checkbox').forEach(cb => {
+                    cb.checked = checked;
+                });
+                updateBulkBar();
+            }
+
+            function clearSelections() {
+                state.selected.clear();
+                updateBulkBar();
+                if (dom.selectAllCheckbox) dom.selectAllCheckbox.checked = false;
+            }
+
+            function updateBulkBar() {
+                const count = state.selected.size;
+                if (count > 0) {
+                    dom.bulkBar.hidden = false;
+                    dom.bulkSelectedCount.textContent = count;
+                } else {
+                    dom.bulkBar.hidden = true;
+                }
+            }
+
+            function updateSelectAllCheckbox() {
+                if (!dom.selectAllCheckbox) return;
+                const checkboxes = document.querySelectorAll('.product-checkbox:not(#selectAllProducts)');
+                const allChecked = checkboxes.length > 0 && Array.from(checkboxes).every(cb => cb.checked);
+                dom.selectAllCheckbox.checked = allChecked;
+            }
+
+            // ==================== MODAL HANDLING ====================
+            function openModal(modal) {
+                if (!modal) return;
+                modal.setAttribute('aria-hidden', 'false');
+                modal.style.display = 'grid';
+                dom.modalBackdrop.hidden = false;
+                // Focus trap: focus first focusable element
+                setTimeout(() => {
+                    const focusable = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+                    if (focusable.length) focusable[0].focus();
+                }, 100);
+            }
+
+            function closeAllModals() {
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.setAttribute('aria-hidden', 'true');
+                    modal.style.display = 'none';
+                });
+                dom.modalBackdrop.hidden = true;
+            }
+
+            // ==================== CRUD ACTIONS ====================
+            async function viewProduct(productId) {
+                try {
+                    showFullLoading('Loading details...');
+                    const token = localStorage.getItem('auth_token');
+                    const response = await fetch(`${API_BASE_URL}/products/${productId}`, {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    if (!response.ok) throw new Error('Failed to load');
+                    const data = await response.json();
+                    const p = data.data || data;
+                    dom.vpName.textContent = p.name;
+                    dom.vpCategory.textContent = p.category?.name || 'N/A';
+                    dom.vpSKU.textContent = p.sku || 'N/A';
+                    dom.vpBuy.textContent = formatCurrency(p.buying_price);
+                    dom.vpSell.textContent = formatCurrency(p.selling_price);
+                    dom.vpStock.textContent = p.stock;
+                    dom.vpMinStock.textContent = p.min_stock || 5;
+                    dom.vpDesc.textContent = p.description || 'No description';
+                    dom.viewProductModal.dataset.productId = productId;
+                    closeFullLoading();
+                    openModal(dom.viewProductModal);
+                } catch (error) {
+                    closeFullLoading();
+                    showError(error.message);
+                }
+            }
+
+            async function editProduct(productId) {
+                try {
+                    showFullLoading('Loading product...');
+                    const token = localStorage.getItem('auth_token');
+                    const response = await fetch(`${API_BASE_URL}/products/${productId}`, {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    if (!response.ok) throw new Error('Failed to load');
+                    const data = await response.json();
+                    const p = data.data || data;
+                    dom.productFormTitle.innerHTML = '<i class="fa-solid fa-pen"></i> Edit Product';
+                    dom.pfIndex.value = productId;
+                    dom.pfName.value = p.name;
+                    dom.pfBuy.value = p.buying_price;
+                    dom.pfSell.value = p.selling_price;
+                    dom.pfStock.value = p.stock;
+                    dom.pfSKU.value = p.sku || '';
+                    dom.pfMinStock.value = p.min_stock || 5;
+                    dom.pfDesc.value = p.description || '';
+                    // Load categories and select
+                    await loadCategoriesForForm(p.category_id);
+                    closeFullLoading();
+                    openModal(dom.productFormModal);
+                } catch (error) {
+                    closeFullLoading();
+                    showError(error.message);
+                }
+            }
+
+            async function loadCategoriesForForm(selectedId = null) {
+                await loadCategories(); // ensures state.categories is populated
+                let options = '<option value="">Select category…</option>';
+                state.categories.forEach(cat => {
+                    options += `<option value="${cat.id}" ${selectedId === cat.id ? 'selected' : ''}>${escapeHtml(cat.name)}</option>`;
+                });
+                dom.pfCategory.innerHTML = options;
+            }
+
+            async function saveProduct() {
+                const id = dom.pfIndex.value;
+                const isEdit = id && id !== '-1';
+                const name = dom.pfName.value.trim();
+                const buy = dom.pfBuy.value;
+                const sell = dom.pfSell.value;
+                const stock = dom.pfStock.value;
+                const categoryId = dom.pfCategory.value;
+
+                if (!name || !buy || !sell || !stock || !categoryId) {
+                    showError('Please fill all required fields');
+                    return;
+                }
+
+                const payload = {
+                    name,
+                    category_id: Number(categoryId),
+                    buying_price: Number(buy),
+                    selling_price: Number(sell),
+                    stock: Number(stock),
+                    min_stock: dom.pfMinStock.value ? Number(dom.pfMinStock.value) : 5,
+                    is_active: true
+                };
+                if (dom.pfSKU.value.trim()) payload.sku = dom.pfSKU.value.trim();
+                if (dom.pfDesc.value.trim()) payload.description = dom.pfDesc.value.trim();
+
+                try {
+                    showFullLoading(isEdit ? 'Updating...' : 'Creating...');
+                    const token = localStorage.getItem('auth_token');
+                    const url = isEdit ? `${API_BASE_URL}/products/${id}` : `${API_BASE_URL}/products`;
+                    const method = isEdit ? 'PUT' : 'POST';
+                    const response = await fetch(url, {
+                        method,
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await response.json();
+                    if (!response.ok) {
+                        if (data.errors) throw new Error(Object.values(data.errors).flat().join(', '));
+                        throw new Error(data.message || 'Save failed');
+                    }
+                    closeFullLoading();
+                    showSuccess(`Product ${isEdit ? 'updated' : 'created'} successfully!`);
+                    closeAllModals();
+                    // Reload current page
+                    await loadProducts(state.currentPage, state.searchTerm);
+                } catch (error) {
+                    closeFullLoading();
+                    showError(error.message);
+                }
+            }
+
+            async function deleteProduct(productId) {
+                const product = state.products.find(p => p.id === Number(productId));
+                if (!product) return;
+                const result = await Swal.fire({
+                    title: 'Delete Product?',
+                    html: `Are you sure you want to delete <strong>${escapeHtml(product.name)}</strong>?`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!'
+                });
+                if (!result.isConfirmed) return;
+                try {
+                    showFullLoading('Deleting...');
+                    const token = localStorage.getItem('auth_token');
+                    const response = await fetch(`${API_BASE_URL}/products/${productId}`, {
+                        method: 'DELETE',
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    if (!response.ok) throw new Error('Delete failed');
+                    closeFullLoading();
+                    showSuccess('Product deleted');
+                    state.selected.delete(Number(productId));
+                    await loadProducts(state.currentPage, state.searchTerm);
+                } catch (error) {
+                    closeFullLoading();
+                    showError(error.message);
+                }
+            }
+
+            async function bulkDelete() {
+                if (state.selected.size === 0) return;
+                const result = await Swal.fire({
+                    title: 'Delete Products?',
+                    html: `Delete <strong>${state.selected.size}</strong> selected products?`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete them!'
+                });
+                if (!result.isConfirmed) return;
+                try {
+                    showFullLoading('Deleting...');
+                    const token = localStorage.getItem('auth_token');
+                    const response = await fetch(`${API_BASE_URL}/products/bulk-delete`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify({ product_ids: Array.from(state.selected) })
+                    });
+                    if (!response.ok) throw new Error('Bulk delete failed');
+                    closeFullLoading();
+                    showSuccess(`${state.selected.size} products deleted`);
+                    state.selected.clear();
+                    await loadProducts(state.currentPage, state.searchTerm);
+                } catch (error) {
+                    closeFullLoading();
+                    showError(error.message);
+                }
+            }
+
+            // ==================== EVENT HANDLERS ====================
+            function setupEventDelegation() {
+                // Action buttons (view, edit, delete) via delegation
+                document.addEventListener('click', (e) => {
+                    const btn = e.target.closest('button[data-action]');
+                    if (!btn) return;
+                    e.preventDefault();
+                    const action = btn.getAttribute('data-action');
+                    const id = btn.getAttribute('data-id');
+                    if (!id) return;
+                    if (action === 'view') viewProduct(id);
+                    else if (action === 'edit') editProduct(id);
+                    else if (action === 'delete') deleteProduct(id);
+                });
+
+                // Checkbox changes
+                document.addEventListener('change', (e) => {
+                    if (e.target.classList.contains('product-checkbox')) {
+                        const id = e.target.dataset.id;
+                        if (id) toggleProductSelection(id, e.target.checked);
+                    }
+                });
+
+                // Search with debounce and abort
+                let searchTimeout;
+                dom.productSearch.addEventListener('input', () => {
+                    clearTimeout(searchTimeout);
+                    searchTimeout = setTimeout(() => {
+                        state.searchTerm = dom.productSearch.value.trim();
+                        state.currentPage = 1; // reset to first page
+                        // Show clear button if needed
+                        if (dom.clearSearchBtn) {
+                            dom.clearSearchBtn.hidden = !state.searchTerm;
+                        }
+                        loadProducts(1, state.searchTerm);
+                        // Save to session
+                        sessionStorage.setItem('products_search', state.searchTerm);
+                    }, 400);
+                });
+
+                if (dom.clearSearchBtn) {
+                    dom.clearSearchBtn.addEventListener('click', () => {
+                        dom.productSearch.value = '';
+                        state.searchTerm = '';
+                        dom.clearSearchBtn.hidden = true;
+                        state.currentPage = 1;
+                        loadProducts(1, '');
+                        sessionStorage.removeItem('products_search');
+                    });
+                }
+
+                // Pagination
+                dom.prevPageBtn.addEventListener('click', () => {
+                    if (state.currentPage > 1) {
+                        state.currentPage--;
+                        sessionStorage.setItem('products_last_page', state.currentPage);
+                        loadProducts(state.currentPage, state.searchTerm);
+                    }
+                });
+                dom.nextPageBtn.addEventListener('click', () => {
+                    if (state.currentPage < state.lastPage) {
+                        state.currentPage++;
+                        sessionStorage.setItem('products_last_page', state.currentPage);
+                        loadProducts(state.currentPage, state.searchTerm);
+                    }
+                });
+                dom.firstPageBtn.addEventListener('click', () => {
+                    state.currentPage = 1;
+                    sessionStorage.setItem('products_last_page', state.currentPage);
+                    loadProducts(1, state.searchTerm);
+                });
+                dom.lastPageBtn.addEventListener('click', () => {
+                    state.currentPage = state.lastPage;
+                    sessionStorage.setItem('products_last_page', state.currentPage);
+                    loadProducts(state.lastPage, state.searchTerm);
+                });
+
+                // Per page change
+                dom.perPageSelect.addEventListener('change', (e) => {
+                    state.itemsPerPage = Number(e.target.value);
+                    state.currentPage = 1;
+                    sessionStorage.setItem('products_per_page', state.itemsPerPage);
+                    sessionStorage.setItem('products_last_page', state.currentPage);
+                    loadProducts(1, state.searchTerm);
+                });
+
+                // Select all
+                dom.selectAllCheckbox.addEventListener('change', toggleSelectAll);
+
+                // Bulk delete
+                dom.bulkDeleteBtn.addEventListener('click', bulkDelete);
+
+                // Modal close buttons
+                document.querySelectorAll('[data-close]').forEach(btn => {
+                    btn.addEventListener('click', closeAllModals);
+                });
+                dom.modalBackdrop.addEventListener('click', closeAllModals);
+
+                // Save product
+                document.getElementById('pfSave').addEventListener('click', saveProduct);
+
+                // Clear form
+                document.getElementById('pfClear').addEventListener('click', () => {
+                    dom.pfName.value = '';
+                    dom.pfBuy.value = '';
+                    dom.pfSell.value = '';
+                    dom.pfStock.value = '';
+                    dom.pfSKU.value = '';
+                    dom.pfMinStock.value = '';
+                    dom.pfDesc.value = '';
+                });
+
+                // Edit from view
+                document.getElementById('editFromViewBtn').addEventListener('click', () => {
+                    const pid = dom.viewProductModal.dataset.productId;
+                    closeAllModals();
+                    if (pid) setTimeout(() => editProduct(pid), 150);
+                });
+
+                // Confirm delete
+                document.getElementById('confirmDeleteProduct').addEventListener('click', () => {
+                    const pid = dom.deleteProductModal.dataset.productId;
+                    closeAllModals();
+                    if (pid) deleteProduct(pid);
+                });
+
+                // Open add product modal
+                document.getElementById('openAddProduct').addEventListener('click', async () => {
+                    dom.productFormTitle.innerHTML = '<i class="fa-solid fa-circle-plus"></i> Add Product';
+                    dom.pfIndex.value = '-1';
+                    dom.pfName.value = '';
+                    dom.pfBuy.value = '';
+                    dom.pfSell.value = '';
+                    dom.pfStock.value = '';
+                    dom.pfSKU.value = '';
+                    dom.pfMinStock.value = '';
+                    dom.pfDesc.value = '';
+                    await loadCategoriesForForm();
+                    openModal(dom.productFormModal);
+                });
+
+                // User menu dropdown
+                dom.userMenuBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const expanded = dom.userMenuBtn.getAttribute('aria-expanded') === 'true';
+                    dom.userMenuBtn.setAttribute('aria-expanded', !expanded);
+                    dom.userDropdown.setAttribute('aria-hidden', expanded);
+                });
+                document.addEventListener('click', (e) => {
+                    if (!dom.userMenuBtn.contains(e.target) && !dom.userDropdown.contains(e.target)) {
+                        dom.userMenuBtn.setAttribute('aria-expanded', 'false');
+                        dom.userDropdown.setAttribute('aria-hidden', 'true');
+                    }
+                });
+
+                // Profile and logout actions
+                document.querySelectorAll('[data-action="profile"]').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        openModal(dom.profileModal);
+                    });
+                });
+                document.querySelectorAll('[data-action="logout"]').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        openModal(dom.logoutModal);
+                    });
+                });
+                document.getElementById('logoutConfirm').addEventListener('click', async () => {
+                    closeAllModals();
+                    await logoutUser();
+                });
+
+                // ESC key to close modals
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        closeAllModals();
+                    }
+                });
+            }
+
+            // ==================== INIT ====================
+            async function init() {
+                if (!(await initAuth())) return;
+                updateUserUI();
+                await loadCategories();
+
+                // Restore session
+                const savedPage = sessionStorage.getItem('products_last_page');
+                const savedPerPage = sessionStorage.getItem('products_per_page');
+                const savedSearch = sessionStorage.getItem('products_search');
+                if (savedPage) state.currentPage = parseInt(savedPage);
+                if (savedPerPage) state.itemsPerPage = parseInt(savedPerPage);
+                if (savedSearch) {
+                    state.searchTerm = savedSearch;
+                    dom.productSearch.value = savedSearch;
+                    if (dom.clearSearchBtn) dom.clearSearchBtn.hidden = false;
+                }
+
+                await loadProducts(state.currentPage, state.searchTerm);
+
+                dom.yearSpan.textContent = new Date().getFullYear();
+
+                setupEventDelegation();
+            }
+
+            init();
+        })();
+    </script>
+     <script>
+     /* =========================================================
+   NAVBAR CONTROLS + THEME TOGGLE
+   Adds functional logic for:
+   - Sidebar toggle
+   - Theme switch
+   - Mobile sidebar behavior
+   - Accessibility states
+========================================================= */
+
+(function(){
+
+ /* -----------------------------
+   SIDEBAR TOGGLE
+------------------------------*/
+function setupNavbarToggle(){
+
+  const toggle  = document.getElementById("sidebarToggle");
+  const sidebar = document.getElementById("sidebar");
+
+  if(!toggle || !sidebar) return;
+
+  toggle.addEventListener("click", function(e){
+    e.preventDefault();
+
+    /* toggle body state */
+    document.body.classList.toggle("sidebar-open");
+
+    const isOpen = document.body.classList.contains("sidebar-open");
+
+    /* toggle sidebar class */
+    if(isOpen){
+      sidebar.classList.add("open");
+    }else{
+      sidebar.classList.remove("open");
+    }
+
+    toggle.setAttribute("aria-expanded", isOpen);
+  });
+
+  /* click outside closes sidebar */
+  document.addEventListener("click", function(e){
+
+    if(
+      document.body.classList.contains("sidebar-open") &&
+      !sidebar.contains(e.target) &&
+      !toggle.contains(e.target)
+    ){
+      document.body.classList.remove("sidebar-open");
+      sidebar.classList.remove("open");
+      toggle.setAttribute("aria-expanded","false");
+    }
+
+  });
+
+}
+  /* -----------------------------
+     THEME TOGGLE (LIGHT / DARK)
+  ------------------------------*/
+  function setupThemeToggle(){
+
+    const btn = document.getElementById("themeToggle");
+
+    if(!btn) return;
+
+    const root = document.body;
+
+    const STORAGE_KEY = "naliway-theme";
+
+    function applyTheme(theme){
+
+      if(theme === "dark"){
+        root.classList.add("dark");
+      }else{
+        root.classList.remove("dark");
+      }
+
+      localStorage.setItem(STORAGE_KEY, theme);
+
+      btn.setAttribute("aria-pressed", theme === "dark");
+    }
+
+    /* load saved theme */
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if(saved){
+      applyTheme(saved);
+    }else{
+
+      /* auto detect system theme */
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      applyTheme(prefersDark ? "dark" : "light");
+    }
+
+    /* toggle theme */
+    btn.addEventListener("click", function(){
+
+      const isDark = root.classList.contains("dark");
+
+      applyTheme(isDark ? "light" : "dark");
+
+    });
+
+  }
+
+
+  /* -----------------------------
+     NAVBAR SHADOW ON SCROLL
+  ------------------------------*/
+  function setupNavbarScrollEffect(){
+
+    const topbar = document.getElementById("topbar");
+
+    if(!topbar) return;
+
+    window.addEventListener("scroll", ()=>{
+
+      if(window.scrollY > 10){
+        topbar.classList.add("scrolled");
+      }else{
+        topbar.classList.remove("scrolled");
+      }
+
+    });
+
+  }
+
+
+  /* -----------------------------
+     INITIALIZE NAVBAR FEATURES
+  ------------------------------*/
+  function initializeNavbar(){
+
+    setupNavbarToggle();
+    setupThemeToggle();
+    setupNavbarScrollEffect();
+
+  }
+
+  document.addEventListener("DOMContentLoaded", initializeNavbar);
+
+})();
+    </script>
+
+</body>
+</html>

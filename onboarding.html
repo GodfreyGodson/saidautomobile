@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naleng AutoPOS — Onboarding</title>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./css/onboarding.css" />
+  <link rel="stylesheet" href="./css/animation.css">
+  <!-- <script src="./js/auth-navigation.js" defer></script> -->
+
+  <!-- loading script  -->
+   <script src="./js/animation.js" defer></script>
+
+</head>
+
+<body>
+  <!-- Background visuals -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg-overlay"></div>
+    <div class="bg-grid"></div>
+
+    <!-- “Auto” silhouettes layer (CSS-only pattern) -->
+    <div class="bg-auto"></div>
+
+    <!-- Waves -->
+    <div class="waves">
+      <svg class="wave wave-1" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,60 C150,120 350,0 600,60 C850,120 1050,0 1200,60 L1200,120 L0,120 Z"></path>
+      </svg>
+      <svg class="wave wave-2" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,50 C200,120 400,0 600,50 C800,100 1000,10 1200,50 L1200,120 L0,120 Z"></path>
+      </svg>
+      <svg class="wave wave-3" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,65 C180,10 420,120 650,60 C900,0 1050,120 1200,60 L1200,120 L0,120 Z"></path>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Top mini bar -->
+  <!-- <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"><i class="fa-solid fa-gauge-high"></i></span>
+      <span class="brand-text">Naleng <b>AutoPOS</b></span>
+    </div>
+
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle theme">
+      <span class="theme-dot"></span>
+      <span class="theme-label">Theme</span>
+    </button>
+  </header> -->
+
+  <!-- Main -->
+  <main class="shell">
+    
+
+
+    <!-- Right: login -->
+    <section class="auth" aria-label="Login form">
+      <div class="auth-card">
+        <div class="auth-head">
+          <div class="auth-title">
+            <span class="auth-ico"><i class="fa-solid fa-right-to-bracket"></i></span>
+            <div>
+              <h2>Welcome back</h2>
+              <p>Login to continue to AutoPOS.</p>
+            </div>
+          </div>
+
+          <div class="auth-badges">
+            <span class="badge"><i class="fa-solid fa-clock"></i> Quick Access</span>
+            <span class="badge"><i class="fa-solid fa-wand-magic-sparkles"></i> Modern UI</span>
+          </div>
+        </div>
+
+        <!-- Toast -->
+        <!-- <div class="toast" id="toast" aria-live="polite" aria-atomic="true" hidden></div> -->
+
+        <form class="form" id="loginForm" novalidate>
+          <div class="field" id="fieldEmail">
+            <label for="email">Email / Username <span class="req">*</span></label>
+            <div class="control">
+              <i class="fa-solid fa-user"></i>
+              <input id="email" name="email" type="text" placeholder="e.g., cashier@naleng.co.tz" autocomplete="username" />
+            </div>
+            <!-- <small class="error" id="errEmail" hidden></small> -->
+          </div>
+
+          <div class="field" id="fieldPassword">
+            <label for="password">Password <span class="req">*</span></label>
+            <div class="control">
+              <i class="fa-solid fa-key"></i>
+              <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" />
+              <button class="icon" id="togglePass" type="button" aria-label="Show password">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+            <!-- <small class="error" id="errPass" hidden></small> -->
+          </div>
+
+          <div class="row">
+            <label class="check">
+              <input type="checkbox" id="remember" />
+              <span>Remember me</span>
+            </label>
+
+            <a class="link" href="#" id="forgotLink">Forgot password?</a>
+          </div>
+
+          <button class="submit" id="loginBtn" type="submit">
+            <span class="spin" aria-hidden="true"></span>
+            <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            <span>Login</span>
+          </button>
+
+          <div class="divider">
+            <span>or</span>
+          </div>
+
+         <button class="register-btn" type="button" id="registerBtn">
+  <i class="fa-solid fa-user-plus"></i>
+  <span>Register</span>
+</button>
+          <!-- <p class="note">
+            By signing in you agree to system access policies. Connect this UI to your backend (JWT/session) for production.
+          </p> -->
+        </form>
+      </div>
+      <!-- About toggle button (VISIBLE) -->
+  <!-- <button class="about-toggle" id="aboutToggle" type="button" aria-expanded="false">
+    <i class="fa-solid fa-circle-info"></i>
+    <span>About AutoPOS</span>
+  </button> -->
+
+</section>
+ <!-- Footer -->
+  <footer class="footer">
+    <div>Copyright © 2025, Naleng AutoPOS</div>
+  </footer>
+  
+  </main>
+
+ 
+<!-- Page Loader -->
+<div class="page-loader" id="pageLoader" aria-hidden="true">
+  <div class="loader-card">
+    <span class="loader-spin"></span>
+    <span>Preparing registration…</span>
+  </div>
+</div>
+  <script src="./js/onboarding.js" defer></script>
+  
+</body>
+</html>

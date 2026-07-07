@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Naliway AutoPOS — Onboarding</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    
+    <style>
+        /* =========================================================
+       ROOT + RESET (SCROLL SAFE)
+    ========================================================= */
+        :root {
+            --bg: #f6f8fc;
+            --panel: rgba(255, 255, 255, .92);
+            --deep: #062a57;
+            --deep2: #0b3d7a;
+            --orange: #ff7a18;
+            --text: #0b1b33;
+            --muted: #5a6b7d;
+            --line: rgba(12, 28, 55, .12);
+            --shadow: 0 20px 55px rgba(2, 10, 28, .12);
+            --radius2: 26px;
+            --focus: rgba(255, 122, 24, .25);
+            --success: #10b981;
+            --error: #ef4444;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        body {
+            min-height: 100%;
+            margin: 0;
+            font-family: system-ui, Segoe UI, Roboto, Arial;
+            background: var(--bg);
+            color: var(--text);
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        /* =========================================================
+       BACKGROUND
+    ========================================================= */
+        .bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background:
+                radial-gradient(900px 500px at 15% 15%, rgba(11, 61, 122, .14), transparent 55%),
+                radial-gradient(800px 450px at 85% 20%, rgba(255, 122, 24, .16), transparent 55%),
+                var(--bg);
+        }
+
+        .bg-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255, 255, 255, .75), rgba(255, 255, 255, .55));
+            backdrop-filter: blur(8px);
+        }
+
+        .waves {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 120px;
+            pointer-events: none;
+        }
+
+        .wave {
+            position: absolute;
+            width: 120%;
+            left: -10%;
+            height: 140px;
+            fill: rgba(6, 42, 87, .12);
+        }
+
+        .wave-2 {
+            fill: rgba(255, 122, 24, .10);
+            bottom: 14px
+        }
+
+        .wave-3 {
+            fill: rgba(11, 61, 122, .10);
+            bottom: 28px
+        }
+
+        /* =========================================================
+       MAIN LAYOUT
+    ========================================================= */
+        .shell {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 12px;
+            gap: 14px;
+        }
+
+        /* =========================================================
+       AUTH CARD
+    ========================================================= */
+        .auth {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 520px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: var(--radius2);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .auth-head {
+            padding: 16px;
+            background: linear-gradient(135deg, var(--deep), var(--deep2));
+            color: #fff;
+        }
+
+        .auth-head-center {
+            text-align: center;
+        }
+
+        .auth-title-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .auth-ico-register {
+            width: 52px;
+            height: 52px;
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--orange), #ff9a3c);
+            color: #fff;
+            box-shadow: 0 10px 26px rgba(255,122,24,.45);
+        }
+
+        /* =========================================================
+       ALERT MESSAGE
+    ========================================================= */
+        .alert {
+            padding: 12px 16px;
+            margin: 16px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--success);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: var(--error);
+        }
+
+        .alert i {
+            font-size: 1.1rem;
+        }
+
+        /* =========================================================
+       FORM
+    ========================================================= */
+        .form {
+            padding: 16px;
+        }
+
+        .field {
+            margin-top: 12px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 900;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .req {
+            color: var(--error);
+        }
+
+        .control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            border-radius: 16px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, .7);
+        }
+
+        .control:focus-within {
+            border-color: rgba(255, 122, 24, .45);
+            box-shadow: 0 0 0 3px var(--focus);
+        }
+
+        .control.error {
+            border-color: var(--error);
+        }
+
+        .control i {
+            color: var(--deep2);
+        }
+
+        .control input,
+        .control select {
+            width: 100%;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            font-weight: 800;
+        }
+
+        .error-message {
+            font-size: 0.8rem;
+            color: var(--error);
+            margin-top: 4px;
+            margin-left: 4px;
+            display: none;
+        }
+
+        /* =========================================================
+       BUTTONS
+    ========================================================= */
+        .submit {
+            width: 100%;
+            margin-top: 16px;
+            padding: 14px;
+            border-radius: 18px;
+            border: 0;
+            cursor: pointer;
+            font-weight: 950;
+            color: #fff;
+            background: linear-gradient(135deg, var(--deep), var(--deep2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .divider {
+            position: relative;
+            margin: 16px 0 12px;
+            text-align: center;
+            font-weight: 900;
+            font-size: .75rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 42%;
+            height: 1px;
+            background: rgba(12, 28, 55, .18);
+        }
+
+        .divider::before {
+            left: 0
+        }
+
+        .divider::after {
+            right: 0
+        }
+
+        .divider span {
+            background: var(--panel);
+            padding: 0 10px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 13px;
+            border-radius: 18px;
+            border: 2px dashed rgba(255, 122, 24, .45);
+            background: transparent;
+            color: var(--orange);
+            font-weight: 950;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .login-btn:hover {
+            background: rgba(255, 122, 24, .12);
+        }
+
+        /* =========================================================
+       LOADING
+    ========================================================= */
+        .loader {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* =========================================================
+       FOOTER
+    ========================================================= */
+        .footer {
+            margin-top: 6px;
+            font-size: .85rem;
+            font-weight: 900;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        @media(max-width:600px) {
+            .auth-card {
+                border-radius: 22px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background -->
+    <div class="bg" aria-hidden="true">
+        <div class="bg-overlay"></div>
+        <div class="waves">
+            <svg class="wave wave-1" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,60 C150,120 350,0 600,60 C850,120 1050,0 1200,60 L1200,120 L0,120 Z"></path>
+            </svg>
+            <svg class="wave wave-2" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,50 C200,120 400,0 600,50 C800,100 1000,10 1200,50 L1200,120 L0,120 Z"></path>
+            </svg>
+            <svg class="wave wave-3" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,65 C180,10 420,120 650,60 C900,0 1050,120 1200,60 L1200,120 L0,120 Z"></path>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Main -->
+    <main class="shell">
+        <!-- Register Form -->
+        <section class="auth" aria-label="Registration form">
+            <div class="auth-card">
+                <div class="auth-head auth-head-center">
+                    <div class="auth-title auth-title-center">
+                        <span class="auth-ico auth-ico-register">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </span>
+                        <h2>Welcome</h2>
+                        <p>Register to Naliway</p>
+                    </div>
+                </div>
+
+                <!-- Alert Messages -->
+                <div id="alertBox"></div>
+
+                <form class="form" id="registerForm" novalidate>
+                    <!-- FULL NAME -->
+                    <div class="field">
+                        <label for="fullname">Full Name <span class="req">*</span></label>
+                        <div class="control">
+                            <i class="fa-solid fa-id-card"></i>
+                            <input id="fullname" name="fullname" type="text" placeholder="e.g., John Michael" required />
+                        </div>
+                        <div class="error-message" id="fullnameError"></div>
+                    </div>
+
+                    <!-- EMAIL -->
+                    <div class="field">
+                        <label for="email">Email Address <span class="req">*</span></label>
+                        <div class="control">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input id="email" name="email" type="email" placeholder="e.g., john@company.com" required />
+                        </div>
+                        <div class="error-message" id="emailError"></div>
+                    </div>
+
+                    <!-- ROLE -->
+                    <div class="field">
+                        <label for="role">Role <span class="req">*</span></label>
+                        <div class="control">
+                            <i class="fa-solid fa-user-gear"></i>
+                            <select id="role" name="role" required>
+                                <option value="">Select role</option>
+                                <option value="1">Admin</option>
+                                <option value="2">Manager</option>
+                                <option value="3">Cashier</option>
+                                <option value="4">Storekeeper</option>
+                            </select>
+                        </div>
+                        <div class="error-message" id="roleError"></div>
+                    </div>
+
+                    <!-- PASSWORD -->
+                    <div class="field">
+                        <label for="password">Password <span class="req">*</span></label>
+                        <div class="control">
+                            <i class="fa-solid fa-lock"></i>
+                            <input id="password" name="password" type="password" placeholder="Create password" required />
+                        </div>
+                        <div class="error-message" id="passwordError"></div>
+                    </div>
+
+                    <!-- CONFIRM PASSWORD -->
+                    <div class="field">
+                        <label for="confirmPassword">Confirm Password <span class="req">*</span></label>
+                        <div class="control">
+                            <i class="fa-solid fa-lock"></i>
+                            <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Re-enter password" required />
+                        </div>
+                        <div class="error-message" id="confirmPasswordError"></div>
+                    </div>
+
+                    <!-- PRIMARY ACTION -->
+                    <button class="submit" type="submit" id="submitBtn">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span id="submitText">Register</span>
+                    </button>
+
+                    <!-- DIVIDER -->
+                    <div class="divider">
+                        <span>Already have an account?</span>
+                    </div>
+
+                    <!-- LOGIN REDIRECT -->
+                    <button class="login-btn" type="button" id="loginRedirect">
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                        <span>Login</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div>Copyright © 2025, Naliway</div>
+        </footer>
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+        // API Configuration
+        const API_BASE_URL = 'https://posapi.naleng.co.tz/public/api';
+        
+        // DOM Elements
+        const registerForm = document.getElementById('registerForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const submitText = document.getElementById('submitText');
+        const loginRedirect = document.getElementById('loginRedirect');
+        const alertBox = document.getElementById('alertBox');
+
+        // Show error message
+        function showError(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            const errorDiv = document.getElementById(`${fieldId}Error`);
+            
+            if (field && errorDiv) {
+                field.parentElement.classList.add('error');
+                errorDiv.textContent = message;
+                errorDiv.style.display = 'block';
+            }
+        }
+
+        // Clear error message
+        function clearError(fieldId) {
+            const field = document.getElementById(fieldId);
+            const errorDiv = document.getElementById(`${fieldId}Error`);
+            
+            if (field && errorDiv) {
+                field.parentElement.classList.remove('error');
+                errorDiv.style.display = 'none';
+                errorDiv.textContent = '';
+            }
+        }
+
+        // Show alert message
+        function showAlert(message, type = 'error') {
+            alertBox.innerHTML = `
+                <div class="alert alert-${type}">
+                    <i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            // Auto hide success messages after 5 seconds
+            if (type === 'success') {
+                setTimeout(() => {
+                    alertBox.innerHTML = '';
+                }, 5000);
+            }
+        }
+
+        // Clear all errors
+        function clearAllErrors() {
+            const errorMessages = document.querySelectorAll('.error-message');
+            const errorControls = document.querySelectorAll('.control.error');
+            
+            errorMessages.forEach(error => {
+                error.style.display = 'none';
+                error.textContent = '';
+            });
+            
+            errorControls.forEach(control => {
+                control.classList.remove('error');
+            });
+        }
+
+        // Validate form
+        function validateForm() {
+            let isValid = true;
+            
+            // Full name validation
+            const fullname = document.getElementById('fullname').value.trim();
+            if (!fullname) {
+                showError('fullname', 'Full name is required');
+                isValid = false;
+            } else {
+                clearError('fullname');
+            }
+            
+            // Email validation
+            const email = document.getElementById('email').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email) {
+                showError('email', 'Email is required');
+                isValid = false;
+            } else if (!emailRegex.test(email)) {
+                showError('email', 'Please enter a valid email');
+                isValid = false;
+            } else {
+                clearError('email');
+            }
+            
+            // Role validation
+            const role = document.getElementById('role').value;
+            if (!role) {
+                showError('role', 'Please select a role');
+                isValid = false;
+            } else {
+                clearError('role');
+            }
+            
+            // Password validation
+            const password = document.getElementById('password').value;
+            if (!password) {
+                showError('password', 'Password is required');
+                isValid = false;
+            } else if (password.length < 6) {
+                showError('password', 'Password must be at least 6 characters');
+                isValid = false;
+            } else {
+                clearError('password');
+            }
+            
+            // Confirm password validation
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            if (!confirmPassword) {
+                showError('confirmPassword', 'Please confirm your password');
+                isValid = false;
+            } else if (password !== confirmPassword) {
+                showError('confirmPassword', 'Passwords do not match');
+                isValid = false;
+            } else {
+                clearError('confirmPassword');
+            }
+            
+            return isValid;
+        }
+
+        // Handle form submission
+        async function handleRegister(event) {
+            event.preventDefault();
+            
+            // Clear previous alerts and errors
+            clearAllErrors();
+            alertBox.innerHTML = '';
+            
+            // Validate form
+            if (!validateForm()) {
+                return;
+            }
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            submitText.innerHTML = '<div class="loader"></div>';
+            
+            try {
+                // Prepare data
+                const formData = {
+                    full_name: document.getElementById('fullname').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    password: document.getElementById('password').value,
+                    password_confirmation: document.getElementById('confirmPassword').value,
+                    role_id: parseInt(document.getElementById('role').value)
+                };
+                
+                // Make API call
+                const response = await fetch(`${API_BASE_URL}/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    // Handle validation errors from backend
+                    if (data.errors) {
+                        Object.keys(data.errors).forEach(field => {
+                            const fieldId = field === 'full_name' ? 'fullname' : field;
+                            showError(fieldId, data.errors[field][0]);
+                        });
+                        showAlert(data.message || 'Registration failed');
+                    } else {
+                        showAlert(data.message || 'Registration failed');
+                    }
+                    return;
+                }
+                
+                // Registration successful
+                showAlert(data.message || 'Registration successful!', 'success');
+                
+                // Clear form
+                registerForm.reset();
+                
+                // Redirect to login after 3 seconds
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 3000);
+                
+            } catch (error) {
+                console.error('Registration error:', error);
+                showAlert('Network error. Please check your connection and try again.');
+            } finally {
+                // Reset button state
+                submitBtn.disabled = false;
+                submitText.textContent = 'Register';
+            }
+        }
+
+        // Redirect to login page
+        function redirectToLogin() {
+            window.location.href = 'login.html';
+        }
+
+        // Event Listeners
+        registerForm.addEventListener('submit', handleRegister);
+        loginRedirect.addEventListener('click', redirectToLogin);
+        
+        // Clear errors on input
+        document.querySelectorAll('input, select').forEach(input => {
+            input.addEventListener('input', () => {
+                const fieldId = input.id;
+                clearError(fieldId);
+            });
+        });
+    </script>
+</body>
+</html>

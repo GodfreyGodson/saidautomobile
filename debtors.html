@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Naliway — Debtors Management</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./css/main.css" />
+  <style>   
+   /* =========================================================
+   AUTOPOS – REGISTER CUSTOMER PAGE
+   Clean Responsive Layout
+========================================================= */
+
+
+/* =========================================================
+   GLOBAL FIXES
+========================================================= */
+
+html, body{
+  width:100%;
+  overflow-x:hidden;
+}
+
+
+/* App layout */
+.app{
+  display:flex;
+  width:100%;
+  min-height:calc(100vh - 70px);
+}
+
+
+/* Sidebar width */
+.sidebar{
+  width:260px;
+  min-width:260px;
+}
+
+
+/* =========================================================
+   MOBILE NAVBAR LAYOUT
+   Brand LEFT | Burger RIGHT
+   Profile under burger
+========================================================= */
+
+@media (max-width:600px){
+
+  .topbar{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+
+  /* row 1 */
+  .topbar-left{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    order:1;
+  }
+
+  .topbar-left .brand{
+    order:1;
+  }
+
+  #sidebarToggle{
+    order:2;
+    margin-left:auto;
+  }
+
+  /* row 2 */
+  .topbar-right{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    order:2;
+    margin-top:6px;
+  }
+
+  .theme-btn{
+    order:1;
+  }
+
+  .user-area{
+    order:2;
+    margin-left:auto;
+    display:flex;
+    justify-content:flex-end;
+  }
+
+  .user-btn{
+    max-width:190px;
+  }
+
+}
+
+
+/* =========================================================
+   PAGE LAYOUT
+========================================================= */
+
+.pos-add-product{
+
+  flex:1;
+  width:100%;
+
+  padding:40px 40px 60px;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  box-sizing:border-box;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.pos-add-header{
+  width:100%;
+  max-width:900px;
+}
+
+.pos-add-header h1{
+  font-size:28px;
+  font-weight:700;
+  margin-bottom:6px;
+}
+
+.pos-add-header p{
+  color:#6b7280;
+  margin-bottom:28px;
+}
+
+
+/* =========================================================
+   FORM CARD
+========================================================= */
+
+.pos-form{
+
+  width:100%;
+  max-width:900px;
+
+  background:#ffffff;
+
+  padding:32px;
+
+  border-radius:12px;
+
+  border:1px solid #eee;
+
+  box-shadow:0 8px 30px rgba(0,0,0,.05);
+}
+
+
+/* =========================================================
+   FORM GRID
+========================================================= */
+
+.pos-form-grid{
+
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:24px;
+
+  width:100%;
+}
+
+
+.pos-field{
+  display:flex;
+  flex-direction:column;
+}
+
+.pos-field.full{
+  grid-column:span 2;
+}
+
+
+/* =========================================================
+   LABELS
+========================================================= */
+
+.pos-field label{
+
+  font-size:14px;
+
+  font-weight:600;
+
+  margin-bottom:6px;
+
+  color:#111827;
+}
+
+.req{
+  color:#ef4444;
+}
+
+
+/* =========================================================
+   INPUTS
+========================================================= */
+
+.pos-field input,
+.pos-field select,
+.pos-field textarea{
+
+  width:100%;
+
+  padding:11px 12px;
+
+  border-radius:8px;
+
+  border:1px solid #d1d5db;
+
+  font-size:14px;
+
+  background:#fff;
+
+  transition:all .2s ease;
+
+  box-sizing:border-box;
+}
+
+.pos-field textarea{
+
+  resize:vertical;
+
+  min-height:110px;
+}
+
+.pos-field input:focus,
+.pos-field select:focus,
+.pos-field textarea:focus{
+
+  border-color:#2563eb;
+
+  outline:none;
+
+  box-shadow:0 0 0 2px rgba(37,99,235,.1);
+}
+
+
+/* =========================================================
+   HELP + ERROR TEXT
+========================================================= */
+
+.pos-help{
+  font-size:12px;
+  color:#6b7280;
+  margin-top:5px;
+}
+
+.pos-error{
+  color:#ef4444;
+  font-size:12px;
+  margin-top:5px;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.pos-form-actions{
+
+  display:flex;
+
+  justify-content:flex-end;
+
+  gap:12px;
+
+  margin-top:20px;
+}
+
+.pos-btn{
+
+  border:none;
+
+  padding:11px 18px;
+
+  font-size:14px;
+
+  border-radius:8px;
+
+  cursor:pointer;
+
+  display:inline-flex;
+
+  align-items:center;
+
+  gap:6px;
+
+  transition:all .2s ease;
+}
+
+
+/* Save button */
+
+.pos-sell{
+
+  background:#2563eb;
+
+  color:#fff;
+}
+
+.pos-sell:hover{
+
+  background:#1e40af;
+}
+
+
+/* Cancel button */
+
+.pos-cancel{
+
+  background:#f3f4f6;
+
+  color:#374151;
+}
+
+.pos-cancel:hover{
+
+  background:#e5e7eb;
+}
+
+
+/* =========================================================
+   LARGE DESKTOP OPTIMIZATION
+========================================================= */
+
+@media (min-width:1400px){
+
+  .pos-add-product{
+    padding-left:60px;
+    padding-right:60px;
+  }
+
+  .pos-form{
+    max-width:1000px;
+  }
+
+}
+
+@media (min-width:1800px){
+
+  .pos-form{
+    max-width:1100px;
+  }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width:900px){
+
+  .app{
+    flex-direction:column;
+  }
+
+  .sidebar{
+    position:fixed;
+    left:-260px;
+  }
+
+  .pos-add-product{
+    padding:20px;
+  }
+
+  .pos-form-grid{
+    grid-template-columns:1fr;
+  }
+
+  .pos-field.full{
+    grid-column:span 1;
+  }
+
+}
+     /* Sidebar hidden (mobile) */
+@media (max-width:900px){
+
+  .sidebar{
+    position:fixed;
+    top:70px;
+    left:-260px;
+    height:100%;
+    z-index:1000;
+    transition:left .3s ease;
+  }
+
+  .sidebar.sidebar-open{
+    left:0;
+  }
+
+}
+     /* =========================================================
+   SIDEBAR TOGGLE FIX
+========================================================= */
+
+/* default mobile hidden */
+@media (max-width:900px){
+
+  .sidebar{
+    position:fixed;
+    top:70px;
+    left:-260px;
+    height:100%;
+    z-index:1200;
+    transition:left 0.3s ease;
+  }
+
+  /* when opened */
+  .sidebar.open{
+    left:0;
+  }
+
+}
+    </style>
+    
+    <style>
+        /* Debtors Specific Styles */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --muted: #6b7280;
+            --bg-light: #f9fafb;
+            --border: #e5e7eb;
+        }
+
+        body.dark {
+            --bg-light: #1f2937;
+            --border: #374151;
+            --text: #f9fafb;
+        }
+
+        /* KPI Cards */
+        .grid.cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        body.dark .card {
+            background: var(--bg-light);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(37, 99, 235, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .card-k {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .card-v {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .card-v.down {
+            color: var(--danger);
+        }
+
+        /* Filter Section */
+        .debtor-filter {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .debtor-filter input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .debtor-filter select {
+            width: 150px;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: white;
+        }
+
+        body.dark .debtor-filter input,
+        body.dark .debtor-filter select {
+            background: var(--bg-light);
+            color: var(--text);
+        }
+
+        /* Debtor Cards */
+        .debtor-list {
+            display: grid;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .debtor-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--success);
+            transition: all 0.2s ease;
+        }
+
+        body.dark .debtor-card {
+            background: var(--bg-light);
+        }
+
+        .debtor-card.overdue {
+            border-left-color: var(--danger);
+        }
+
+        .debtor-card.partial {
+            border-left-color: var(--warning);
+        }
+
+        .debtor-card.paid {
+            border-left-color: var(--success);
+            opacity: 0.8;
+        }
+
+        .debtor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .debtor-header h4 {
+            margin: 0 0 5px 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .debtor-contact {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .debtor-contact .separator {
+            margin: 0 5px;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+
+        .status-badge.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-badge.partial {
+            background: #fff7ed;
+            color: #b45309;
+        }
+
+        .status-badge.paid {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-badge.overdue {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .debtor-body {
+            color: var(--text);
+        }
+
+        .debtor-invoice {
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .debtor-invoice i {
+            color: var(--primary);
+            margin-right: 8px;
+        }
+
+        .debtor-address {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 15px;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .debtor-address i {
+            color: var(--warning);
+            margin-right: 8px;
+        }
+
+        .debtor-amounts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .amount-item {
+            text-align: center;
+        }
+
+        .amount-item span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .amount-item strong {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .amount-item.paid strong {
+            color: var(--success);
+        }
+
+        .amount-item.balance strong {
+            color: var(--primary);
+        }
+
+        .debtor-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        .debtor-date {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .debtor-date i {
+            margin-right: 6px;
+            color: var(--primary);
+        }
+
+        .overdue-badge {
+            display: inline-block;
+            margin-left: 10px;
+            padding: 2px 8px;
+            background: #fee2e2;
+            color: #b91c1c;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .debtor-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-pay, .btn-view {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-pay {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-pay:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-view {
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+
+        body.dark .btn-view {
+            background: #374151;
+            color: #e5e7eb;
+        }
+
+        .btn-view:hover {
+            background: #e5e7eb;
+        }
+
+        /* Loading and Empty States */
+        .loading-spinner, .error-state, .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--muted);
+            background: white;
+            border-radius: 16px;
+        }
+
+        body.dark .loading-spinner,
+        body.dark .error-state,
+        body.dark .empty-state {
+            background: var(--bg-light);
+        }
+
+        .loading-spinner i,
+        .error-state i,
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .loading-spinner i {
+            color: var(--primary);
+        }
+
+        .error-state i {
+            color: var(--danger);
+        }
+
+        .empty-state i {
+            color: var(--muted);
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .page-btn {
+            padding: 10px 20px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        body.dark .page-btn {
+            background: var(--bg-light);
+            color: var(--text);
+        }
+
+        .page-btn:hover:not(:disabled) {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .page-info {
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        /* Payment Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal[aria-hidden="true"] {
+            display: none;
+        }
+
+        .modal-card {
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        body.dark .modal-card {
+            background: #1f2937;
+        }
+
+        .modal-head {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .modal-title i {
+            margin-right: 8px;
+            color: var(--primary);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .modal-foot {
+            padding: 20px 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .payment-info {
+            background: var(--bg-light);
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        body.dark .payment-info {
+            background: #111827;
+        }
+
+        .payment-info p {
+            margin: 8px 0;
+        }
+
+        .payment-info strong {
+            color: var(--primary);
+        }
+
+        #paymentAmount {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1.1rem;
+            margin: 10px 0;
+        }
+
+        body.dark #paymentAmount {
+            background: #374151;
+            color: white;
+        }
+
+        .payment-hint {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        .error-box {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn.ghost {
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+
+        body.dark .btn.ghost {
+            background: #374151;
+            color: #e5e7eb;
+        }
+
+        .btn.ghost:hover {
+            background: #e5e7eb;
+        }
+
+        .btn.danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn.danger:hover {
+            background: #dc2626;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .debtor-amounts {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .debtor-footer {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .debtor-actions {
+                width: 100%;
+            }
+            
+            .btn-pay, .btn-view {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="topbar" id="topbar">
+        <div class="topbar-left">
+            <button class="icon-btn" id="sidebarToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="brand">
+                <span class="brand-mark"><i class="fa-solid fa-gauge-high"></i></span>
+                <span class="brand-text">Nali<b>way</b></span>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+           
+
+            
+    </header>
+
+    <!-- App Layout -->
+    <div class="app">
+        <!-- Sidebar -->
+        
+        <!-- =========================
+         SIDEBAR COMPONENT
+    ========================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+      <div class="sidebar-head">
+        <div class="sidebar-title">
+          <div class="chip"><i class="fa-solid fa-car"></i></div>
+          <div>
+            <div class="sidebar-name">Naliway Menu</div>
+            <div class="sidebar-sub">Parts • Lubricants • Services</div>
+          </div>
+        </div>
+
+        <div class="sidebar-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="navSearch" type="search" placeholder="Search menu..." aria-label="Search menu">
+        </div>
+      </div>
+
+      <nav class="nav" id="navLinks">
+        <div class="nav-group">Core</div>
+        <a class="nav-link active" href="index.html">
+          <i class="fa-solid fa-chart-line"></i><span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="pos.html">
+          <i class="fa-solid fa-cash-register"></i><span>POS Sales</span>
+        </a>
+          <a class="nav-link" href="sales-all.html">
+          <i class="fa-solid fa-eye"></i><span>All Sales</span>
+        </a>
+           <a class="nav-link" href="customers.html">
+          <i class="fa-solid fa-id-card"></i><span>Add Customer</span>
+        </a>
+        <a class="nav-link" href="customers-all.html">
+          <i class="fa-solid fa-users"></i><span>All Customers</span>
+        </a>
+       <a class="nav-link" href="debtors.html">
+          <i class="fa-solid fa-hand-holding-dollar"></i><span>All Debtors</span>
+        </a>
+        <div class="nav-group">Inventory</div>
+        <a class="nav-link" href="products.html">
+          <i class="fa-solid fa-boxes-stacked"></i><span>Add Products / Parts</span>
+        </a>
+        <a class="nav-link" href="products-all.html">
+          <i class="fa-solid fa-eye"></i><span>View Products / Parts</span>
+        </a>   
+        <a class="nav-link" href="stock.html">
+          <i class="fa-solid fa-warehouse"></i><span>Stock Levels</span>
+        </a>
+        <a class="nav-link" href="purchase.html">
+          <i class="fa-solid fa-cart-shopping"></i><span>Purchase Orders</span>
+        </a>
+        <a class="nav-link" href="suppliers-add.html">
+          <i class="fa-solid fa-warehouse"></i>
+          <span>Add Supplier</span>
+        </a>
+          <a class="nav-link" href="suppliers.html">
+          <i class="fa-solid fa-truck-field"></i><span>Suppliers</span>
+        </a>
+        <div class="nav-group">Operations</div>
+        <a class="nav-link" href="returns.html">
+          <i class="fa-solid fa-rotate-left"></i><span>Returns & Refunds</span>
+        </a>
+        <a class="nav-link" href="expenses.html">
+          <i class="fa-solid fa-receipt"></i><span>Expenses</span>
+        </a>
+
+        <div class="nav-group">Insights</div>
+        <a class="nav-link" href="reports.html">
+          <i class="fa-solid fa-chart-pie"></i><span>Reports</span>
+        </a>
+        <a class="nav-link" href="analytics.html">
+          <i class="fa-solid fa-wave-square"></i><span>Analytics</span>
+        </a>
+
+        <div class="nav-group">System</div>
+        <a class="nav-link" href="settings.html">
+          <i class="fa-solid fa-gear"></i><span>Settings</span>
+        </a>
+        <a class="nav-link" href="users.html">
+          <i class="fa-solid fa-user-shield"></i><span>Users & Roles</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="status-pill">
+          <span class="dot"></span>
+          <span>System Online</span>
+        </div>
+      </div>
+    </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Header -->
+            <section class="welcome">
+                <div>
+                    <h1>Debtors Management</h1>
+                    <p>Track outstanding balances, record payments, and manage credit customers.</p>
+                    <div class="rule"></div>
+                </div>
+            </section>
+
+            <!-- KPI CARDS -->
+            <section class="grid cards">
+                <article class="card">
+                    <div class="card-icon"><i class="fa-solid fa-users"></i></div>
+                    <div>
+                        <div class="card-k">Active Debtors</div>
+                        <div class="card-v" id="kpiDebtors">0</div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+                    <div>
+                        <div class="card-k">Outstanding Balance</div>
+                        <div class="card-v" id="kpiOutstanding">TZS 0</div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon"><i class="fa-solid fa-clock"></i></div>
+                    <div>
+                        <div class="card-k">Overdue Accounts</div>
+                        <div class="card-v down" id="kpiOverdue">0</div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- FILTERS -->
+            <div class="debtor-filter">
+                <input id="searchInput" type="search" placeholder="Search by name, phone or invoice...">
+                <select id="statusFilter">
+                    <option value="all">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="partial">Partial</option>
+                    <option value="overdue">Overdue</option>
+                    <option value="paid">Paid</option>
+                </select>
+            </div>
+
+            <!-- DEBTOR LIST -->
+            <div class="debtor-list" id="debtorList">
+                <div class="loading-spinner">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    <span>Loading debtors...</span>
+                </div>
+            </div>
+
+            <!-- EMPTY STATE (Hidden by default) -->
+            <div class="empty-state" id="emptyState" hidden>
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+                <h3>No Debtors Found</h3>
+                <p>Credit sales will appear here when customers buy on credit.</p>
+                <a href="pos.html" class="btn" style="margin-top: 15px; display: inline-block;">
+                    <i class="fa-solid fa-cash-register"></i> Go to POS
+                </a>
+            </div>
+
+            <!-- PAGINATION -->
+            <div class="pagination" id="pagination">
+                <button class="page-btn" id="prevPage" disabled>
+                    <i class="fa-solid fa-chevron-left"></i> Prev
+                </button>
+                <span class="page-info" id="pageInfo">Page 1 of 1</span>
+                <button class="page-btn" id="nextPage" disabled>
+                    Next <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div>© <span id="year"></span> Naliway</div>
+        <div>Powered by <b>Naleng</b></div>
+    </footer>
+
+    <!-- PAYMENT MODAL -->
+    <section class="modal" id="paymentModal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-title">
+                    <i class="fa-solid fa-money-bill-wave"></i> Record Payment
+                </div>
+                <button class="icon-btn" id="closeModal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="payment-info">
+                    <p><strong id="mCustomer"></strong></p>
+                    <p>Invoice: <span id="mInvoice"></span></p>
+                    <p>Balance: <strong id="mBalance">TZS 0</strong></p>
+                </div>
+
+                <label for="paymentAmount">Payment Amount (TZS)</label>
+                <input type="number" id="paymentAmount" min="1" placeholder="Enter amount" />
+                <div class="payment-hint" id="paymentHint"></div>
+
+                <div class="error-box" id="paymentError" hidden>
+                    Invalid payment amount
+                </div>
+            </div>
+
+            <div class="modal-foot">
+                <button class="btn ghost" id="cancelPayment">Cancel</button>
+                <button class="btn" id="confirmPayment">Save Payment</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Modal -->
+    <section class="modal" id="profileModal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-title"><i class="fa-regular fa-id-badge"></i> User Profile</div>
+                <button class="icon-btn" data-close><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-grid">
+                    <div class="profile-row"><span>Full Name</span><b id="pName">-</b></div>
+                    <div class="profile-row"><span>Email</span><b id="pEmail">-</b></div>
+                    <div class="profile-row"><span>Role</span><b id="pRole">-</b></div>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn ghost" data-close>Close</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logout Modal -->
+    <section class="modal" id="logoutModal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-title danger"><i class="fa-solid fa-triangle-exclamation"></i> Confirm Logout</div>
+                <button class="icon-btn" data-close><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to logout?</p>
+            </div>
+            <div class="modal-foot">
+                <button class="btn ghost" id="logoutCancel">Cancel</button>
+                <button class="btn danger" id="logoutConfirm">Yes, Logout</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main JavaScript -->
+    <script>
+        // API Configuration
+        const API_BASE_URL = 'https://posapi.naleng.co.tz/public/api';
+
+        // ==================== UTILITY FUNCTIONS ====================
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatMoney(amount) {
+            return Number(amount || 0).toLocaleString('en-US', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            });
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return 'Not set';
+            return new Date(dateString).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+
+        function showToast(message, type = 'success') {
+            // Create toast container if not exists
+            let container = document.getElementById('toastContainer');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'toastContainer';
+                container.style.cssText = 'position:fixed; top:80px; right:20px; z-index:9999;';
+                document.body.appendChild(container);
+            }
+
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                background: ${type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#f59e0b'};
+                color: white;
+                padding: 12px 16px;
+                border-radius: 8px;
+                margin-bottom: 10px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                animation: slideIn 0.3s ease-out;
+            `;
+            
+            toast.innerHTML = `
+                <i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation'}"></i>
+                <span>${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideIn 0.3s reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 5000);
+        }
+
+        // ==================== AUTHENTICATION ====================
+        async function checkAuth() {
+            const token = localStorage.getItem('auth_token');
+            const user = localStorage.getItem('auth_user');
+            
+            if (!token || !user) {
+                window.location.href = 'login.html';
+                return false;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/user`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (!response.ok) {
+                    localStorage.clear();
+                    window.location.href = 'login.html';
+                    return false;
+                }
+                
+                return true;
+            } catch (error) {
+                localStorage.clear();
+                window.location.href = 'login.html';
+                return false;
+            }
+        }
+
+        function updateUserInfo() {
+            const userStr = localStorage.getItem('auth_user');
+            if (userStr) {
+                try {
+                    const user = JSON.parse(userStr);
+                    document.querySelectorAll('.user-name').forEach(el => {
+                        el.textContent = user.full_name || 'User';
+                    });
+                    if (document.getElementById('pName')) {
+                        document.getElementById('pName').textContent = user.full_name || '-';
+                        document.getElementById('pEmail').textContent = user.email || '-';
+                        document.getElementById('pRole').textContent = user.role?.name || '-';
+                    }
+                } catch (error) {
+                    console.error('Error parsing user:', error);
+                }
+            }
+        }
+
+        // ==================== STATE MANAGEMENT ====================
+        let currentDebtors = [];
+        let currentPage = 1;
+        let lastPage = 1;
+        let selectedDebtor = null;
+
+        // DOM Elements
+        const debtorList = document.getElementById('debtorList');
+        const searchInput = document.getElementById('searchInput');
+        const statusFilter = document.getElementById('statusFilter');
+        const emptyState = document.getElementById('emptyState');
+        const kpiDebtors = document.getElementById('kpiDebtors');
+        const kpiOutstanding = document.getElementById('kpiOutstanding');
+        const kpiOverdue = document.getElementById('kpiOverdue');
+        const prevPageBtn = document.getElementById('prevPage');
+        const nextPageBtn = document.getElementById('nextPage');
+        const pageInfo = document.getElementById('pageInfo');
+
+        // Payment Modal elements
+        const paymentModal = document.getElementById('paymentModal');
+        const closeModal = document.getElementById('closeModal');
+        const cancelPayment = document.getElementById('cancelPayment');
+        const confirmPayment = document.getElementById('confirmPayment');
+        const paymentAmount = document.getElementById('paymentAmount');
+        const paymentError = document.getElementById('paymentError');
+        const paymentHint = document.getElementById('paymentHint');
+        const mCustomer = document.getElementById('mCustomer');
+        const mInvoice = document.getElementById('mInvoice');
+        const mBalance = document.getElementById('mBalance');
+
+        // ==================== API CALLS ====================
+        async function loadDebtors() {
+            try {
+                const token = localStorage.getItem('auth_token');
+                
+                // Show loading
+                if (debtorList) {
+                    debtorList.innerHTML = `
+                        <div class="loading-spinner">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            <span>Loading debtors...</span>
+                        </div>
+                    `;
+                }
+                
+                // Build query params
+                const params = new URLSearchParams({
+                    page: currentPage,
+                    per_page: 10
+                });
+                
+                if (searchInput?.value) {
+                    params.append('search', searchInput.value);
+                }
+                
+                if (statusFilter?.value && statusFilter.value !== 'all') {
+                    params.append('status', statusFilter.value);
+                }
+                
+                const response = await fetch(`${API_BASE_URL}/debtors?${params.toString()}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (!response.ok) throw new Error('Failed to load debtors');
+                
+                const data = await response.json();
+                
+                currentDebtors = data.data || [];
+                
+                if (data.meta) {
+                    currentPage = data.meta.current_page || 1;
+                    lastPage = data.meta.last_page || 1;
+                }
+                
+                if (data.stats) {
+                    if (kpiDebtors) kpiDebtors.textContent = data.stats.total_debtors || 0;
+                    if (kpiOutstanding) kpiOutstanding.textContent = `TZS ${formatMoney(data.stats.total_outstanding || 0)}`;
+                    if (kpiOverdue) kpiOverdue.textContent = data.stats.total_overdue || 0;
+                }
+                
+                renderDebtors();
+                updatePagination();
+                
+            } catch (error) {
+                console.error('Error:', error);
+                if (debtorList) {
+                    debtorList.innerHTML = `
+                        <div class="error-state">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <span>Failed to load debtors. Please try again.</span>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // ==================== RENDERING ====================
+        function renderDebtors() {
+            if (!debtorList) return;
+            
+            if (currentDebtors.length === 0) {
+                if (emptyState) emptyState.hidden = false;
+                debtorList.innerHTML = '';
+                return;
+            }
+            
+            if (emptyState) emptyState.hidden = true;
+            
+            debtorList.innerHTML = currentDebtors.map(debtor => {
+                const statusClass = debtor.is_overdue ? 'overdue' : debtor.status;
+                const dueDate = debtor.due_date ? formatDate(debtor.due_date) : 'Not set';
+                
+                let daysOverdue = '';
+                if (debtor.is_overdue && debtor.due_date) {
+                    const due = new Date(debtor.due_date);
+                    const today = new Date();
+                    const diffTime = today - due;
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                    daysOverdue = `<span class="overdue-badge">${diffDays} days overdue</span>`;
+                }
+                
+                return `
+                    <div class="debtor-card ${statusClass}" data-id="${debtor.id}">
+                        <div class="debtor-header">
+                            <div>
+                                <h4>${escapeHtml(debtor.customer_name)}</h4>
+                                <div class="debtor-contact">
+                                    <i class="fa-solid fa-phone"></i> ${escapeHtml(debtor.customer_phone)}
+                                    ${debtor.customer_email ? `
+                                        <span class="separator">•</span>
+                                        <i class="fa-solid fa-envelope"></i> ${escapeHtml(debtor.customer_email)}
+                                    ` : ''}
+                                </div>
+                            </div>
+                            <span class="status-badge ${debtor.status}">${debtor.status_text || debtor.status}</span>
+                        </div>
+                        
+                        <div class="debtor-body">
+                            <div class="debtor-invoice">
+                                <i class="fa-regular fa-file-lines"></i>
+                                Invoice: <strong>${escapeHtml(debtor.sale?.invoice_number || 'N/A')}</strong>
+                            </div>
+                            
+                            ${debtor.customer_address ? `
+                                <div class="debtor-address">
+                                    <i class="fa-regular fa-address-book"></i>
+                                    ${escapeHtml(debtor.customer_address)}
+                                </div>
+                            ` : ''}
+                            
+                            <div class="debtor-amounts">
+                                <div class="amount-item">
+                                    <span>Total:</span>
+                                    <strong>TZS ${formatMoney(debtor.total_amount)}</strong>
+                                </div>
+                                <div class="amount-item paid">
+                                    <span>Paid:</span>
+                                    <strong>TZS ${formatMoney(debtor.paid_amount)}</strong>
+                                </div>
+                                <div class="amount-item balance">
+                                    <span>Balance:</span>
+                                    <strong>TZS ${formatMoney(debtor.balance)}</strong>
+                                </div>
+                            </div>
+                            
+                            <div class="debtor-footer">
+                                <div class="debtor-date">
+                                    <i class="fa-regular fa-calendar"></i>
+                                    Due: ${dueDate}
+                                    ${daysOverdue}
+                                </div>
+                                
+                                <div class="debtor-actions">
+                                    ${debtor.status !== 'paid' ? `
+                                        <button class="btn-pay" onclick="openPaymentModal(${debtor.id})">
+                                            <i class="fa-solid fa-money-bill-wave"></i>
+                                            Record Payment
+                                        </button>
+                                    ` : ''}
+                                    <button class="btn-view" onclick="viewInvoice(${debtor.sale_id})">
+                                        <i class="fa-regular fa-eye"></i>
+                                        View
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updatePagination() {
+            if (pageInfo) {
+                pageInfo.textContent = `Page ${currentPage} of ${lastPage}`;
+            }
+            
+            if (prevPageBtn) {
+                prevPageBtn.disabled = currentPage <= 1;
+            }
+            
+            if (nextPageBtn) {
+                nextPageBtn.disabled = currentPage >= lastPage;
+            }
+        }
+
+        // ==================== PAYMENT FUNCTIONS ====================
+        window.openPaymentModal = function(debtorId) {
+            const debtor = currentDebtors.find(d => d.id === debtorId);
+            if (!debtor) return;
+            
+            selectedDebtor = debtor;
+            
+            if (mCustomer) mCustomer.textContent = debtor.customer_name;
+            if (mInvoice) mInvoice.textContent = debtor.sale?.invoice_number || 'N/A';
+            if (mBalance) mBalance.textContent = `TZS ${formatMoney(debtor.balance)}`;
+            
+            if (paymentAmount) {
+                paymentAmount.max = debtor.balance;
+                paymentAmount.value = '';
+            }
+            
+            if (paymentHint) {
+                paymentHint.textContent = `Maximum: TZS ${formatMoney(debtor.balance)}`;
+            }
+            
+            if (paymentError) paymentError.hidden = true;
+            
+            if (paymentModal) paymentModal.setAttribute('aria-hidden', 'false');
+        };
+
+        function closePaymentModal() {
+            if (paymentModal) paymentModal.setAttribute('aria-hidden', 'true');
+            selectedDebtor = null;
+            if (paymentAmount) paymentAmount.value = '';
+            if (paymentError) paymentError.hidden = true;
+        }
+
+        async function recordPayment() {
+            if (!selectedDebtor) return;
+            
+            const amount = parseFloat(paymentAmount.value);
+            
+            if (!amount || amount <= 0) {
+                paymentError.textContent = 'Please enter a valid amount';
+                paymentError.hidden = false;
+                return;
+            }
+            
+            if (amount > selectedDebtor.balance) {
+                paymentError.textContent = `Amount cannot exceed TZS ${formatMoney(selectedDebtor.balance)}`;
+                paymentError.hidden = false;
+                return;
+            }
+            
+            confirmPayment.disabled = true;
+            confirmPayment.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
+            
+            try {
+                const token = localStorage.getItem('auth_token');
+                
+                const response = await fetch(`${API_BASE_URL}/debtors/${selectedDebtor.id}/payments`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        amount: amount,
+                        payment_method: 'cash'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.message || 'Failed to record payment');
+                }
+                
+                showToast('Payment recorded successfully', 'success');
+                closePaymentModal();
+                
+                await loadDebtors();
+                
+            } catch (error) {
+                console.error('Error:', error);
+                paymentError.textContent = error.message;
+                paymentError.hidden = false;
+            } finally {
+                confirmPayment.disabled = false;
+                confirmPayment.innerHTML = 'Save Payment';
+            }
+        }
+
+        window.viewInvoice = function(saleId) {
+            if (saleId) {
+                window.location.href = `invoice.html?id=${saleId}`;
+            }
+        };
+
+        // ==================== PAGINATION ====================
+        function goToPrevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                loadDebtors();
+            }
+        }
+
+        function goToNextPage() {
+            if (currentPage < lastPage) {
+                currentPage++;
+                loadDebtors();
+            }
+        }
+
+        // ==================== INITIALIZATION ====================
+        async function initializePage() {
+            try {
+                const isAuthenticated = await checkAuth();
+                if (!isAuthenticated) return;
+                
+                updateUserInfo();
+                await loadDebtors();
+                
+                // Event Listeners
+                if (searchInput) {
+                    let timeout;
+                    searchInput.addEventListener('input', () => {
+                        clearTimeout(timeout);
+                        timeout = setTimeout(() => {
+                            currentPage = 1;
+                            loadDebtors();
+                        }, 500);
+                    });
+                }
+                
+                if (statusFilter) {
+                    statusFilter.addEventListener('change', () => {
+                        currentPage = 1;
+                        loadDebtors();
+                    });
+                }
+                
+                if (prevPageBtn) {
+                    prevPageBtn.addEventListener('click', goToPrevPage);
+                }
+                
+                if (nextPageBtn) {
+                    nextPageBtn.addEventListener('click', goToNextPage);
+                }
+                
+                // Payment modal
+                if (closeModal) closeModal.addEventListener('click', closePaymentModal);
+                if (cancelPayment) cancelPayment.addEventListener('click', closePaymentModal);
+                if (confirmPayment) confirmPayment.addEventListener('click', recordPayment);
+                
+                if (paymentModal) {
+                    paymentModal.addEventListener('click', (e) => {
+                        if (e.target === paymentModal) closePaymentModal();
+                    });
+                }
+                
+                // Footer year
+                document.getElementById('year').textContent = new Date().getFullYear();
+                
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        // ==================== UI INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            initializePage();
+            
+            // Sidebar Toggle
+            document.getElementById('sidebarToggle')?.addEventListener('click', () => {
+                document.getElementById('sidebar')?.classList.toggle('open');
+            });
+            
+            // Theme Toggle
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', () => {
+                    document.body.classList.toggle('dark');
+                    localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+                });
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.body.classList.add('dark');
+                }
+            }
+            
+            // User Menu
+            const userMenuBtn = document.getElementById('userMenuBtn');
+            const userDropdown = document.getElementById('userDropdown');
+            if (userMenuBtn && userDropdown) {
+                userMenuBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    userDropdown.classList.toggle('open');
+                });
+                
+                document.addEventListener('click', (e) => {
+                    if (!userDropdown.contains(e.target) && !userMenuBtn.contains(e.target)) {
+                        userDropdown.classList.remove('open');
+                    }
+                });
+            }
+            
+            // Logout
+            document.getElementById('logoutConfirm')?.addEventListener('click', () => {
+                localStorage.clear();
+                window.location.href = 'login.html';
+            });
+            
+            document.getElementById('logoutCancel')?.addEventListener('click', () => {
+                document.getElementById('logoutModal').setAttribute('aria-hidden', 'true');
+            });
+            
+            // Profile
+            document.querySelector('[data-action="profile"]')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('profileModal').setAttribute('aria-hidden', 'false');
+            });
+            
+            document.querySelectorAll('[data-close]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.target.closest('.modal').setAttribute('aria-hidden', 'true');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
