@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Naleng AutoPOS — Invoice Configuration</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/products.css">
+
+    <style>
+        /* Invoice Configuration Styles */
+        .config-form-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .config-section {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .config-section h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .config-section h3 i {
+            color: #2563eb;
+        }
+
+        .config-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .config-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .config-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .config-field label {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #374151;
+        }
+
+        .config-field label .req {
+            color: #dc2626;
+        }
+
+        .config-field input,
+        .config-field textarea,
+        .config-field select {
+            padding: 10px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+        }
+
+        .config-field input:focus,
+        .config-field textarea:focus,
+        .config-field select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .config-field textarea {
+            min-height: 60px;
+            resize: vertical;
+        }
+
+        .config-field small {
+            color: #6b7280;
+            font-size: 0.8rem;
+        }
+
+        .config-field .config-error {
+            color: #dc2626;
+            font-size: 0.8rem;
+            display: none;
+        }
+
+        .config-field .config-error.show {
+            display: block;
+        }
+
+        .config-field .config-helper {
+            color: #6b7280;
+            font-size: 0.8rem;
+        }
+
+        .config-actions {
+            display: flex;
+            gap: 12px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            flex-wrap: wrap;
+        }
+
+        .config-actions button {
+            padding: 12px 24px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .config-actions .btn-save {
+            background: #2563eb;
+            color: white;
+        }
+
+        .config-actions .btn-save:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .config-actions .btn-cancel {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .config-actions .btn-cancel:hover {
+            background: #e5e7eb;
+        }
+
+        .config-actions .btn-danger {
+            background: #dc2626;
+            color: white;
+        }
+
+        .config-actions .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        /* Table for listing configurations */
+        .config-table-wrap {
+            overflow-x: auto;
+            margin-top: 24px;
+        }
+
+        .config-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .config-table th {
+            background: #f9fafb;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .config-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e5e7eb;
+            vertical-align: middle;
+        }
+
+        .config-table tr:hover {
+            background: #f9fafb;
+        }
+
+        .config-table .badge-default {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .config-table .actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .config-table .actions button {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 0.85rem;
+        }
+
+        .config-table .actions .btn-view {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .config-table .actions .btn-view:hover {
+            background: #d1d5db;
+        }
+
+        .config-table .actions .btn-edit {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .config-table .actions .btn-edit:hover {
+            background: #bfdbfe;
+        }
+
+        .config-table .actions .btn-delete {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .config-table .actions .btn-delete:hover {
+            background: #fecaca;
+        }
+
+        .config-table .actions .btn-default {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .config-table .actions .btn-default:hover {
+            background: #a7f3d0;
+        }
+
+        /* Dark mode */
+        body.dark .config-section {
+            background: #1f2937;
+            border-color: #374151;
+        }
+
+        body.dark .config-section h3 {
+            border-color: #374151;
+            color: #f9fafb;
+        }
+
+        body.dark .config-field label {
+            color: #e5e7eb;
+        }
+
+        body.dark .config-field input,
+        body.dark .config-field textarea,
+        body.dark .config-field select {
+            background: #374151;
+            border-color: #4b5563;
+            color: #f9fafb;
+        }
+
+        body.dark .config-field input:focus,
+        body.dark .config-field textarea:focus,
+        body.dark .config-field select:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        body.dark .config-table th {
+            background: #111827;
+            color: #e5e7eb;
+            border-color: #374151;
+        }
+
+        body.dark .config-table td {
+            border-color: #374151;
+            color: #e5e7eb;
+        }
+
+        body.dark .config-table tr:hover {
+            background: #111827;
+        }
+
+        body.dark .config-actions {
+            border-color: #374151;
+        }
+
+        .toggle-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+        }
+
+        .toggle-wrapper input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #2563eb;
+            cursor: pointer;
+        }
+
+        .toggle-wrapper label {
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .config-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .config-actions {
+                flex-direction: column;
+            }
+            .config-actions button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ========================= NAVBAR ========================= -->
+    <header class="topbar" id="topbar">
+        <div class="topbar-left">
+            <button class="icon-btn" id="sidebarToggle" aria-label="Toggle sidebar">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="brand">
+                <span class="brand-mark"><i class="fa-solid fa-gauge-high"></i></span>
+                <span class="brand-text">Naleng <b>AutoPOS</b></span>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">
+                <span class="theme-dot"></span>
+                <span class="theme-label">Theme</span>
+            </button>
+            <div class="user-area">
+                <button class="user-btn" id="userMenuBtn" aria-label="User menu" aria-expanded="false">
+                    <span class="user-avatar"><i class="fa-solid fa-user"></i></span>
+                    <span class="user-name">Loading...</span>
+                    <i class="fa-solid fa-chevron-down chevron"></i>
+                </button>
+                <div class="dropdown" id="userDropdown" role="menu" aria-hidden="true">
+                    <a class="dropdown-item" href="#" data-action="profile">
+                        <i class="fa-regular fa-id-badge"></i> User Profile
+                    </a>
+                    <a class="dropdown-item danger" href="#" data-action="logout">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================= APP ========================= -->
+    <div class="app">
+
+        <!-- ========================= SIDEBAR ========================= -->
+        <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+            <div class="sidebar-head">
+                <div class="sidebar-title">
+                    <div class="chip"><i class="fa-solid fa-car"></i></div>
+                    <div>
+                        <div class="sidebar-name">AutoPOS Menu</div>
+                        <div class="sidebar-sub">Parts • Lubricants • Services</div>
+                    </div>
+                </div>
+                <div class="sidebar-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input id="navSearch" type="search" placeholder="Search menu...">
+                </div>
+            </div>
+
+            <nav class="nav" id="navLinks">
+                <div class="nav-group">Core</div>
+                <a class="nav-link" href="index.html"><i class="fa-solid fa-chart-line"></i><span>Dashboard</span></a>
+                <a class="nav-link" href="pos.html"><i class="fa-solid fa-cash-register"></i><span>POS Sales</span></a>
+                <a class="nav-link" href="invoices.html"><i class="fa-solid fa-file-invoice-dollar"></i><span>Invoices</span></a>
+                <a class="nav-link" href="customers-all.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+                <a class="nav-link" href="customers.html"><i class="fa-solid fa-id-card"></i><span>Add Customer</span></a>
+                <a class="nav-link" href="suppliers.html"><i class="fa-solid fa-truck-field"></i><span>Suppliers</span></a>
+                <a class="nav-link" href="suppliers-add.html"><i class="fa-solid fa-warehouse"></i><span>Add Supplier</span></a>
+                <div class="nav-group">Inventory</div>
+                <a class="nav-link" href="products.html"><i class="fa-solid fa-boxes-stacked"></i><span>Add Products</span></a>
+                <a class="nav-link" href="products-all.html"><i class="fa-solid fa-eye"></i><span>View Products</span></a>
+                <a class="nav-link" href="lubricants.html"><i class="fa-solid fa-oil-can"></i><span>Lubricants</span></a>
+                <a class="nav-link" href="stock.html"><i class="fa-solid fa-warehouse"></i><span>Stock Levels</span></a>
+                <a class="nav-link" href="purchase.html"><i class="fa-solid fa-cart-shopping"></i><span>Purchase Orders</span></a>
+                <a class="nav-link" href="receiving.html"><i class="fa-solid fa-clipboard-check"></i><span>Goods Receiving</span></a>
+                <div class="nav-group">Operations</div>
+                <a class="nav-link" href="services.html"><i class="fa-solid fa-screwdriver-wrench"></i><span>Services</span></a>
+                <a class="nav-link" href="returns.html"><i class="fa-solid fa-rotate-left"></i><span>Returns & Refunds</span></a>
+                <a class="nav-link" href="expenses.html"><i class="fa-solid fa-receipt"></i><span>Expenses</span></a>
+                <div class="nav-group">Insights</div>
+                <a class="nav-link" href="reports.html"><i class="fa-solid fa-chart-pie"></i><span>Reports</span></a>
+                <a class="nav-link" href="analytics.html"><i class="fa-solid fa-wave-square"></i><span>Analytics</span></a>
+                <div class="nav-group">System</div>
+                <a class="nav-link active" href="invoice-config.html"><i class="fa-solid fa-file-invoice"></i><span>Invoice Config</span></a>
+                <a class="nav-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+                <a class="nav-link" href="users.html"><i class="fa-solid fa-user-shield"></i><span>Users & Roles</span></a>
+            </nav>
+
+            <div class="sidebar-foot">
+                <div class="status-pill">
+                    <span class="dot"></span>
+                    <span>System Online</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ========================= MAIN CONTENT ========================= -->
+        <main class="content" id="content">
+
+            <!-- Toast Container -->
+            <div class="pos-toast-container" id="toastContainer"></div>
+
+            <section class="pos-add-product">
+                <header class="pos-add-header">
+                    <h1>Invoice Configuration</h1>
+                    <p>Configure company details, payment methods, and invoice settings.</p>
+                </header>
+
+                <div class="config-form-container">
+
+                    <!-- ===== CONFIGURATION FORM ===== -->
+                    <div class="config-section" id="configFormSection">
+                        <h3><i class="fa-solid fa-pen-to-square"></i> <span id="formTitle">Add New Configuration</span></h3>
+
+                        <form id="invoiceConfigForm" novalidate>
+                            <input type="hidden" id="configId" value="">
+
+                            <!-- Company Info -->
+                            <div class="config-grid">
+                                <div class="config-field full">
+                                    <label>Company Name <span class="req">*</span></label>
+                                    <input type="text" id="companyName" placeholder="e.g., SAID AUTOMOBILES" required />
+                                    <div class="config-error" id="errCompanyName">Company name is required</div>
+                                </div>
+
+                                <div class="config-field">
+                                    <label>Address</label>
+                                    <input type="text" id="companyAddress" placeholder="e.g., Sudani Street" />
+                                </div>
+
+                                <div class="config-field">
+                                    <label>City</label>
+                                    <input type="text" id="companyCity" placeholder="e.g., Dar es Salaam" />
+                                </div>
+
+                                <div class="config-field">
+                                    <label>Country</label>
+                                    <input type="text" id="companyCountry" placeholder="e.g., Tanzania" value="Tanzania" />
+                                </div>
+
+                                <div class="config-field">
+                                    <label>Phone</label>
+                                    <input type="text" id="companyPhone" placeholder="e.g., +255 675 890 117" />
+                                </div>
+
+                                <div class="config-field">
+                                    <label>Email</label>
+                                    <input type="email" id="companyEmail" placeholder="e.g., info@company.co.tz" />
+                                </div>
+
+                                <div class="config-field">
+                                    <label>TIN / Tax ID</label>
+                                    <input type="text" id="companyTin" placeholder="e.g., 123-456-789" />
+                                </div>
+
+                                <div class="config-field">
+                                    <label>Website</label>
+                                    <input type="url" id="companyWebsite" placeholder="e.g., www.company.co.tz" />
+                                </div>
+                            </div>
+
+                            <!-- Cash Payment Details -->
+                            <h3 style="margin-top: 24px;"><i class="fa-solid fa-money-bill-wave"></i> Cash Payment Details</h3>
+                            <div class="config-grid">
+                                <div class="config-field full">
+                                    <label>Cash Payment Instructions</label>
+                                    <textarea id="cashPaymentDetails" rows="3" placeholder="e.g., Received by: Cashier, Date: ..."></textarea>
+                                    <small class="config-helper">This will appear on invoices for cash payments.</small>
+                                </div>
+                            </div>
+
+                            <!-- Bank Transfer Details -->
+                            <h3 style="margin-top: 24px;"><i class="fa-solid fa-building-columns"></i> Bank Transfer Details</h3>
+                            <div class="config-grid">
+                                <div class="config-field">
+                                    <label>Bank Name</label>
+                                    <input type="text" id="bankName" placeholder="e.g., CRDB Bank PLC" />
+                                </div>
+
+                                <div class="config-field">
+                                    <label>Account Name</label>
+                                    <input type="text" id="bankAccountName" placeholder="e.g., Said Automobile" />
+                                </div>
+
+                                <div class="config-field">
+                                    <label>Account Number</label>
+                                    <input type="text" id="bankAccountNumber" placeholder="e.g., 015123456789" />
+                                </div>
+
+                                <div class="config-field">
+                                    <label>Bank Branch</label>
+                                    <input type="text" id="bankBranch" placeholder="e.g., Temeke" />
+                                </div>
+
+                                <div class="config-field full">
+                                    <label>Bank Payment Instructions</label>
+                                    <textarea id="bankPaymentDetails" rows="3" placeholder="Additional bank transfer instructions..."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Mobile Money Details -->
+                            <h3 style="margin-top: 24px;"><i class="fa-solid fa-mobile-screen-button"></i> Mobile Money Details</h3>
+                            <div class="config-grid">
+                                <div class="config-field">
+                                    <label>M-Pesa Number</label>
+                                    <input type="text" id="mobileMpesa" placeholder="e.g., +255 675 890 117" />
+                                </div>
+
+                                <div class="config-field">
+                                    <label>TigoPesa Number</label>
+                                    <input type="text" id="mobileTigo" placeholder="e.g., +255 675 890 117" />
+                                </div>
+
+                                <div class="config-field">
+                                    <label>AirtelMoney Number</label>
+                                    <input type="text" id="mobileAirtel" placeholder="e.g., +255 675 890 117" />
+                                </div>
+
+                                <div class="config-field full">
+                                    <label>Mobile Payment Instructions</label>
+                                    <textarea id="mobilePaymentDetails" rows="3" placeholder="Additional mobile payment instructions..."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Invoice Settings -->
+                            <h3 style="margin-top: 24px;"><i class="fa-solid fa-file-invoice"></i> Invoice Settings</h3>
+                            <div class="config-grid">
+                                <div class="config-field">
+                                    <label>Invoice Prefix</label>
+                                    <input type="text" id="invoicePrefix" placeholder="e.g., INV" value="INV" />
+                                    <small class="config-helper">Prefix for invoice numbers.</small>
+                                </div>
+
+                                <div class="config-field">
+                                    <label>Footer Text</label>
+                                    <input type="text" id="invoiceFooterText" placeholder="e.g., Thank you for your business!" />
+                                    <small class="config-helper">Appears at the bottom of invoices.</small>
+                                </div>
+
+                                <div class="config-field full">
+                                    <div class="toggle-wrapper">
+                                        <input type="checkbox" id="isDefault" />
+                                        <label for="isDefault">Set as Default Configuration</label>
+                                    </div>
+                                    <small class="config-helper">Default configuration will be used for all invoices.</small>
+                                </div>
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="config-actions">
+                                <button type="submit" class="btn-save" id="saveConfigBtn">
+                                    <i class="fa-solid fa-save"></i> <span id="saveBtnText">Save Configuration</span>
+                                </button>
+                                <button type="button" class="btn-cancel" id="cancelConfigBtn">
+                                    <i class="fa-solid fa-times"></i> Cancel
+                                </button>
+                                <button type="button" class="btn-danger" id="deleteConfigBtn" style="display:none;">
+                                    <i class="fa-solid fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- ===== CONFIGURATIONS LIST ===== -->
+                    <div class="config-section">
+                        <h3><i class="fa-solid fa-list"></i> Saved Configurations</h3>
+
+                        <div class="config-table-wrap">
+                            <table class="config-table" id="configTable">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Company Name</th>
+                                        <th>Phone</th>
+                                        <th>Default</th>
+                                        <th>Created</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="configTableBody">
+                                    <tr>
+                                        <td colspan="6" style="text-align:center; padding:30px;">
+                                            <i class="fa-solid fa-spinner fa-spin"></i> Loading configurations...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ========================= FOOTER ========================= -->
+    <footer class="footer">
+        <div>© <span id="year"></span> Naleng AutoPOS</div>
+        <div>Developed &amp; Managed by <b>Naleng Technology</b></div>
+    </footer>
+
+    <!-- ========================= MODALS ========================= -->
+    <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+
+    <!-- View Modal -->
+    <section class="modal" id="viewConfigModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-card" style="max-width: 700px;">
+            <div class="modal-head">
+                <div class="modal-title"><i class="fa-regular fa-eye"></i> Invoice Configuration</div>
+                <button class="icon-btn" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="viewConfigBody">
+                <!-- Dynamic content -->
+            </div>
+            <div class="modal-foot">
+                <button class="btn ghost" data-close>Close</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Profile Modal -->
+    <section class="modal" id="profileModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-title"><i class="fa-regular fa-id-badge"></i> User Profile</div>
+                <button class="icon-btn" data-close><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-grid">
+                    <div class="profile-row"><span>Full Name</span><b id="pName">-</b></div>
+                    <div class="profile-row"><span>Email</span><b id="pEmail">-</b></div>
+                    <div class="profile-row"><span>Role</span><b id="pRole">-</b></div>
+                    <div class="profile-row"><span>Branch</span><b id="pBranch">-</b></div>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn ghost" data-close>Close</button>
+                <a class="btn" href="settings.html">Manage Account</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logout Modal -->
+    <section class="modal" id="logoutModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-title danger"><i class="fa-solid fa-triangle-exclamation"></i> Confirm Logout</div>
+                <button class="icon-btn" data-close><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="logout-msg">
+                    You are about to logout from <b>Naleng AutoPOS</b>.
+                    Are you sure you want to continue?
+                </p>
+            </div>
+            <div class="modal-foot">
+                <button class="btn ghost" id="logoutCancel">Cancel</button>
+                <button class="btn danger" id="logoutConfirm">Yes, Logout</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- MAIN JAVASCRIPT -->
+    <script>
+        // ============================================================
+        // CONFIGURATION
+        // ============================================================
+        const API_BASE_URL = 'http://127.0.0.1:8000/api';
+
+        // ============================================================
+        // DOM ELEMENTS
+        // ============================================================
+        const form = document.getElementById('invoiceConfigForm');
+        const configId = document.getElementById('configId');
+        const formTitle = document.getElementById('formTitle');
+        const saveBtnText = document.getElementById('saveBtnText');
+        const deleteBtn = document.getElementById('deleteConfigBtn');
+        const cancelBtn = document.getElementById('cancelConfigBtn');
+        const tableBody = document.getElementById('configTableBody');
+
+        // ============================================================
+        // UTILITY FUNCTIONS
+        // ============================================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? '#10b981' : type === 'warning' ? '#f59e0b' : '#ef4444';
+
+            toast.style.cssText = `
+                padding: 12px 20px;
+                border-radius: 10px;
+                font-size: 0.9rem;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                background: ${bgColor};
+                color: white;
+                max-width: 450px;
+                animation: slideIn 0.3s ease-out;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                margin-bottom: 10px;
+                z-index: 10000;
+            `;
+
+            const icon = type === 'success' ? 'fa-circle-check' : type === 'warning' ? 'fa-triangle-exclamation' :
+                'fa-circle-exclamation';
+
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 5000);
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return '—';
+            try {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('en-GB', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric'
+                });
+            } catch {
+                return dateString;
+            }
+        }
+
+        function getToken() {
+            return localStorage.getItem('auth_token');
+        }
+
+        // ============================================================
+        // AUTHENTICATION
+        // ============================================================
+        async function checkAuth() {
+            const token = getToken();
+            const user = localStorage.getItem('auth_user');
+
+            if (!token || !user) {
+                window.location.href = 'login.html';
+                return false;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/user`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (!response.ok) {
+                    localStorage.clear();
+                    window.location.href = 'login.html';
+                    return false;
+                }
+                return true;
+            } catch (error) {
+                localStorage.clear();
+                window.location.href = 'login.html';
+                return false;
+            }
+        }
+
+        function updateUserInfo() {
+            const userStr = localStorage.getItem('auth_user');
+            if (userStr) {
+                try {
+                    const user = JSON.parse(userStr);
+                    document.querySelectorAll('.user-name').forEach(el => {
+                        el.textContent = user.full_name || 'User';
+                    });
+                    if (document.getElementById('pName')) {
+                        document.getElementById('pName').textContent = user.full_name || '-';
+                        document.getElementById('pEmail').textContent = user.email || '-';
+                        document.getElementById('pRole').textContent = user.role?.name || user.role || '-';
+                        document.getElementById('pBranch').textContent = user.branch || 'Main Branch';
+                    }
+                } catch (error) {
+                    console.error('Error parsing user:', error);
+                }
+            }
+        }
+
+        // ============================================================
+        // MODAL HELPERS
+        // ============================================================
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.setAttribute('aria-hidden', 'false');
+                modal.style.display = 'block';
+                document.getElementById('modalBackdrop').hidden = false;
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.setAttribute('aria-hidden', 'true');
+                modal.style.display = 'none';
+                document.getElementById('modalBackdrop').hidden = true;
+            }
+        }
+
+        // ============================================================
+        // CRUD OPERATIONS
+        // ============================================================
+
+        // Load all configurations
+        async function loadConfigurations() {
+            try {
+                const token = getToken();
+                if (!token) return;
+
+                const response = await fetch(`${API_BASE_URL}/invoice-configurations`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (!response.ok) throw new Error('Failed to load configurations');
+
+                const data = await response.json();
+                renderTable(data.data || []);
+            } catch (error) {
+                console.error('Error loading configurations:', error);
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align:center; padding:30px; color:#dc2626;">
+                            <i class="fa-solid fa-circle-exclamation"></i> Failed to load configurations
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        // Render table
+        function renderTable(configs) {
+            if (!configs || configs.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align:center; padding:30px; color:#6b7280;">
+                            <i class="fa-solid fa-inbox"></i> No configurations found. Create one!
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tableBody.innerHTML = configs.map((config, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td><strong>${config.company_name || 'N/A'}</strong></td>
+                    <td>${config.company_phone || '—'}</td>
+                    <td>${config.is_default ? '<span class="badge-default">Default</span>' : '—'}</td>
+                    <td>${formatDate(config.created_at)}</td>
+                    <td>
+                        <div class="actions">
+                            <button class="btn-view" onclick="viewConfig(${config.id})" title="View">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                            <button class="btn-edit" onclick="editConfig(${config.id})" title="Edit">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            ${!config.is_default ? `
+                            <button class="btn-default" onclick="setDefault(${config.id})" title="Set as Default">
+                                <i class="fa-solid fa-star"></i>
+                            </button>
+                            ` : ''}
+                            <button class="btn-delete" onclick="deleteConfig(${config.id})" title="Delete">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // ============================================================
+        // FORM HANDLING
+        // ============================================================
+
+        // Reset form
+        function resetForm() {
+            form.reset();
+            configId.value = '';
+            formTitle.textContent = 'Add New Configuration';
+            saveBtnText.textContent = 'Save Configuration';
+            deleteBtn.style.display = 'none';
+            document.querySelectorAll('.config-error').forEach(el => el.classList.remove('show'));
+            document.getElementById('isDefault').checked = false;
+        }
+
+        // Cancel / Reset
+        cancelBtn.addEventListener('click', resetForm);
+
+        // Get form data
+        function getFormData() {
+            return {
+                company_name: document.getElementById('companyName').value.trim(),
+                company_address: document.getElementById('companyAddress').value.trim(),
+                company_city: document.getElementById('companyCity').value.trim(),
+                company_country: document.getElementById('companyCountry').value.trim(),
+                company_phone: document.getElementById('companyPhone').value.trim(),
+                company_email: document.getElementById('companyEmail').value.trim(),
+                company_tin: document.getElementById('companyTin').value.trim(),
+                company_website: document.getElementById('companyWebsite').value.trim(),
+                cash_payment_details: document.getElementById('cashPaymentDetails').value.trim(),
+                bank_name: document.getElementById('bankName').value.trim(),
+                bank_account_name: document.getElementById('bankAccountName').value.trim(),
+                bank_account_number: document.getElementById('bankAccountNumber').value.trim(),
+                bank_branch: document.getElementById('bankBranch').value.trim(),
+                bank_payment_details: document.getElementById('bankPaymentDetails').value.trim(),
+                mobile_mpesa: document.getElementById('mobileMpesa').value.trim(),
+                mobile_tigo: document.getElementById('mobileTigo').value.trim(),
+                mobile_airtel: document.getElementById('mobileAirtel').value.trim(),
+                mobile_payment_details: document.getElementById('mobilePaymentDetails').value.trim(),
+                invoice_prefix: document.getElementById('invoicePrefix').value.trim() || 'INV',
+                invoice_footer_text: document.getElementById('invoiceFooterText').value.trim(),
+                is_default: document.getElementById('isDefault').checked
+            };
+        }
+
+        // Validate form
+        function validateForm(data) {
+            if (!data.company_name) {
+                document.getElementById('errCompanyName').classList.add('show');
+                document.getElementById('companyName').focus();
+                return false;
+            }
+            return true;
+        }
+
+        // Submit form (Create or Update)
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const data = getFormData();
+            if (!validateForm(data)) return;
+
+            const id = configId.value;
+            const isEdit = id !== '';
+            const url = isEdit ? `${API_BASE_URL}/invoice-configurations/${id}` :
+                `${API_BASE_URL}/invoice-configurations`;
+            const method = isEdit ? 'PUT' : 'POST';
+
+            const token = getToken();
+            if (!token) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const btn = document.getElementById('saveConfigBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+            btn.disabled = true;
+
+            try {
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    if (result.errors) {
+                        const errors = Object.values(result.errors).flat();
+                        throw new Error(errors.join(', '));
+                    }
+                    throw new Error(result.message || 'Failed to save configuration');
+                }
+
+                showToast(result.message || 'Configuration saved successfully', 'success');
+                resetForm();
+                loadConfigurations();
+
+            } catch (error) {
+                console.error('Error:', error);
+                showToast(error.message || 'Network error. Please try again.', 'error');
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        });
+
+        // ============================================================
+        // VIEW CONFIGURATION
+        // ============================================================
+        window.viewConfig = async function(id) {
+            try {
+                const token = getToken();
+                if (!token) return;
+
+                const response = await fetch(`${API_BASE_URL}/invoice-configurations/${id}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (!response.ok) throw new Error('Failed to load configuration');
+
+                const result = await response.json();
+                const config = result.data;
+
+                const body = document.getElementById('viewConfigBody');
+                body.innerHTML = `
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:0.95rem;">
+                        <div><strong>Company:</strong> ${config.company_name || '—'}</div>
+                        <div><strong>Phone:</strong> ${config.company_phone || '—'}</div>
+                        <div><strong>Email:</strong> ${config.company_email || '—'}</div>
+                        <div><strong>TIN:</strong> ${config.company_tin || '—'}</div>
+                        <div style="grid-column:1/-1;"><strong>Address:</strong> ${[config.company_address, config.company_city, config.company_country].filter(Boolean).join(', ') || '—'}</div>
+                        <div style="grid-column:1/-1;"><strong>Website:</strong> ${config.company_website || '—'}</div>
+                        <div style="grid-column:1/-1; border-top:1px solid #e5e7eb; padding-top:12px; margin-top:4px;">
+                            <strong>Default:</strong> ${config.is_default ? '✅ Yes' : '❌ No'}
+                        </div>
+                        <div style="grid-column:1/-1; border-top:1px solid #e5e7eb; padding-top:12px;">
+                            <strong>Invoice Prefix:</strong> ${config.invoice_prefix || 'INV'}
+                        </div>
+                        <div style="grid-column:1/-1;">
+                            <strong>Footer:</strong> ${config.invoice_footer_text || '—'}
+                        </div>
+                    </div>
+
+                    <div style="margin-top:16px; border-top:1px solid #e5e7eb; padding-top:16px;">
+                        <details>
+                            <summary style="cursor:pointer; font-weight:600;">💰 Cash Payment Details</summary>
+                            <p style="margin-top:8px; white-space:pre-wrap; background:#f9fafb; padding:12px; border-radius:8px;">
+                                ${config.cash_payment_details || 'Not configured'}
+                            </p>
+                        </details>
+                    </div>
+
+                    <div style="margin-top:12px;">
+                        <details>
+                            <summary style="cursor:pointer; font-weight:600;">🏦 Bank Transfer Details</summary>
+                            <div style="margin-top:8px; background:#f9fafb; padding:12px; border-radius:8px;">
+                                <p><strong>Bank:</strong> ${config.bank_name || '—'}</p>
+                                <p><strong>Account Name:</strong> ${config.bank_account_name || '—'}</p>
+                                <p><strong>Account No:</strong> ${config.bank_account_number || '—'}</p>
+                                <p><strong>Branch:</strong> ${config.bank_branch || '—'}</p>
+                                <p style="white-space:pre-wrap;"><strong>Instructions:</strong> ${config.bank_payment_details || '—'}</p>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div style="margin-top:12px;">
+                        <details>
+                            <summary style="cursor:pointer; font-weight:600;">📱 Mobile Money Details</summary>
+                            <div style="margin-top:8px; background:#f9fafb; padding:12px; border-radius:8px;">
+                                <p><strong>M-Pesa:</strong> ${config.mobile_mpesa || '—'}</p>
+                                <p><strong>TigoPesa:</strong> ${config.mobile_tigo || '—'}</p>
+                                <p><strong>AirtelMoney:</strong> ${config.mobile_airtel || '—'}</p>
+                                <p style="white-space:pre-wrap;"><strong>Instructions:</strong> ${config.mobile_payment_details || '—'}</p>
+                            </div>
+                        </details>
+                    </div>
+                `;
+
+                openModal('viewConfigModal');
+
+            } catch (error) {
+                console.error('Error:', error);
+                showToast(error.message, 'error');
+            }
+        };
+
+        // ============================================================
+        // EDIT CONFIGURATION
+        // ============================================================
+        window.editConfig = async function(id) {
+            try {
+                const token = getToken();
+                if (!token) return;
+
+                const response = await fetch(`${API_BASE_URL}/invoice-configurations/${id}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (!response.ok) throw new Error('Failed to load configuration');
+
+                const result = await response.json();
+                const config = result.data;
+
+                // Populate form
+                configId.value = config.id;
+                formTitle.textContent = 'Edit Configuration';
+                saveBtnText.textContent = 'Update Configuration';
+                deleteBtn.style.display = 'inline-flex';
+
+                document.getElementById('companyName').value = config.company_name || '';
+                document.getElementById('companyAddress').value = config.company_address || '';
+                document.getElementById('companyCity').value = config.company_city || '';
+                document.getElementById('companyCountry').value = config.company_country || '';
+                document.getElementById('companyPhone').value = config.company_phone || '';
+                document.getElementById('companyEmail').value = config.company_email || '';
+                document.getElementById('companyTin').value = config.company_tin || '';
+                document.getElementById('companyWebsite').value = config.company_website || '';
+                document.getElementById('cashPaymentDetails').value = config.cash_payment_details || '';
+                document.getElementById('bankName').value = config.bank_name || '';
+                document.getElementById('bankAccountName').value = config.bank_account_name || '';
+                document.getElementById('bankAccountNumber').value = config.bank_account_number || '';
+                document.getElementById('bankBranch').value = config.bank_branch || '';
+                document.getElementById('bankPaymentDetails').value = config.bank_payment_details || '';
+                document.getElementById('mobileMpesa').value = config.mobile_mpesa || '';
+                document.getElementById('mobileTigo').value = config.mobile_tigo || '';
+                document.getElementById('mobileAirtel').value = config.mobile_airtel || '';
+                document.getElementById('mobilePaymentDetails').value = config.mobile_payment_details || '';
+                document.getElementById('invoicePrefix').value = config.invoice_prefix || 'INV';
+                document.getElementById('invoiceFooterText').value = config.invoice_footer_text || '';
+                document.getElementById('isDefault').checked = config.is_default || false;
+
+                document.querySelectorAll('.config-error').forEach(el => el.classList.remove('show'));
+
+                // Scroll to form
+                document.getElementById('configFormSection').scrollIntoView({ behavior: 'smooth' });
+
+            } catch (error) {
+                console.error('Error:', error);
+                showToast(error.message, 'error');
+            }
+        };
+
+        // ============================================================
+        // DELETE CONFIGURATION
+        // ============================================================
+        window.deleteConfig = async function(id) {
+            const result = await Swal.fire({
+                title: 'Delete Configuration?',
+                text: 'This action cannot be undone.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc2626',
+                cancelButtonColor: '#6b7280',
+                confirmButtonText: 'Yes, delete it!'
+            });
+
+            if (!result.isConfirmed) return;
+
+            try {
+                const token = getToken();
+                if (!token) return;
+
+                const response = await fetch(`${API_BASE_URL}/invoice-configurations/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || 'Failed to delete');
+                }
+
+                showToast('Configuration deleted successfully', 'success');
+                resetForm();
+                loadConfigurations();
+
+            } catch (error) {
+                console.error('Error:', error);
+                showToast(error.message, 'error');
+            }
+        };
+
+        // Delete button in form
+        deleteBtn.addEventListener('click', function() {
+            const id = configId.value;
+            if (id) deleteConfig(id);
+        });
+
+        // ============================================================
+        // SET DEFAULT CONFIGURATION
+        // ============================================================
+        window.setDefault = async function(id) {
+            try {
+                const token = getToken();
+                if (!token) return;
+
+                const response = await fetch(`${API_BASE_URL}/invoice-configurations/${id}/set-default`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || 'Failed to set default');
+                }
+
+                showToast('Default configuration set successfully', 'success');
+                loadConfigurations();
+
+            } catch (error) {
+                console.error('Error:', error);
+                showToast(error.message, 'error');
+            }
+        };
+
+        // ============================================================
+        // UI INITIALIZATION
+        // ============================================================
+        async function initializePage() {
+            const isAuthenticated = await checkAuth();
+            if (!isAuthenticated) return;
+
+            updateUserInfo();
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // Load configurations
+            await loadConfigurations();
+
+            // Sidebar Toggle
+            document.getElementById('sidebarToggle')?.addEventListener('click', () => {
+                document.getElementById('sidebar')?.classList.toggle('open');
+            });
+
+            // Theme Toggle
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', () => {
+                    document.body.classList.toggle('dark');
+                    localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+                });
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.body.classList.add('dark');
+                }
+            }
+
+            // User Menu
+            const userMenuBtn = document.getElementById('userMenuBtn');
+            const userDropdown = document.getElementById('userDropdown');
+            if (userMenuBtn && userDropdown) {
+                userMenuBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    userDropdown.classList.toggle('open');
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!userDropdown.contains(e.target) && !userMenuBtn.contains(e.target)) {
+                        userDropdown.classList.remove('open');
+                    }
+                });
+            }
+
+            // Profile action
+            document.querySelector('[data-action="profile"]')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                updateUserInfo();
+                openModal('profileModal');
+            });
+
+            // Logout action
+            document.querySelector('[data-action="logout"]')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal('logoutModal');
+            });
+
+            // Logout confirm
+            document.getElementById('logoutConfirm')?.addEventListener('click', () => {
+                localStorage.clear();
+                window.location.href = 'login.html';
+            });
+
+            document.getElementById('logoutCancel')?.addEventListener('click', () => {
+                closeModal('logoutModal');
+            });
+
+            // Close modals with backdrop
+            document.getElementById('modalBackdrop')?.addEventListener('click', function() {
+                document.querySelectorAll('.modal[aria-hidden="false"]').forEach(modal => {
+                    modal.setAttribute('aria-hidden', 'true');
+                    modal.style.display = 'none';
+                });
+                this.hidden = true;
+            });
+
+            document.querySelectorAll('[data-close]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const modal = this.closest('.modal');
+                    if (modal) {
+                        modal.setAttribute('aria-hidden', 'true');
+                        modal.style.display = 'none';
+                        document.getElementById('modalBackdrop').hidden = true;
+                    }
+                });
+            });
+
+            console.log('Invoice Configuration page initialized successfully');
+        }
+
+        document.addEventListener('DOMContentLoaded', initializePage);
+    </script>
+
+</body>
+</html>
